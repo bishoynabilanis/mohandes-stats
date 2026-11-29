@@ -1,0 +1,82 @@
+/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..4 must FAIL)
+   Serves the app from a small local server with a fixture data.json per case, then reads the page after it ran. */
+'use strict';
+var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
+var root = path.join(__dirname, '..'), bad = process.env.RENDER_BAD, fails = 0, n = 0;
+var CHROME = process.env.CHROME || 'google-chrome';
+function chk(c, m) { n++; if (!c) { fails++; console.log('FAIL: ' + m); } }
+var PROBE = "<script>setTimeout(function(){var r={over:document.documentElement.scrollWidth>window.innerWidth,small:[],tap:[],cut:[]};" +
+  "document.querySelectorAll('main *, header *, .strip *').forEach(function(e){if(!e.children.length&&e.textContent.trim()){var f=parseFloat(getComputedStyle(e).fontSize);if(f<13.99){r.small.push(e.className+':'+f);}}});" +
+  "document.querySelectorAll('a,button').forEach(function(e){var b=e.getBoundingClientRect();if(b.width&&(b.height<43.5||b.width<43.5)){r.tap.push((e.className||e.tagName)+':'+Math.round(b.width)+'x'+Math.round(b.height));}});" +
+  "document.querySelectorAll('.met,.chip,.pill,.mono,.drow,.item span').forEach(function(e){if(e.scrollWidth>e.clientWidth+1){r.cut.push(e.className+':'+e.textContent.slice(0,20));}});" +
+  "document.documentElement.setAttribute('data-probe',JSON.stringify(r));},2500);</script>";
+function readApp(f) {
+  var s = fs.readFileSync(path.join(root, f), 'utf8');
+  if (f === 'app.js') {
+    if (bad === '1') { s = s.replace("return h('div', { class: (cls || 'v') + ' w', text: 'مستني الرقم' });", "return h('div', { class: (cls || 'v') + ' w', text: '0' });"); }
+    if (bad === '4') { s = s.replace("OLD_MS = 24 * 3600 * 1000", "OLD_MS = 1e15"); }
+  }
+  if (f === 'style.css') {
+    if (bad === '2') { s = s.replace(".back, .refresh { min-height: 44px; min-width: 44px;", ".back, .refresh { min-height: 30px; min-width: 30px;"); }
+    if (bad === '3') { s = s.replace(".met .l { font-size: 14px;", ".met .l { font-size: 11px;"); }
+  }
+  return s;
+}
+var MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff': 'font/woff', '.png': 'image/png' };
+var fixture = null;
+var srv = http.createServer(function (q, res) {
+  var u = q.url.split('?')[0]; if (u === '/') { u = '/index.html'; }
+  if (u === '/data.json') { res.writeHead(200, { 'content-type': MIME['.json'] }); res.end(fixture); return; }
+  var f = u.slice(1), full = path.join(root, f);
+  if (!fs.existsSync(full) || f.indexOf('..') >= 0) { res.writeHead(404); res.end(); return; }
+  var body = (f === 'app.js' || f === 'style.css' || f === 'index.html') ? readApp(f) : fs.readFileSync(full);
+  if (f === 'index.html') { body = body.replace('</body>', PROBE + '</body>'); }
+  res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); res.end(body);
+});
+function dump(url) {
+  return new Promise(function (ok) {
+    cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=390,1800', '--virtual-time-budget=6000', '--user-data-dir=' + fs.mkdtempSync('/tmp/rt-'), '--dump-dom', url], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) { ok(String(out || '')); });
+  });
+}
+function base() { var d = JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8')); var now = new Date().toISOString(); d.updated_at = now; d.platforms.forEach(function (p) { if (p.read_at) { p.read_at = now; } p.metrics.forEach(function (m) { if (m.read_at) { m.read_at = now; } }); }); return d; }
+function probe(dom) { var m = /data-probe="([^"]*)"/.exec(dom); if (!m) { return null; } return JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')); }
+function text(dom) { return dom.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' '); }
+function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 0) { return ''; } var j = dom.indexOf('</a>', i); return dom.slice(i, j); }
+(async function () {
+  await new Promise(function (r) { srv.listen(0, '127.0.0.1', r); }); var port = srv.address().port, U = 'http://127.0.0.1:' + port + '/';
+  // 1. normal
+  fixture = JSON.stringify(base()); var dom = await dump(U), t = text(dom), pr = probe(dom);
+  chk(pr !== null, 'page ran and the probe reported');
+  if (pr) { chk(!pr.over, 'no sideways scroll at 390px'); chk(pr.small.length === 0, 'all text is 14px or bigger: ' + pr.small.slice(0, 3)); chk(pr.tap.length === 0, 'all buttons and cards are at least 44px: ' + pr.tap.slice(0, 3)); chk(pr.cut.length === 0, 'no cut-off text: ' + pr.cut.slice(0, 3)); }
+  chk(/اتحدّثت دلوقتي/.test(t), 'strip says it was just updated');
+  chk(['youtube', 'facebook', 'instagram', 'tiktok', 'pinterest', 'blogger', 'site', 'trendradar_youtube'].every(function (id) { return cardHtml(dom, id).length > 50; }), 'eight platform cards');
+  chk(/مجموع المتابعين على المنصات \(نفس الشخص ممكن يتحسب أكتر من مرة\)/.test(t) && />\s*71\s*</.test(dom), 'headline total of followers is 71 (36+32+0+2+1)');
+  chk(/class="chip ok"/.test(cardHtml(dom, 'youtube')), 'youtube card has the ok chip with its text');
+  chk(/مش متاح لسه/.test(cardHtml(dom, 'site')) && /مش متاح/.test(cardHtml(dom, 'site')), 'site card says not available');
+  chk(/ناقص، في أرقام مستنية/.test(cardHtml(dom, 'pinterest')), 'pinterest card says some numbers are waiting');
+  // 2. real zero stays zero, waiting never shows 0
+  var d = base(); d.platforms.forEach(function (p) { if (p.id === 'youtube') { p.state = 'waiting'; delete p.read_at; p.metrics.forEach(function (m) { m.state = 'waiting'; m.value = null; delete m.read_at; }); } });
+  fixture = JSON.stringify(d); dom = await dump(U); var yt = cardHtml(dom, 'youtube'), ig = cardHtml(dom, 'instagram');
+  chk(/مستني الرقم/.test(yt) && !/class="v( w| u)?">0</.test(yt), 'waiting youtube numbers show the waiting text and no 0');
+  chk(/class="v">0</.test(ig) && /class="chip ok"/.test(ig), 'a real 0 from instagram still shows 0');
+  // 3. old data
+  d = base(); var old = new Date(Date.now() - 3 * 86400000).toISOString(); d.updated_at = old; d.platforms.forEach(function (p) { if (p.read_at) { p.read_at = old; } p.metrics.forEach(function (m) { if (m.read_at) { m.read_at = old; } }); });
+  fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
+  chk(/الأرقام قديمة/.test(t) && /رقم قديم/.test(cardHtml(dom, 'youtube')), 'three-day-old data says old, in the strip and on the cards');
+  // 4. broken file and nothing saved
+  fixture = JSON.stringify({ version: 2 }); dom = await dump(U); t = text(dom);
+  chk(/مقدرتش أجيب الأرقام|مفيش أرقام/.test(t) && !/مجموع المتابعين/.test(t), 'a broken data file shows a plain message, not numbers');
+  // 5. detail page
+  fixture = JSON.stringify(base()); dom = await dump(U + '#/p/blogger'); t = text(dom);
+  chk((dom.match(/class="days"[\s\S]*?<\/ul>/) || [''])[0].split('<li').length - 1 === 5, 'blogger shows 5 day bars');
+  chk(/266/.test(t) && /291/.test(t) && /مش مفسّر/.test(t), 'blogger says the per-post list does not add up to the total');
+  chk(/الغلاية/.test(t), 'blogger lists posts with Arabic names');
+  pr = probe(dom); chk(pr && !pr.over && pr.tap.length === 0 && pr.small.length === 0 && pr.cut.length === 0, 'blogger detail passes the size checks ' + (pr ? JSON.stringify(pr).slice(0, 200) : 'no probe'));
+  dom = await dump(U + '#/p/instagram'); t = text(dom);
+  chk(/منشور متعدد الصور/.test(t) && /افتح على المنصة/.test(t) && /instagram\.com\/p\/DgVdPW4EjYj\//.test(dom), 'instagram detail lists both posts with their links');
+  dom = await dump(U + (bad === '5' ? '#/p/trend-radar' : '#/p/trendradar_youtube')); t = text(dom); pr = probe(dom);
+  chk(/مش متطابقين/.test(t) && /399/.test(t) && /مشاهدات ٢٨ يوم/.test(t), 'trend radar detail shows both numbers and the mismatch note');
+  chk(pr && !pr.over && pr.tap.length === 0 && pr.small.length === 0 && pr.cut.length === 0, 'trend radar detail passes the size checks');
+  srv.close();
+  console.log(fails ? 'render-test FAIL ' + fails + ' of ' + n : 'render-test PASS ' + n + ' checks'); process.exit(fails ? 1 : 0);
+})();

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أرقام المهندس</title>
+<meta name="description" content="لوحة أرقام المهندس: كل المنصات في مكان واحد، بأرقام حقيقية ووقت آخر تحديث.">
+<meta name="theme-color" content="#070d18">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="top" id="top">
+  <button type="button" class="back" id="back" hidden aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>رجوع</span></button>
+  <h1 id="title">أرقام المهندس</h1>
+  <button type="button" class="refresh" id="refresh" aria-label="حدّث الأرقام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>حدّث</span></button>
+</header>
+<div class="strip" id="strip" role="status" aria-live="polite"></div>
+<main id="main" tabindex="-1"></main>
+<noscript><p class="nojs">الصفحة دي محتاجة جافاسكريبت عشان تعرض الأرقام.</p></noscript>
+<script src="validate.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

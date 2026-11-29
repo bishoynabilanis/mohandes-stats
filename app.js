@@ -1,0 +1,206 @@
+/* أرقام المهندس: dashboard. Reads data.json (contract version 1), shows plain-language cards. Unknown numbers are never shown as 0. */
+(function () {
+  'use strict';
+  var LAST_KEY = 'ms-last-data', POLL_MS = 60000, OLD_MS = 24 * 3600 * 1000;
+  var ACCENT = { youtube: '#ff4d4d', facebook: '#4c8dff', instagram: '#e1569b', tiktok: '#22d3ee', pinterest: '#f4511e', blogger: '#fb923c', site: '#a78bfa', trendradar_youtube: '#34d399' };
+  var MONO = { youtube: 'YT', facebook: 'FB', instagram: 'IG', tiktok: 'TT', pinterest: 'PI', blogger: 'BL', site: 'WEB', trendradar_youtube: 'TR' };
+  var HEAD = { youtube: ['subscribers', 'views_last_13_videos', 'videos_in_feed'], facebook: ['followers', 'reach_7d', 'engagement_7d'], instagram: ['followers', 'media', 'post_reach'], tiktok: ['followers', 'videos', 'likes_total'], pinterest: ['followers', 'pins', 'monthly_views'], blogger: ['views_all_time', 'views_today', 'posts'], site: ['visits'], trendradar_youtube: ['subscribers', 'videos', 'lifetime_views_per_video_sum'] };
+  var FOLLOW = { youtube: 'subscribers', facebook: 'followers', instagram: 'followers', tiktok: 'followers', pinterest: 'followers' };
+  var ITEMS_TITLE = { youtube: 'آخر الفيديوهات', facebook: 'أعلى المنشورات', instagram: 'المنشورات', pinterest: 'الدبابيس', blogger: 'المشاهدات لكل مقال', trendradar_youtube: 'آخر الفيديوهات' };
+  var SOURCE_TXT = { public: 'من صفحة عامة', api: 'من واجهة المنصة الرسمية', login: 'محتاج دخول صاحب الحساب', owner: 'من إحصائيات الحساب نفسه', none: 'مفيش قياس لسه' };
+  var ICON = {
+    ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 12.5l2.8 2.8L16 9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    wait: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    off: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 12h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    old: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    net: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9 9 0 0 1 12 0M9 16a4.5 4.5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  var state = { data: null, from: 'none', error: '', loading: false };
+  var $main = document.getElementById('main'), $strip = document.getElementById('strip'), $title = document.getElementById('title'), $back = document.getElementById('back'), $refresh = document.getElementById('refresh');
+
+  function h(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) { Object.keys(attrs).forEach(function (k) { if (k === 'html') { e.innerHTML = attrs[k]; } else if (k === 'text') { e.textContent = attrs[k]; } else { e.setAttribute(k, attrs[k]); } }); }
+    (kids || []).forEach(function (c) { if (c) { e.appendChild(c); } });
+    return e;
+  }
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function plural(n, one, two, few, many) { if (n === 1) { return one; } if (n === 2) { return two; } if (n <= 10) { return n + ' ' + few; } return n + ' ' + many; }
+  function ago(iso, now) {
+    var s = Math.max(0, Math.round((now - Date.parse(iso)) / 1000));
+    if (s < 60) { return 'دلوقتي'; }
+    var m = Math.round(s / 60); if (m < 60) { return 'من ' + plural(m, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة'); }
+    var hh = Math.round(m / 60); if (hh < 24) { return 'من ' + plural(hh, 'ساعة', 'ساعتين', 'ساعات', 'ساعة'); }
+    var d = Math.round(hh / 24); return 'من ' + plural(d, 'يوم', 'يومين', 'أيام', 'يوم');
+  }
+  function day(iso) { try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', timeZone: 'Asia/Dubai' }).format(new Date(iso)); } catch (e) { return ''; } }
+  function chipFor(p, now) {
+    var old = p.read_at && now - Date.parse(p.read_at) > OLD_MS;
+    if (old && p.state !== 'waiting' && p.state !== 'unavailable') { return ['old', 'رقم قديم', ICON.old]; }
+    if (p.state === 'ok') { return ['ok', 'محدّث', ICON.ok]; }
+    if (p.state === 'partial') { return ['partial', 'ناقص، في أرقام مستنية', ICON.wait]; }
+    if (p.state === 'unavailable') { return ['unavailable', 'مش متاح لسه', ICON.off]; }
+    return ['waiting', 'مستني الرقم', ICON.wait];
+  }
+  function chipEl(c) { var e = h('span', { class: 'chip ' + c[0], html: c[2] }); e.appendChild(h('span', { text: c[1] })); return e; }
+  function valEl(m, cls) {
+    if (m.state === 'ok') { return h('div', { class: cls || 'v', text: fmt(m.value) }); }
+    if (m.state === 'unavailable') { return h('div', { class: (cls || 'v') + ' u', text: 'مش متاح' }); }
+    return h('div', { class: (cls || 'v') + ' w', text: 'مستني الرقم' });
+  }
+  function metricByKey(p, k) { for (var i = 0; i < p.metrics.length; i++) { if (p.metrics[i].key === k) { return p.metrics[i]; } } return null; }
+
+  /* ---------- strip ---------- */
+  function renderStrip() {
+    $strip.textContent = '';
+    var d = state.data, now = Date.now();
+    if (!d) { return; }
+    var old = now - Date.parse(d.updated_at) > OLD_MS;
+    var when = ago(d.updated_at, now);
+    if (old) { $strip.appendChild(h('span', { class: 'pill old', html: ICON.old }, [h('span', { text: 'آخر تحديث ' + when + '، الأرقام قديمة' })])); }
+    else { $strip.appendChild(h('span', { class: 'pill live', html: ICON.ok }, [h('span', { text: 'اتحدّثت ' + when })])); }
+    if (state.from === 'saved' || !navigator.onLine) { $strip.appendChild(h('span', { class: 'pill offline', html: ICON.net }, [h('span', { text: 'أوفلاين: بعرض آخر أرقام محفوظة' })])); }
+    if (d.sample === true) { $strip.appendChild(h('span', { class: 'pill sample', html: ICON.wait }, [h('span', { text: 'أرقام تجريبية مش حقيقية' })])); }
+  }
+
+  /* ---------- home ---------- */
+  function home() {
+    var d = state.data, now = Date.now(), frag = document.createDocumentFragment();
+    var rows = [], missing = 0;
+    d.platforms.forEach(function (p) {
+      var k = FOLLOW[p.id]; if (!k) { return; }
+      var m = metricByKey(p, k);
+      if (m && m.state === 'ok') { rows.push({ p: p, v: m.value }); } else { missing++; }
+    });
+    var total = rows.reduce(function (a, r) { return a + r.v; }, 0), max = Math.max.apply(null, rows.map(function (r) { return r.v; }).concat([1]));
+    var hero = h('section', { class: 'hero', 'aria-labelledby': 'hh' });
+    hero.appendChild(h('h2', { id: 'hh', text: 'مجموع المتابعين على المنصات (نفس الشخص ممكن يتحسب أكتر من مرة)' }));
+    hero.appendChild(h('div', { class: 'big', text: fmt(total) }));
+    hero.appendChild(h('p', { text: 'من ' + rows.length + ' منصات مقروءة' + (missing ? ' ومنصة مستنية رقمها' : '') + '. الموقع والمدونة ليهم أرقام تانية، وقناة تريند رادار منفصلة.' }));
+    var ul = h('ul', { class: 'bars' });
+    rows.forEach(function (r) {
+      var li = h('li', null, [h('span', { text: r.p.name }), h('span', { class: 'track' }, [h('span', { class: 'fill', style: 'width:' + Math.max(1, Math.round(r.v / max * 100)) + '%' })]), h('span', { class: 'n', text: fmt(r.v) })]);
+      ul.appendChild(li);
+    });
+    hero.appendChild(ul);
+    frag.appendChild(hero);
+    frag.appendChild(h('h2', { class: 'sec', text: 'المنصات' }));
+    var grid = h('div', { class: 'grid' });
+    d.platforms.forEach(function (p) {
+      var c = chipFor(p, now), a = h('a', { class: 'card', href: '#/p/' + p.id, style: '--accent:' + ACCENT[p.id], 'aria-label': p.name });
+      a.appendChild(h('div', { class: 'chead' }, [h('span', { class: 'mono', text: MONO[p.id] }), h('h3', { text: p.name }), chipEl(c)]));
+      var mets = h('div', { class: 'mets' });
+      (HEAD[p.id] || []).forEach(function (k) {
+        var m = metricByKey(p, k); if (!m) { return; }
+        mets.appendChild(h('div', { class: 'met' }, [valEl(m), h('div', { class: 'l', text: m.label })]));
+      });
+      a.appendChild(mets);
+      if (p.read_at) { a.appendChild(h('p', { class: 'when', text: 'اتقرا ' + ago(p.read_at, now) })); }
+      a.appendChild(h('div', { class: 'go', html: '<span>التفاصيل</span>' + ICON.go }));
+      grid.appendChild(a);
+    });
+    frag.appendChild(grid);
+    var about = h('section', { class: 'about' });
+    about.appendChild(h('h2', { text: 'عن الأرقام' }));
+    var li = h('ul');
+    ['كل رقم جاي من المنصة نفسها، وبيتكتب جنبه وقت ما اتقرا.', '"مستني الرقم" معناه إن الرقم محتاج دخول صاحب الحساب أو لسه ماتقراش. مش صفر.', 'الصفر بيظهر بس لما المنصة نفسها تقول صفر.'].forEach(function (t) { li.appendChild(h('li', { text: t })); });
+    about.appendChild(li);
+    frag.appendChild(about);
+    return frag;
+  }
+
+  /* ---------- platform detail ---------- */
+  function detail(id) {
+    var d = state.data, now = Date.now(), p = null;
+    d.platforms.forEach(function (x) { if (x.id === id) { p = x; } });
+    var frag = document.createDocumentFragment();
+    if (!p) { frag.appendChild(h('div', { class: 'err' }, [h('p', { text: 'المنصة دي مش موجودة.' })])); return frag; }
+    var c = chipFor(p, now);
+    var top = h('div', { class: 'chead', style: '--accent:' + ACCENT[p.id] }, [h('span', { class: 'mono', text: MONO[p.id] }), h('h2', { class: 'sec', style: 'margin:0;flex:1', text: p.name }), chipEl(c)]);
+    frag.appendChild(top);
+    if (p.read_at) { frag.appendChild(h('p', { class: 'when', text: 'اتقرا ' + ago(p.read_at, now) })); }
+    frag.appendChild(h('h3', { class: 'sec', text: 'الأرقام' }));
+    var seenSrc = {};
+    p.metrics.forEach(function (m) {
+      var left = h('div', null, [h('span', { class: 'l', text: m.label })]);
+      var sub = [];
+      if (m.note) { sub.push(m.note); }
+      if (m.state !== 'ok' && m.source === 'login') { sub.push(SOURCE_TXT.login); } else if (m.state === 'unavailable') { sub.push(SOURCE_TXT.none); } else if (m.state === 'ok' && m.source && !seenSrc[m.source]) { seenSrc[m.source] = 1; sub.push(SOURCE_TXT[m.source] || ''); }
+      sub.forEach(function (t) { if (t) { left.appendChild(h('span', { class: 'n', text: t })); } });
+      frag.appendChild(h('div', { class: 'drow' }, [left, valEl(m, 'v')]));
+    });
+    (p.notes || []).forEach(function (t) { frag.appendChild(h('p', { class: 'note', text: t })); });
+    if (p.series && p.series.length) {
+      frag.appendChild(h('h3', { class: 'sec', text: p.series_label || 'يوم بيوم' }));
+      var mx = Math.max.apply(null, p.series.map(function (x) { return x.value; }).concat([1])), bars = h('ul', { class: 'days' });
+      p.series.forEach(function (x) {
+        bars.appendChild(h('li', null, [h('span', { class: 'dv', text: fmt(x.value) }), h('span', { class: 'db' }, [h('span', { style: 'height:' + Math.max(3, Math.round(x.value / mx * 100)) + '%' })]), h('span', { class: 'dd', text: day(x.date + 'T12:00:00+04:00') })]));
+      });
+      frag.appendChild(bars);
+    }
+    if (p.items && p.items.length) {
+      frag.appendChild(h('h3', { class: 'sec', text: ITEMS_TITLE[p.id] || 'آخر المنشورات' }));
+      var ul = h('ul', { class: 'list' });
+      p.items.forEach(function (it) {
+        var li = h('li', { class: 'item' });
+        li.appendChild(h('h4', { text: it.title, dir: 'auto' }));
+        li.appendChild(h('div', { class: 'meta', text: (it.kind || '') + (it.date ? ' · ' + day(it.date) : '') }));
+        var row = h('div', { class: 'row' });
+        (it.metrics || []).forEach(function (m) { var s = h('span', { text: m.label }); s.appendChild(m.value === null ? h('b', { text: 'مستني' }) : h('b', { text: fmt(m.value) })); row.appendChild(s); });
+        li.appendChild(row);
+        if (it.url) { li.appendChild(h('a', { class: 'open', href: it.url, rel: 'noopener', target: '_blank', text: 'افتح على المنصة' })); }
+        ul.appendChild(li);
+      });
+      frag.appendChild(ul);
+    }
+    return frag;
+  }
+
+  function route() {
+    var hash = location.hash || '#/', m = /^#\/p\/([a-z_]+)$/.exec(hash);
+    $main.textContent = '';
+    if (!state.data) {
+      $title.textContent = 'أرقام المهندس'; $back.hidden = true;
+      $main.appendChild(h('div', { class: 'err' }, [h('p', { text: state.loading ? 'بجيب الأرقام...' : (state.error || 'مفيش أرقام محفوظة لسه. اتأكد من النت وجرّب تاني.') })]));
+      renderStrip(); return;
+    }
+    if (m) {
+      var pl = null; state.data.platforms.forEach(function (x) { if (x.id === m[1]) { pl = x; } });
+      $title.textContent = pl ? pl.name : 'أرقام المهندس'; $back.hidden = false; $main.appendChild(detail(m[1]));
+    } else { $title.textContent = 'أرقام المهندس'; $back.hidden = true; $main.appendChild(home()); }
+    if (state.error) { $main.insertBefore(h('div', { class: 'err', role: 'alert', style: 'margin-bottom:12px' }, [h('p', { text: state.error })]), $main.firstChild); }
+    renderStrip();
+  }
+
+  /* ---------- data ---------- */
+  function accept(d, from) {
+    var errs = window.StatsValidate.validate(d);
+    if (errs.length) { return false; }
+    state.data = d; state.from = from; return true;
+  }
+  function saved() { try { return JSON.parse(localStorage.getItem(LAST_KEY)); } catch (e) { return null; } }
+  function load() {
+    if (state.loading) { return; }
+    state.loading = true; $refresh.classList.add('spin');
+    var url = 'data.json?t=' + Date.now();
+    fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error('http'); } return r.json(); }).then(function (d) {
+      if (accept(d, 'live')) { state.error = ''; try { localStorage.setItem(LAST_KEY, JSON.stringify(d)); } catch (e) { /* storage full or blocked */ } }
+      else { throw new Error('bad'); }
+    }).catch(function (e) {
+      var s = saved();
+      if (s && accept(s, 'saved')) { state.error = e && e.message === 'bad' ? 'ملف الأرقام الجديد فيه مشكلة، فبعرض آخر أرقام سليمة.' : ''; }
+      else if (!state.data) { state.error = 'مقدرتش أجيب الأرقام ومفيش نسخة محفوظة.'; }
+    }).then(function () { state.loading = false; $refresh.classList.remove('spin'); route(); });
+  }
+  $refresh.addEventListener('click', load);
+  $back.addEventListener('click', function () { if (history.length > 1) { history.back(); } else { location.hash = '#/'; } });
+  window.addEventListener('hashchange', function () { route(); window.scrollTo(0, 0); $main.focus({ preventScroll: true }); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { load(); } });
+  window.addEventListener('online', load); window.addEventListener('offline', renderStrip);
+  setInterval(function () { if (!document.hidden) { load(); } }, POLL_MS);
+  setInterval(function () { if (state.data && !document.hidden) { route(); } }, 30000);
+  var s0 = saved(); if (s0) { accept(s0, 'saved'); }
+  state.from = state.data ? 'saved' : 'none'; route(); load();
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) { navigator.serviceWorker.register('sw.js').catch(function () { /* app still works without it */ }); }
+})();
