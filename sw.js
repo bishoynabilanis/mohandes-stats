@@ -1,5 +1,5 @@
 'use strict';
-var CACHE = 'ms-shell-v2', SHELL = ['./', 'index.html', 'style.css', 'app.js', 'validate.js', 'manifest.json', '4-kufi-regular.woff', '5-kufi-bold.woff', 'icon-192.png', 'icon-512.png'];
+var CACHE = 'ms-shell-v3', SHELL = ['./', 'index.html', 'style.css', 'app.js', 'validate.js', 'manifest.json', '4-kufi-regular.woff', '5-kufi-bold.woff', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(SHELL.map(function (u) { return c.add(new Request(u, { cache: 'reload' })).catch(function () { return null; }); })); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
