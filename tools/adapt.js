@@ -76,7 +76,7 @@ function adapt(raw) {
     if (typeof m.value === 'string' && /^\d+(\.\d+)?K$/i.test(m.value)) { m = Object.assign({}, m, { value: Math.round(parseFloat(m.value) * 1000) }); }
     if (m.value !== null && typeof m.value === 'object') { skipped.push(key); return; }
     var state = m.status === 'ok' && num(m.value) !== null ? 'ok' : (m.status === 'not_available' ? 'unavailable' : 'waiting');
-    var out = { key: m.metric, label: LABEL[key] || m.metric, value: state === 'ok' ? m.value : null, state: state, source: sourceKind(m.source) };
+    var out = { key: m.metric, label: LABEL[key] || m.metric, value: state === 'ok' ? m.value : null, state: state, source: m.platform === 'trendradar_youtube' ? (/^studio_28d/.test(m.metric) ? 'owner' : 'public') : sourceKind(m.source) };
     if (state === 'ok') { out.read_at = m.readAt; if (!p.read_at || Date.parse(m.readAt) > Date.parse(p.read_at)) { p.read_at = m.readAt; } }
     if (NOTE[key]) { out.note = NOTE[key]; }
     p.metrics.push(out);

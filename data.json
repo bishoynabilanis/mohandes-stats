@@ -803,7 +803,7 @@
      "label": "مشتركين",
      "value": 5,
      "state": "ok",
-     "source": "owner",
+     "source": "public",
      "read_at": "2026-11-29T22:34:00+04:00"
     },
     {
@@ -811,7 +811,7 @@
      "label": "فيديوهات",
      "value": 30,
      "state": "ok",
-     "source": "owner",
+     "source": "public",
      "read_at": "2026-11-29T22:34:00+04:00"
     },
     {
@@ -819,7 +819,7 @@
      "label": "مشاهدات الفيديوهات (مجموع كل فيديو)",
      "value": 399,
      "state": "ok",
-     "source": "owner",
+     "source": "public",
      "read_at": "2026-11-29T22:34:00+04:00"
     },
     {
