@@ -39,5 +39,17 @@
     });
     return e;
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS }; } else { root.StatsValidate = { validate: validate, IDS: IDS }; }
+  /* Next round number for a real count: the smallest milestone above it. Plain gap and progress inside the current step, no estimates.
+     Anything that is not a whole number of zero or more (null, waiting, text) has no goal. */
+  var MILES = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
+  function nextGoal(v) {
+    if (typeof v !== 'number' || !isFinite(v) || v < 0 || Math.floor(v) !== v) { return null; }
+    var prev = 0, i;
+    for (i = 0; i < MILES.length; i++) {
+      if (MILES[i] > v) { return { prev: prev, next: MILES[i], left: MILES[i] - v, pct: Math.round((v - prev) / (MILES[i] - prev) * 100) }; }
+      prev = MILES[i];
+    }
+    return null;
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal }; }
 })(typeof self !== 'undefined' ? self : this);

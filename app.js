@@ -49,6 +49,16 @@
     if (m.state === 'unavailable') { return h('div', { class: (cls || 'v') + ' u', text: 'مش متاح' }); }
     return h('div', { class: (cls || 'v') + ' w', text: 'مستني الرقم' });
   }
+  /* الرقم الجاي: only for a follower count that is a real number (state ok). Waiting or unavailable gets no bar, never a bar at 0. */
+  function goalEl(p) {
+    var k = FOLLOW[p.id], m = k ? metricByKey(p, k) : null;
+    if (!m || m.state !== 'ok') { return null; }
+    var g = window.StatsValidate.nextGoal(m.value);
+    if (!g) { return null; }
+    var label = 'الرقم الجاي: ' + fmt(g.next) + ' ' + m.label + '، باقي ' + fmt(g.left);
+    var bar = h('div', { class: 'gtrack', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(g.pct), 'aria-label': label }, [h('span', { class: 'gfill', style: 'width:' + g.pct + '%' })]);
+    return h('div', { class: 'goal' }, [h('div', { class: 'gtxt' }, [h('span', { text: 'الرقم الجاي ' }), h('b', { text: fmt(g.next) }), h('span', { class: 'gleft', text: 'باقي ' + fmt(g.left) })]), bar]);
+  }
   function metricByKey(p, k) { for (var i = 0; i < p.metrics.length; i++) { if (p.metrics[i].key === k) { return p.metrics[i]; } } return null; }
 
   /* ---------- strip ---------- */
@@ -96,6 +106,7 @@
         mets.appendChild(h('div', { class: 'met' }, [valEl(m), h('div', { class: 'l', text: m.label })]));
       });
       a.appendChild(mets);
+      var gl = goalEl(p); if (gl) { a.appendChild(gl); }
       if (p.read_at) { a.appendChild(h('p', { class: 'when', text: 'اتقرا ' + ago(p.read_at, now) })); }
       a.appendChild(h('div', { class: 'go', html: '<span>التفاصيل</span>' + ICON.go }));
       grid.appendChild(a);
@@ -120,6 +131,7 @@
     var top = h('div', { class: 'chead', style: '--accent:' + ACCENT[p.id] }, [h('span', { class: 'mono', text: MONO[p.id] }), h('h2', { class: 'sec', style: 'margin:0;flex:1', text: p.name }), chipEl(c)]);
     frag.appendChild(top);
     if (p.read_at) { frag.appendChild(h('p', { class: 'when', text: 'اتقرا ' + ago(p.read_at, now) })); }
+    var gd = goalEl(p); if (gd) { frag.appendChild(gd); }
     frag.appendChild(h('h3', { class: 'sec', text: 'الأرقام' }));
     var seenSrc = {};
     p.metrics.forEach(function (m) {
