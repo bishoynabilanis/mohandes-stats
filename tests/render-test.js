@@ -17,6 +17,7 @@ function readApp(f) {
     if (bad === '7') { s = s.replace("'views_last_13_videos', 'videos']", "'views_last_13_videos', 'videos_in_feed']"); }
     if (bad === '1') { s = s.replace("return h('div', { class: (cls || 'v') + ' w', text: 'مستني الرقم' });", "return h('div', { class: (cls || 'v') + ' w', text: '0' });"); }
     if (bad === '4') { s = s.replace("OLD_MS = 24 * 3600 * 1000", "OLD_MS = 1e15"); }
+    if (bad === '10') { s = s.replace("if (!m || m.state !== 'ok') { return null; }\n    var g = window.StatsValidate.nextGoal(m.value);", "if (!m) { return null; }\n    var g = window.StatsValidate.nextGoal(Number(m.value));"); }
   }
   if (f === 'style.css') {
     if (bad === '2') { s = s.replace(".back, .refresh { min-height: 44px; min-width: 44px;", ".back, .refresh { min-height: 30px; min-width: 30px;"); }
@@ -59,6 +60,9 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   chk(['youtube', 'facebook', 'instagram', 'tiktok', 'pinterest', 'blogger', 'site', 'trendradar_youtube'].every(function (id) { return cardHtml(dom, id).length > 50; }), 'eight platform cards');
   chk(/مجموع المتابعين على المنصات \(نفس الشخص ممكن يتحسب أكتر من مرة\)/.test(t) && />\s*71\s*</.test(dom), 'headline total of followers is 71 (36+32+0+2+1)');
   chk(/class="chip ok"/.test(cardHtml(dom, 'youtube')), 'youtube card has the ok chip with its text');
+  chk(/الرقم الجاي[\s\S]*?<b>50<\/b>[\s\S]*?باقي 14/.test(cardHtml(dom, 'youtube')) && /role="progressbar"[^>]*aria-valuenow="44"/.test(cardHtml(dom, 'youtube')), 'youtube card shows the next number 50, 14 to go, bar at 44%');
+  chk(/الرقم الجاي[\s\S]*?<b>10<\/b>[\s\S]*?باقي 10/.test(cardHtml(dom, 'instagram')), 'a real 0 followers shows next 10, 10 to go');
+  chk(!/الرقم الجاي/.test(cardHtml(dom, 'site')) && !/الرقم الجاي/.test(cardHtml(dom, 'blogger')), 'platforms without a follower count get no goal bar');
   chk(/>\s*19\s*</.test(cardHtml(dom, 'youtube')) && !/>\s*15\s*</.test(cardHtml(dom, 'youtube')), 'youtube card shows 19 videos (owner count), not the feed number 15');
   chk(/مش متاح لسه/.test(cardHtml(dom, 'site')) && /مش متاح/.test(cardHtml(dom, 'site')), 'site card says not available');
   chk(/ناقص، في أرقام مستنية/.test(cardHtml(dom, 'pinterest')), 'pinterest card says some numbers are waiting');
@@ -66,6 +70,7 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   var d = base(); d.platforms.forEach(function (p) { if (p.id === 'youtube') { p.state = 'waiting'; delete p.read_at; p.metrics.forEach(function (m) { m.state = 'waiting'; m.value = null; delete m.read_at; }); } });
   fixture = JSON.stringify(d); dom = await dump(U); var yt = cardHtml(dom, 'youtube'), ig = cardHtml(dom, 'instagram');
   chk(/مستني الرقم/.test(yt) && !/class="v( w| u)?">0</.test(yt), 'waiting youtube numbers show the waiting text and no 0');
+  chk(!/الرقم الجاي/.test(yt) && !/progressbar/.test(yt), 'waiting youtube has no goal bar (never a bar at 0)');
   chk(/class="v">0</.test(ig) && /class="chip ok"/.test(ig), 'a real 0 from instagram still shows 0');
   // 3. old data
   d = base(); var old = new Date(Date.now() - 3 * 86400000).toISOString(); d.updated_at = old; d.platforms.forEach(function (p) { if (p.read_at) { p.read_at = old; } p.metrics.forEach(function (m) { if (m.read_at) { m.read_at = old; } }); });
