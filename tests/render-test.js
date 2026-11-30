@@ -77,7 +77,7 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   // 5. detail page
   fixture = JSON.stringify(base()); dom = await dump(U + '#/p/blogger'); t = text(dom);
   chk((dom.match(/class="days"[\s\S]*?<\/ul>/) || [''])[0].split('<li').length - 1 === 7, 'blogger shows 7 day bars');
-  chk(/480 من 493/.test(t) && /مش قرّاء مؤكدين/.test(t) && /469/.test(t) && !/266/.test(t) && !/291/.test(t), 'blogger notes: most views are search/automated traffic, the 17 articles sum to 469 of 493, no stale 266 or 291');
+  chk(/حسب إحصائيات بلوجر: 480 من 493/.test(t) && /مش مؤكد إنهم قرّاء/.test(t) && !/زيارات شكلها آلي/.test(t) && /469/.test(t) && !/266/.test(t) && !/291/.test(t), 'blogger notes: Blogger says 480 of 493 views are US/search, readers not confirmed, the 17 articles sum to 469 of 493, no stale 266 or 291');
   chk(/الغلاية/.test(t), 'blogger lists posts with Arabic names');
   pr = probe(dom); chk(pr && !pr.over && pr.tap.length === 0 && pr.small.length === 0 && pr.cut.length === 0, 'blogger detail passes the size checks ' + (pr ? JSON.stringify(pr).slice(0, 200) : 'no probe'));
   dom = await dump(U + '#/p/youtube'); t = text(dom); pr = probe(dom);
