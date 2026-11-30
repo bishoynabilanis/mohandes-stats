@@ -7,7 +7,7 @@ var fs = require('fs'), path = require('path'), V = require('../validate.js');
 var FRESH_MS = 48 * 3600 * 1000;
 var ORDER = ['youtube', 'facebook', 'instagram', 'tiktok', 'pinterest', 'blogger', 'site', 'trendradar_youtube'];
 var PUBLIC_ALLOWED = {
-  youtube: ['subscribers', 'videos_in_feed', 'views_last_13_videos'], trendradar_youtube: ['subscribers', 'views_last_15_videos'],
+  youtube: ['subscribers', 'views_last_13_videos'], trendradar_youtube: ['subscribers', 'views_last_15_videos'],
   tiktok: ['followers', 'videos', 'likes_total'], blogger: ['posts'], pinterest: ['followers']
 };
 function t(s) { return Date.parse(s) || 0; }
