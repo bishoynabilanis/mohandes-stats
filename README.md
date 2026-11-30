@@ -11,15 +11,18 @@ A free, installable web app (PWA). Egyptian Arabic, right to left, mobile first.
 - The app reloads `data.json` when opened, when the app comes back to the screen, and every 60 seconds while open. Offline it shows the last saved numbers and says so.
 - How fresh the numbers are depends only on when `data.json` was last committed.
 
-## Updating the numbers
-```
-node tools/adapt.js raw.json > data.json
-node tests/contract-test.js && node tests/render-test.js && node tests/contrast-test.js
-```
-`raw.json` is the reach file `{updatedAt, metrics[], youtubeVideos[]}`. The adapter maps it to the contract and refuses a file that breaks it.
+## Updating the numbers (automatic)
+Two input files, one output:
+- `public.json`: read every hour by a free GitHub Action (`.github/workflows/refresh.yml`, `tools/fetch-public.js`) from public pages only, with no login and no key. A source that fails keeps its last values (older read time, never 0).
+- `owner.json`: numbers entered by the owner (Facebook, Instagram, Studio, Blogger views, site). Updated by a commit, which also triggers the Action.
+- `data.json`: built by `tools/build.js`. A fresh owner value (under 48 hours old) always wins over a public one. A public value fills a gap, or replaces an owner value older than 48 hours when it is newer. The build refuses a file that breaks the contract, a public value outside the allowed list or not marked public, a jump above 3x on a number of 50 or more, and a time going backwards. When it refuses, the last good `data.json` stays and the run shows red.
+- The Action may commit only `public.json` and `data.json`. It uses the built-in GitHub token and no stored secret.
+
+By hand: `node tools/build.js` (after editing `owner.json`), and for a raw reach file `node tools/adapt.js raw.json > owner.json`.
 
 ## Tests
 - `tests/contract-test.js`: contract and adapter (bad modes `CONTRACT_BAD=1..3` must fail).
+- `tests/refresh-test.js`: merge rules, guards, reader parsing and the workflow path guard (bad modes `REFRESH_BAD=1..7` must fail).
 - `tests/render-test.js`: real render in headless Chrome at 390px (bad modes `RENDER_BAD=1..4` must fail).
 - `tests/contrast-test.js`: text 4.5:1 and graphics 3:1 (bad modes `CONTRAST_BAD=1..2` must fail).
 

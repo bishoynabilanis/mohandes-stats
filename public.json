@@ -1,0 +1,570 @@
+{
+ "version": 1,
+ "updated_at": "2026-11-30T03:55:06.554Z",
+ "platforms": [
+  {
+   "id": "youtube",
+   "name": "يوتيوب",
+   "metrics": [
+    {
+     "key": "subscribers",
+     "label": "مشتركين",
+     "value": 36,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-30T03:55:06.554Z"
+    },
+    {
+     "key": "videos_in_feed",
+     "label": "فيديوهات",
+     "value": 15,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-30T03:55:06.554Z"
+    },
+    {
+     "key": "views_last_13_videos",
+     "label": "مشاهدات الفيديوهات الأخيرة",
+     "value": 3295,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-30T03:55:06.554Z",
+     "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
+    }
+   ],
+   "items": [
+    {
+     "title": "مفرمة اللحمة بتقف؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/wic2zG5UrmI",
+     "date": "2026-11-29T21:14:34+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "ماكينة الحلاقة مش بتشحن؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/CtLchIKkasU",
+     "date": "2026-11-29T20:59:18+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 33
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "القهوة طالعة فاترة؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/LA4W0YjhmhI",
+     "date": "2026-11-29T20:43:50+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 28
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "الخلّاط اليدوي بيبطّأ؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/hJP0QxWJacA",
+     "date": "2026-11-29T20:29:55+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 25
+      },
+      {
+       "label": "إعجابات",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "title": "العصّارة بتقف فجأة؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/H8fgYmQUeSU",
+     "date": "2026-11-29T19:57:56+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 57
+      },
+      {
+       "label": "إعجابات",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "title": "الأرز طالع ني؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/ydVWbvFZef0",
+     "date": "2026-11-29T19:42:40+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 65
+      },
+      {
+       "label": "إعجابات",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "title": "طبق الميكروويف مش بيلف؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/BZElsg3c9_Y",
+     "date": "2026-11-29T15:08:21+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 116
+      },
+      {
+       "label": "إعجابات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "غسالة الأطباق بتسرّب ميّة؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/QNaFQEkWOeI",
+     "date": "2026-11-29T15:06:56+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 143
+      },
+      {
+       "label": "إعجابات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "التوستر مش بيسخن؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/3HW8TixCXwo",
+     "date": "2026-11-29T15:02:16+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 193
+      },
+      {
+       "label": "إعجابات",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "title": "المروحة بتزن ومش بتلف؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/Ufhzkd_6Dro",
+     "date": "2026-11-29T15:00:26+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 248
+      },
+      {
+       "label": "إعجابات",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "title": "الخلاط مش بيلف؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/8luFh_ngEd8",
+     "date": "2026-11-29T14:33:47+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1117
+      },
+      {
+       "label": "إعجابات",
+       "value": 6
+      }
+     ]
+    },
+    {
+     "title": "السشوار بيفصل لوحده؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/2ZzzDUbHXhU",
+     "date": "2026-11-28T19:43:24+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 5
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "السخان شغال والمية فاترة؟ ممكن يكون السبب قشور الجير #Shorts",
+     "url": "https://www.youtube.com/shorts/WvLbQlxKKbs",
+     "date": "2026-11-25T13:30:10+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1265
+      },
+      {
+       "label": "إعجابات",
+       "value": 8
+      }
+     ]
+    },
+    {
+     "title": "الغسالة مش بتلف؟ 4 أسباب شائعة والحل خطوة بخطوة",
+     "url": "https://www.youtube.com/watch?v=MZLr8v4XK2Y",
+     "date": "2026-11-25T08:21:08+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 5
+      },
+      {
+       "label": "إعجابات",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "title": "الغسالة مش بتلف؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/alQs0yjNNQc",
+     "date": "2026-11-25T07:35:34+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1274
+      },
+      {
+       "label": "إعجابات",
+       "value": 8
+      }
+     ]
+    }
+   ],
+   "read_at": "2026-11-30T03:55:06.554Z",
+   "state": "ok"
+  },
+  {
+   "id": "facebook",
+   "name": "فيسبوك",
+   "metrics": [],
+   "state": "waiting"
+  },
+  {
+   "id": "instagram",
+   "name": "إنستجرام",
+   "metrics": [],
+   "state": "waiting"
+  },
+  {
+   "id": "tiktok",
+   "name": "تيك توك",
+   "metrics": [
+    {
+     "key": "followers",
+     "label": "متابعين",
+     "value": 2,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-30T03:55:06.554Z"
+    },
+    {
+     "key": "videos",
+     "label": "فيديوهات",
+     "value": 4,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-30T03:55:06.554Z"
+    },
+    {
+     "key": "likes_total",
+     "label": "إعجابات",
+     "value": 2,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-30T03:55:06.554Z"
+    }
+   ],
+   "read_at": "2026-11-30T03:55:06.554Z",
+   "state": "ok"
+  },
+  {
+   "id": "pinterest",
+   "name": "بنترست",
+   "metrics": [
+    {
+     "key": "followers",
+     "label": "متابعين",
+     "value": 1,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-30T03:55:06.554Z"
+    }
+   ],
+   "read_at": "2026-11-30T03:55:06.554Z",
+   "state": "ok"
+  },
+  {
+   "id": "blogger",
+   "name": "المدونة",
+   "metrics": [
+    {
+     "key": "posts",
+     "label": "مقالات",
+     "value": 17,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-30T03:55:06.554Z"
+    }
+   ],
+   "read_at": "2026-11-30T03:55:06.554Z",
+   "state": "ok"
+  },
+  {
+   "id": "site",
+   "name": "الموقع",
+   "metrics": [],
+   "state": "waiting"
+  },
+  {
+   "id": "trendradar_youtube",
+   "name": "تريند رادار (يوتيوب)",
+   "metrics": [
+    {
+     "key": "subscribers",
+     "label": "مشتركين",
+     "value": 5,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-30T03:55:06.554Z"
+    },
+    {
+     "key": "views_last_15_videos",
+     "label": "مشاهدات آخر ١٥ فيديو",
+     "value": 295,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-30T03:55:06.554Z",
+     "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
+    }
+   ],
+   "items": [
+    {
+     "title": "Pakistan Sends Troops to Saudi Arabia, Military Says (Nov 29, 2026)",
+     "url": "https://www.youtube.com/shorts/aXT83KTetiA",
+     "date": "2026-11-29T13:58:42+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "title": "Taiwan Local Elections: DPP Wins 10 of 22 Races, KMT 11 (Nov 28, 2026)",
+     "url": "https://www.youtube.com/shorts/6n5kEY8-YnQ",
+     "date": "2026-11-29T07:05:36+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 11
+      }
+     ]
+    },
+    {
+     "title": "Google Halts Belgian Data Centre Construction (Nov 28, 2026)",
+     "url": "https://www.youtube.com/shorts/vdRaS1mW1iw",
+     "date": "2026-11-29T06:45:25+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "title": "Eight killed in Peru military helicopter crash",
+     "url": "https://www.youtube.com/shorts/HiGdJqQdiNc",
+     "date": "2026-11-29T06:30:33+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "title": "Uganda starts Africa's first mRNA Ebola vaccine trial",
+     "url": "https://www.youtube.com/shorts/2DQjsP9GZGg",
+     "date": "2026-11-29T06:03:42+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "Tirana protest: clashes, 8 injured, per health ministry",
+     "url": "https://www.youtube.com/shorts/Y5EcSCsX6jQ",
+     "date": "2026-11-28T19:12:57+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 11
+      }
+     ]
+    },
+    {
+     "title": "OpenAI countersues Apple over trade secrets",
+     "url": "https://www.youtube.com/shorts/rQOuUd2wh-c",
+     "date": "2026-11-28T08:13:33+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 6
+      }
+     ]
+    },
+    {
+     "title": "Argentina bans central bank from printing money for government",
+     "url": "https://www.youtube.com/shorts/Oo30DnzM2CQ",
+     "date": "2026-11-28T07:51:54+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 5
+      }
+     ]
+    },
+    {
+     "title": "Hera finds stadium-sized crater on asteroid Dimorphos",
+     "url": "https://www.youtube.com/shorts/b54tkp1prI0",
+     "date": "2026-11-28T07:31:01+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "El Nino floods hit Peru and Ecuador | Trend Radar AI",
+     "url": "https://www.youtube.com/shorts/s3skktnKpu0",
+     "date": "2026-11-28T07:11:04+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 6
+      }
+     ]
+    },
+    {
+     "title": "AI labs may hold encryption 'bombshell' | Trend Radar AI",
+     "url": "https://www.youtube.com/shorts/6UmoacLO7gs",
+     "date": "2026-11-28T06:54:50+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 9
+      }
+     ]
+    },
+    {
+     "title": "USWNT qualifies for 2027 World Cup after 8-0 win | Trend Radar AI",
+     "url": "https://www.youtube.com/shorts/u9h6geVrxtI",
+     "date": "2026-11-28T06:38:11+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 39
+      }
+     ]
+    },
+    {
+     "title": "CENTCOM: US disables ship over Iran blockade | Trend Radar AI",
+     "url": "https://www.youtube.com/shorts/HTWeyfD2sAk",
+     "date": "2026-11-28T06:16:59+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 13
+      }
+     ]
+    },
+    {
+     "title": "MSF says Israeli strike killed two staff; army disputes | Trend Radar AI",
+     "url": "https://www.youtube.com/shorts/8JLCMlQCEIE",
+     "date": "2026-11-28T06:00:27+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 175
+      }
+     ]
+    },
+    {
+     "title": "Houthis Say Saudi Strike Kills 11+ #Shorts",
+     "url": "https://www.youtube.com/shorts/Yc0PqGTrZG8",
+     "date": "2026-11-27T11:32:10+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 5
+      }
+     ]
+    }
+   ],
+   "read_at": "2026-11-30T03:55:06.554Z",
+   "state": "ok"
+  }
+ ]
+}

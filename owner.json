@@ -1,0 +1,1182 @@
+{
+ "version": 1,
+ "updated_at": "2026-11-29T22:34:00+04:00",
+ "platforms": [
+  {
+   "id": "youtube",
+   "name": "يوتيوب",
+   "metrics": [
+    {
+     "key": "subscribers",
+     "label": "مشتركين",
+     "value": 36,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:27:00+04:00"
+    },
+    {
+     "key": "views_last_13_videos",
+     "label": "مشاهدات الفيديوهات الأخيرة",
+     "value": 5480,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:27:00+04:00",
+     "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
+    },
+    {
+     "key": "videos_in_feed",
+     "label": "فيديوهات",
+     "value": 13,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-29T22:23:00+04:00"
+    }
+   ],
+   "items": [
+    {
+     "title": "طبق الميكروويف مش بيلف؟",
+     "url": null,
+     "date": "2026-11-29T15:08:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 72
+      },
+      {
+       "label": "إعجابات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "غسالة الأطباق بتسرّب ميّة؟",
+     "url": null,
+     "date": "2026-11-29T15:06:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 45
+      }
+     ]
+    },
+    {
+     "title": "التوستر مش بيسخن؟",
+     "url": null,
+     "date": "2026-11-29T15:02:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 107
+      },
+      {
+       "label": "آخر ٤٨ ساعة",
+       "value": 136
+      }
+     ]
+    },
+    {
+     "title": "المروحة بتزن ومش بتلف؟",
+     "url": null,
+     "date": "2026-11-29T15:00:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 66
+      },
+      {
+       "label": "آخر ٤٨ ساعة",
+       "value": 86
+      }
+     ]
+    },
+    {
+     "title": "الخلاط مش بيلف؟",
+     "url": null,
+     "date": "2026-11-29T14:33:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 586
+      },
+      {
+       "label": "تعليقات",
+       "value": 5
+      },
+      {
+       "label": "آخر ٤٨ ساعة",
+       "value": 823
+      }
+     ]
+    },
+    {
+     "title": "السشوار بيفصل لوحده؟",
+     "url": null,
+     "date": "2026-11-28T19:43:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "السخان شغال والمية فاترة؟",
+     "url": null,
+     "date": "2026-11-25T13:30:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1264
+      }
+     ]
+    },
+    {
+     "title": "الغسالة مش بتلف؟ 4 أسباب",
+     "url": null,
+     "date": "2026-11-25T08:21:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 5
+      }
+     ]
+    },
+    {
+     "title": "الغسالة مش بتلف؟",
+     "url": null,
+     "date": "2026-11-25T07:35:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1274
+      }
+     ]
+    },
+    {
+     "title": "الغسالة مش بتصرف؟ خطوات فحص آمنة",
+     "url": null,
+     "date": "2026-11-24T18:19:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1304
+      }
+     ]
+    },
+    {
+     "title": "المكنسة شفطها ضعيف؟",
+     "url": null,
+     "date": "2026-11-23T13:15:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 12
+      }
+     ]
+    },
+    {
+     "title": "الكاتل مش بيسخّن؟ خطوات فحص آمنة",
+     "url": null,
+     "date": "2026-11-23T11:51:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 302
+      }
+     ]
+    },
+    {
+     "title": "طريقة عمل السيريا الكهربائية",
+     "url": null,
+     "date": "2026-09-14T12:09:00Z",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 440
+      }
+     ]
+    }
+   ],
+   "read_at": "2026-11-29T22:27:00+04:00",
+   "state": "ok"
+  },
+  {
+   "id": "facebook",
+   "name": "فيسبوك",
+   "metrics": [
+    {
+     "key": "followers",
+     "label": "متابعين",
+     "value": 32,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:25:00+04:00"
+    },
+    {
+     "key": "reach_7d",
+     "label": "وصل لكام واحد (٧ أيام)",
+     "value": 68,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:25:00+04:00",
+     "note": "ناس مختلفة شافت المحتوى في آخر ٧ أيام."
+    },
+    {
+     "key": "engagement_7d",
+     "label": "تفاعل (٧ أيام)",
+     "value": 22,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:25:00+04:00",
+     "note": "تفاعل المنشورات في نفس الـ٧ أيام."
+    },
+    {
+     "key": "posts_7d",
+     "label": "منشورات (٧ أيام)",
+     "value": 33,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:25:00+04:00"
+    }
+   ],
+   "items": [
+    {
+     "title": "Rice",
+     "url": "https://www.facebook.com/122119368093488381/posts/122131318911488381",
+     "date": "2026-11-29T18:01:00+04:00",
+     "kind": "منشور",
+     "metrics": [
+      {
+       "label": "تفاعلات",
+       "value": 2
+      },
+      {
+       "label": "إعجابات",
+       "value": 1
+      },
+      {
+       "label": "مشاركات",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "title": "Make-fridge",
+     "url": "https://www.facebook.com/122119368093488381/posts/122130386013488381",
+     "date": "2026-11-27T18:00:00+04:00",
+     "kind": "منشور",
+     "metrics": [
+      {
+       "label": "تفاعلات",
+       "value": 2
+      },
+      {
+       "label": "إعجابات",
+       "value": 1
+      },
+      {
+       "label": "مشاركات",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "title": "Shared post",
+     "url": null,
+     "date": "2026-11-25T15:10:00+04:00",
+     "kind": "منشور",
+     "metrics": [
+      {
+       "label": "تفاعلات",
+       "value": 2
+      },
+      {
+       "label": "إعجابات",
+       "value": 2
+      },
+      {
+       "label": "مشاركات",
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "read_at": "2026-11-29T22:25:00+04:00",
+   "state": "ok"
+  },
+  {
+   "id": "instagram",
+   "name": "إنستجرام",
+   "metrics": [
+    {
+     "key": "followers",
+     "label": "متابعين",
+     "value": 0,
+     "state": "ok",
+     "source": "api",
+     "read_at": "2026-11-29T22:24:56+04:00"
+    },
+    {
+     "key": "following",
+     "label": "بيتابع",
+     "value": 0,
+     "state": "ok",
+     "source": "api",
+     "read_at": "2026-11-29T22:24:56+04:00"
+    },
+    {
+     "key": "media",
+     "label": "منشورات",
+     "value": 2,
+     "state": "ok",
+     "source": "api",
+     "read_at": "2026-11-29T22:24:56+04:00"
+    },
+    {
+     "key": "post_reach",
+     "label": "وصول المنشورات",
+     "value": 0,
+     "state": "ok",
+     "source": "api",
+     "read_at": "2026-11-29T22:24:56+04:00",
+     "note": "الحساب اتفتح يوم ٢٨ نوفمبر، والأرقام لسه صغيرة."
+    },
+    {
+     "key": "likes",
+     "label": "إعجابات",
+     "value": 0,
+     "state": "ok",
+     "source": "api",
+     "read_at": "2026-11-29T22:24:56+04:00"
+    },
+    {
+     "key": "comments",
+     "label": "تعليقات",
+     "value": 0,
+     "state": "ok",
+     "source": "api",
+     "read_at": "2026-11-29T22:24:56+04:00"
+    },
+    {
+     "key": "saves",
+     "label": "حفظ",
+     "value": 0,
+     "state": "ok",
+     "source": "api",
+     "read_at": "2026-11-29T22:24:56+04:00"
+    }
+   ],
+   "items": [
+    {
+     "title": "منشور متعدد الصور",
+     "url": "https://www.instagram.com/p/DgVdPW4EjYj/",
+     "date": "2026-11-29T22:19:00+04:00",
+     "kind": "منشور",
+     "metrics": [
+      {
+       "label": "وصول",
+       "value": 0
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      },
+      {
+       "label": "تعليقات",
+       "value": 0
+      },
+      {
+       "label": "حفظ",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "منشور صورة",
+     "url": "https://www.instagram.com/p/DgSpFR5Egjq/",
+     "date": "2026-11-28T20:05:00+04:00",
+     "kind": "منشور",
+     "metrics": [
+      {
+       "label": "وصول",
+       "value": 0
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      },
+      {
+       "label": "تعليقات",
+       "value": 0
+      },
+      {
+       "label": "حفظ",
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "read_at": "2026-11-29T22:24:56+04:00",
+   "state": "ok"
+  },
+  {
+   "id": "tiktok",
+   "name": "تيك توك",
+   "metrics": [
+    {
+     "key": "followers",
+     "label": "متابعين",
+     "value": 2,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-29T22:23:00+04:00"
+    },
+    {
+     "key": "videos",
+     "label": "فيديوهات",
+     "value": 4,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-29T22:23:00+04:00"
+    },
+    {
+     "key": "likes_total",
+     "label": "إعجابات",
+     "value": 2,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-29T22:23:00+04:00"
+    }
+   ],
+   "read_at": "2026-11-29T22:23:00+04:00",
+   "state": "ok"
+  },
+  {
+   "id": "pinterest",
+   "name": "بنترست",
+   "metrics": [
+    {
+     "key": "followers",
+     "label": "متابعين",
+     "value": 1,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-29T22:27:41+04:00"
+    },
+    {
+     "key": "following",
+     "label": "بيتابع",
+     "value": 0,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-29T22:27:41+04:00"
+    },
+    {
+     "key": "pins",
+     "label": "دبابيس",
+     "value": 6,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-29T22:27:41+04:00"
+    },
+    {
+     "key": "monthly_views",
+     "label": "مشاهدات الشهر",
+     "value": null,
+     "state": "waiting",
+     "source": "public"
+    }
+   ],
+   "items": [
+    {
+     "title": "microwave pin",
+     "url": "https://www.pinterest.com/pin/261701428343823187/",
+     "date": null,
+     "kind": "دبوس",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      },
+      {
+       "label": "حفظ",
+       "value": 0
+      },
+      {
+       "label": "نقرات",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "sandwich-maker pin",
+     "url": null,
+     "date": null,
+     "kind": "دبوس",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 49
+      },
+      {
+       "label": "حفظ",
+       "value": 0
+      },
+      {
+       "label": "نقرات",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "read_at": "2026-11-29T22:27:41+04:00",
+   "state": "partial"
+  },
+  {
+   "id": "blogger",
+   "name": "المدونة",
+   "metrics": [
+    {
+     "key": "posts",
+     "label": "مقالات",
+     "value": 11,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-29T22:23:00+04:00"
+    },
+    {
+     "key": "views_today",
+     "label": "مشاهدات النهارده",
+     "value": 89,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:28:00+04:00",
+     "note": "اليوم بتوقيت بلوجر (المحيط الهادي)."
+    },
+    {
+     "key": "views_yesterday",
+     "label": "مشاهدات إمبارح",
+     "value": 95,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:28:00+04:00",
+     "note": "إمبارح بتوقيت بلوجر (المحيط الهادي)."
+    },
+    {
+     "key": "views_7d",
+     "label": "مشاهدات ٧ أيام",
+     "value": 291,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:28:00+04:00"
+    },
+    {
+     "key": "views_month",
+     "label": "مشاهدات الشهر",
+     "value": 291,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:28:00+04:00"
+    },
+    {
+     "key": "views_all_time",
+     "label": "كل المشاهدات",
+     "value": 291,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:28:00+04:00",
+     "note": "المدونة بدأت يوم ٢٥ نوفمبر."
+    },
+    {
+     "key": "followers",
+     "label": "متابعين",
+     "value": 0,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:28:00+04:00"
+    },
+    {
+     "key": "comments",
+     "label": "تعليقات",
+     "value": 0,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:28:00+04:00"
+    }
+   ],
+   "items": [
+    {
+     "title": "الغلاية",
+     "url": null,
+     "date": null,
+     "kind": "مقال",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 103
+      }
+     ]
+    },
+    {
+     "title": "السخان",
+     "url": null,
+     "date": null,
+     "kind": "مقال",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 43
+      }
+     ]
+    },
+    {
+     "title": "مقال الخلاط (الشورت)",
+     "url": null,
+     "date": null,
+     "kind": "مقال",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 31
+      }
+     ]
+    },
+    {
+     "title": "جدول الصيانة",
+     "url": null,
+     "date": null,
+     "kind": "مقال",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 30
+      }
+     ]
+    },
+    {
+     "title": "الغسالة",
+     "url": null,
+     "date": null,
+     "kind": "مقال",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 27
+      }
+     ]
+    },
+    {
+     "title": "الميكروويف",
+     "url": null,
+     "date": null,
+     "kind": "مقال",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 8
+      }
+     ]
+    },
+    {
+     "title": "المكنسة",
+     "url": null,
+     "date": null,
+     "kind": "مقال",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 8
+      }
+     ]
+    },
+    {
+     "title": "غسالة الأطباق",
+     "url": null,
+     "date": null,
+     "kind": "مقال",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 6
+      }
+     ]
+    },
+    {
+     "title": "الخلاط (٥ أسباب)",
+     "url": null,
+     "date": null,
+     "kind": "مقال",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "title": "السشوار",
+     "url": null,
+     "date": null,
+     "kind": "مقال",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "غسالة LG",
+     "url": null,
+     "date": null,
+     "kind": "مقال",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "read_at": "2026-11-29T22:28:00+04:00",
+   "series": [
+    {
+     "date": "2026-11-25",
+     "value": 96
+    },
+    {
+     "date": "2026-11-26",
+     "value": 8
+    },
+    {
+     "date": "2026-11-27",
+     "value": 3
+    },
+    {
+     "date": "2026-11-28",
+     "value": 95
+    },
+    {
+     "date": "2026-11-29",
+     "value": 89
+    }
+   ],
+   "series_label": "مشاهدات يوم بيوم",
+   "notes": [
+    "مجموع مشاهدات المقالات 266 أقل من إجمالي المدونة 291. الإجمالي هو الرقم الأصلي، وفرق المشاهدات مش مفسّر (ممكن صفحات تانية غير المقالات)."
+   ],
+   "state": "ok"
+  },
+  {
+   "id": "site",
+   "name": "الموقع",
+   "metrics": [
+    {
+     "key": "visits",
+     "label": "زيارات",
+     "value": null,
+     "state": "unavailable",
+     "source": "none"
+    }
+   ],
+   "state": "unavailable"
+  },
+  {
+   "id": "trendradar_youtube",
+   "name": "تريند رادار (يوتيوب)",
+   "metrics": [
+    {
+     "key": "subscribers",
+     "label": "مشتركين",
+     "value": 5,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-29T22:34:00+04:00"
+    },
+    {
+     "key": "videos",
+     "label": "فيديوهات",
+     "value": 30,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-29T22:34:00+04:00"
+    },
+    {
+     "key": "lifetime_views_per_video_sum",
+     "label": "مشاهدات الفيديوهات (مجموع كل فيديو)",
+     "value": 399,
+     "state": "ok",
+     "source": "public",
+     "read_at": "2026-11-29T22:34:00+04:00"
+    },
+    {
+     "key": "studio_28d_views_displayed",
+     "label": "مشاهدات ٢٨ يوم (تقريبي، من لوحة ستوديو)",
+     "value": 2700,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:34:00+04:00",
+     "note": "الرقم تقريبي زي ما معروض في ستوديو (٢٫٧ ألف)، ومش بيطابق مجموع الفيديوهات. السبب مش معروف، فعرضناهم الاتنين من غير دمج."
+    },
+    {
+     "key": "studio_28d_watch_hours_displayed",
+     "label": "ساعات المشاهدة ٢٨ يوم (من لوحة ستوديو)",
+     "value": 6.8,
+     "state": "ok",
+     "source": "owner",
+     "read_at": "2026-11-29T22:34:00+04:00"
+    }
+   ],
+   "items": [
+    {
+     "title": "Pakistan troops to Saudi",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "Taiwan local elections",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 9
+      }
+     ]
+    },
+    {
+     "title": "Google halts Belgian data centre",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "Peru helicopter crash",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "Uganda mRNA Ebola trial",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "title": "USWNT qualifies",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 36
+      }
+     ]
+    },
+    {
+     "title": "MSF staff killed",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 159
+      }
+     ]
+    },
+    {
+     "title": "CENTCOM disables ship",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 13
+      }
+     ]
+    },
+    {
+     "title": "Tirana protest",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 9
+      }
+     ]
+    },
+    {
+     "title": "AI labs encryption",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 9
+      }
+     ]
+    },
+    {
+     "title": "OpenAI countersues Apple",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 6
+      }
+     ]
+    },
+    {
+     "title": "El Nino floods",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 6
+      }
+     ]
+    },
+    {
+     "title": "Argentina central bank",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 5
+      }
+     ]
+    },
+    {
+     "title": "Hera crater",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "Trump Pickaxe Mountain",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 31
+      }
+     ]
+    },
+    {
+     "title": "GPT-6.2",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 18
+      }
+     ]
+    },
+    {
+     "title": "Huawei HBM",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "title": "Saudi coalition Houthi targets",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "title": "FIFA cyberattack",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 12
+      }
+     ]
+    },
+    {
+     "title": "EU Tesla vote",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 6
+      }
+     ]
+    },
+    {
+     "title": "JERA talks",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 6
+      }
+     ]
+    },
+    {
+     "title": "AI tools Nov 5",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 5
+      }
+     ]
+    },
+    {
+     "title": "Houthis Saudi strike",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 5
+      }
+     ]
+    },
+    {
+     "title": "AI British courtrooms",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 5
+      }
+     ]
+    },
+    {
+     "title": "Canada AI compute",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "title": "Ukraine drone raid",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "title": "Claude API",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "AFP cyberattack",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "Iran warning shots F-16",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "title": "Gulf states Kuwait drone",
+     "url": null,
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "read_at": "2026-11-29T22:34:00+04:00",
+   "notes": [
+    "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
+   ],
+   "state": "ok"
+  }
+ ]
+}
