@@ -1,5 +1,5 @@
 /* Auto-refresh test: owner/public merge, guards, workflow path guard. Run: node tests/refresh-test.js
-   REFRESH_BAD=1..7 must FAIL (1 public beats fresh owner, 2 allowlist off, 3 jump check off, 4 stale owner never replaced, 5 public source check off, 6 workflow commits everything, 7 rounded numbers guessed). */
+   REFRESH_BAD=1..7 must FAIL (1 public beats fresh owner, 2 allowlist off, 3 jump check off, 4 stale owner never replaced, 5 public source check off, 6 workflow commits everything, 7 rounded numbers guessed, 8 public zero over a real count allowed). */
 'use strict';
 var fs = require('fs'), path = require('path');
 var root = path.join(__dirname, '..'), bad = process.env.REFRESH_BAD, fails = 0, n = 0;
@@ -7,6 +7,7 @@ function chk(c, m) { n++; if (!c) { fails++; console.log('FAIL: ' + m); } }
 var B = require('../tools/build.js'), V = require('../validate.js');
 var opts = {};
 if (bad === '1') { opts.publicAlways = true; } if (bad === '2') { opts.skipAllowlist = true; } if (bad === '3') { opts.skipJump = true; }
+if (bad === '8') { opts.skipZeroGuard = true; }
 if (bad === '4') { opts.ownerAlways = true; } if (bad === '5') { opts.skipSourceCheck = true; }
 var NOW = Date.parse('2026-11-30T12:00:00Z');
 function iso(h) { return new Date(NOW - h * 3600e3).toISOString(); }
@@ -35,6 +36,12 @@ chk(r.data || r.errors, 'small base numbers do not trigger the jump check');
 var big = file({ youtube: [['subscribers', 1000, 5]] });
 r = B.build(file({}), file({ youtube: [['subscribers', 9000, 0.5, 'public']] }), big, NOW, opts);
 chk(r.errors && r.errors.join().indexOf('jump held') >= 0, 'a 9x jump is held, data.json stays');
+r = B.build(file({}), file({ youtube: [['subscribers', 0, 0.5, 'public']] }), prev, NOW, opts);
+chk(r.data && val(r, 'youtube', 'subscribers') === 36, 'a public 0 over an old real count (36) keeps 36');
+r = B.build(file({ youtube: [['subscribers', 0, 0.5]] }), file({}), prev, NOW, opts);
+chk(r.data && val(r, 'youtube', 'subscribers') === 0, 'a real 0 from owner.json is still accepted');
+r = B.build(file({}), file({ tiktok: [['followers', 0, 0.5, 'public']] }), prev, NOW, opts);
+chk(r.data && val(r, 'tiktok', 'followers') === 0, 'a public 0 with no earlier real count is accepted as it is');
 var broken = file({}); broken.platforms[0].metrics.push({ key: 'x', label: 'x', value: 0, state: 'waiting' });
 r = B.build(file({}), broken, prev, NOW, opts); chk(r.errors && r.errors.length > 0, 'a file with a waiting value of 0 is refused (never 0)');
 r = B.build(file({}), file({}), file({ youtube: [['subscribers', 1, -5]] }), NOW, opts); chk(r.data, 'empty public.json does not wipe anything');

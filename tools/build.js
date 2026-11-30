@@ -1,4 +1,4 @@
-/* Builds data.json from owner.json (values relayed by the owner agents) and public.json (read hourly from public pages by the Action).
+/* Builds data.json from owner.json (numbers entered by the owner) and public.json (read hourly from public pages by the Action).
    Rules: a fresh owner value (read within 48 h) wins over a public one for views and other analytics; for plain counts (subscribers, followers, posts, videos) the newer read wins. A public value fills a gap, or replaces an owner value older than 48 h
    only when the public one is newer. Nothing is ever turned into 0. A file that breaks the contract, or a number that jumps too far, is refused
    and the last good data.json stays. Run: node tools/build.js   (exit 1 = refused, nothing written) */
@@ -67,12 +67,21 @@ function jumps(prev, next, opts) {
   if (t(next.updated_at) < t(prev.updated_at)) { e.push('updated_at went backwards'); }
   return e;
 }
+/* A public 0 over an earlier real count is treated as "not read": the old value stays. A real 0 from owner.json is untouched. */
+function dropPublicZeros(pub, prev, opts) {
+  if (opts && opts.skipZeroGuard) { return pub; }
+  var pm = {}; (prev.platforms || []).forEach(function (p) { (p.metrics || []).forEach(function (m) { if (m.state === 'ok' && typeof m.value === 'number') { pm[p.id + '.' + m.key] = m; } }); });
+  var out = JSON.parse(JSON.stringify(pub));
+  (out.platforms || []).forEach(function (p) { p.metrics = (p.metrics || []).map(function (m) { var o = pm[p.id + '.' + m.key]; return (m.state === 'ok' && m.value === 0 && o && o.value > 0) ? JSON.parse(JSON.stringify(o)) : m; }); });
+  return out;
+}
 function build(owner, pub, prev, now, opts) {
   var errs = [];
   V.validate(owner).forEach(function (x) { errs.push('owner.json: ' + x); });
   V.validate(pub).forEach(function (x) { errs.push('public.json: ' + x); });
   errs = errs.concat(checkPublic(pub, opts));
   if (errs.length) { return { errors: errs }; }
+  pub = dropPublicZeros(pub, prev, opts);
   var next = merge(owner, pub, now, opts), v = V.validate(next);
   if (v.length) { return { errors: v.map(function (x) { return 'merged: ' + x; }) }; }
   var j = jumps(prev, next, opts); if (j.length) { return { errors: j }; }

@@ -14,7 +14,7 @@ A free, installable web app (PWA). Egyptian Arabic, right to left, mobile first.
 ## Updating the numbers (automatic)
 Two input files, one output:
 - `public.json`: read every hour by a free GitHub Action (`.github/workflows/refresh.yml`, `tools/fetch-public.js`) from public pages only, with no login and no key. A source that fails keeps its last values (older read time, never 0).
-- `owner.json`: numbers relayed by the owner agents (Facebook, Instagram, Studio, Blogger views, site). Updated by a commit, which also triggers the Action.
+- `owner.json`: numbers entered by the owner (Facebook, Instagram, Studio, Blogger views, site). Updated by a commit, which also triggers the Action.
 - `data.json`: built by `tools/build.js`. A fresh owner value (under 48 hours old) always wins over a public one. A public value fills a gap, or replaces an owner value older than 48 hours when it is newer. The build refuses a file that breaks the contract, a public value outside the allowed list or not marked public, a jump above 3x on a number of 50 or more, and a time going backwards. When it refuses, the last good `data.json` stays and the run shows red.
 - The Action may commit only `public.json` and `data.json`. It uses the built-in GitHub token and no stored secret.
 
