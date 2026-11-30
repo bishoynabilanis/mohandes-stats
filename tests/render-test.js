@@ -1,15 +1,16 @@
-/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..4 must FAIL)
+/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..6 must FAIL)
+   The app runs inside an iframe of exactly 390px, because headless Chrome never makes a window narrower than 500px; the test asserts the width the page really saw.
    Serves the app from a small local server with a fixture data.json per case, then reads the page after it ran. */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
 var root = path.join(__dirname, '..'), bad = process.env.RENDER_BAD, fails = 0, n = 0;
 var CHROME = process.env.CHROME || 'google-chrome';
 function chk(c, m) { n++; if (!c) { fails++; console.log('FAIL: ' + m); } }
-var PROBE = "<script>setTimeout(function(){var r={over:document.documentElement.scrollWidth>window.innerWidth,small:[],tap:[],cut:[]};" +
+var PROBE = "<script>setTimeout(function(){var r={over:document.documentElement.scrollWidth>window.innerWidth,small:[],tap:[],cut:[],w:window.innerWidth};" +
   "document.querySelectorAll('main *, header *, .strip *').forEach(function(e){if(!e.children.length&&e.textContent.trim()){var f=parseFloat(getComputedStyle(e).fontSize);if(f<13.99){r.small.push(e.className+':'+f);}}});" +
   "document.querySelectorAll('a,button').forEach(function(e){var b=e.getBoundingClientRect();if(b.width&&(b.height<43.5||b.width<43.5)){r.tap.push((e.className||e.tagName)+':'+Math.round(b.width)+'x'+Math.round(b.height));}});" +
   "document.querySelectorAll('.met,.chip,.pill,.mono,.drow,.item span').forEach(function(e){if(e.scrollWidth>e.clientWidth+1){r.cut.push(e.className+':'+e.textContent.slice(0,20));}});" +
-  "document.documentElement.setAttribute('data-probe',JSON.stringify(r));},2500);</script>";
+  "document.documentElement.setAttribute('data-probe',JSON.stringify(r));parent.postMessage(document.documentElement.outerHTML,'*');},2500);</script>";
 function readApp(f) {
   var s = fs.readFileSync(path.join(root, f), 'utf8');
   if (f === 'app.js') {
@@ -26,6 +27,7 @@ var MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.cs
 var fixture = null;
 var srv = http.createServer(function (q, res) {
   var u = q.url.split('?')[0]; if (u === '/') { u = '/index.html'; }
+  if (u === '/__w') { res.writeHead(200, { 'content-type': MIME['.html'] }); res.end('<!doctype html><body style="margin:0"><iframe src="/' + decodeURIComponent(q.url.split('?h=')[1] || '') + '" style="border:0;width:' + (bad === '6' ? 500 : 390) + 'px;height:1800px"></iframe><textarea id="o"></textarea><script>addEventListener("message",function(e){document.getElementById("o").textContent=e.data;});</script></body>'); return; }
   if (u === '/data.json') { res.writeHead(200, { 'content-type': MIME['.json'] }); res.end(fixture); return; }
   var f = u.slice(1), full = path.join(root, f);
   if (!fs.existsSync(full) || f.indexOf('..') >= 0) { res.writeHead(404); res.end(); return; }
@@ -34,8 +36,11 @@ var srv = http.createServer(function (q, res) {
   res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); res.end(body);
 });
 function dump(url) {
+  var hi = url.indexOf('#'), w = url.slice(0, url.indexOf('/', 8) + 1) + '__w?h=' + encodeURIComponent(hi < 0 ? '' : url.slice(hi));
   return new Promise(function (ok) {
-    cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=390,1800', '--virtual-time-budget=6000', '--user-data-dir=' + fs.mkdtempSync('/tmp/rt-'), '--dump-dom', url], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) { ok(String(out || '')); });
+    cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=500,1800', '--virtual-time-budget=6000', '--user-data-dir=' + fs.mkdtempSync('/tmp/rt-'), '--dump-dom', w], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) {
+      var m = /<textarea id="o">([\s\S]*?)<\/textarea>/.exec(out || ''); ok(m ? m[1].replace(/&nbsp;/g, '\u00a0').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') : '');
+    });
   });
 }
 function base() { var d = JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8')); var now = new Date().toISOString(); d.updated_at = now; d.platforms.forEach(function (p) { if (p.read_at) { p.read_at = now; } p.metrics.forEach(function (m) { if (m.read_at) { m.read_at = now; } }); }); return d; }
@@ -47,6 +52,7 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   // 1. normal
   fixture = JSON.stringify(base()); var dom = await dump(U), t = text(dom), pr = probe(dom);
   chk(pr !== null, 'page ran and the probe reported');
+  chk(!!pr && pr.w === 390, 'the page really ran at 390px wide' + (pr ? ' (saw ' + pr.w + ')' : ''));
   if (pr) { chk(!pr.over, 'no sideways scroll at 390px'); chk(pr.small.length === 0, 'all text is 14px or bigger: ' + pr.small.slice(0, 3)); chk(pr.tap.length === 0, 'all buttons and cards are at least 44px: ' + pr.tap.slice(0, 3)); chk(pr.cut.length === 0, 'no cut-off text: ' + pr.cut.slice(0, 3)); }
   chk(/اتحدّثت دلوقتي/.test(t), 'strip says it was just updated');
   chk(['youtube', 'facebook', 'instagram', 'tiktok', 'pinterest', 'blogger', 'site', 'trendradar_youtube'].every(function (id) { return cardHtml(dom, id).length > 50; }), 'eight platform cards');
