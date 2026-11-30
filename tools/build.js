@@ -1,0 +1,88 @@
+/* Builds data.json from owner.json (values relayed by the owner agents) and public.json (read hourly from public pages by the Action).
+   Rules: a fresh owner value (read within 48 h) wins over a public one for views and other analytics; for plain counts (subscribers, followers, posts, videos) the newer read wins. A public value fills a gap, or replaces an owner value older than 48 h
+   only when the public one is newer. Nothing is ever turned into 0. A file that breaks the contract, or a number that jumps too far, is refused
+   and the last good data.json stays. Run: node tools/build.js   (exit 1 = refused, nothing written) */
+'use strict';
+var fs = require('fs'), path = require('path'), V = require('../validate.js');
+var FRESH_MS = 48 * 3600 * 1000;
+var ORDER = ['youtube', 'facebook', 'instagram', 'tiktok', 'pinterest', 'blogger', 'site', 'trendradar_youtube'];
+var PUBLIC_ALLOWED = {
+  youtube: ['subscribers', 'videos_in_feed', 'views_last_13_videos'], trendradar_youtube: ['subscribers', 'views_last_15_videos'],
+  tiktok: ['followers', 'videos', 'likes_total'], blogger: ['posts'], pinterest: ['followers']
+};
+function t(s) { return Date.parse(s) || 0; }
+function checkPublic(pub, opts) {
+  var e = [];
+  (pub.platforms || []).forEach(function (p) {
+    (p.metrics || []).forEach(function (m) {
+      var allowed = PUBLIC_ALLOWED[p.id];
+      if (!(opts && opts.skipAllowlist) && (!allowed || allowed.indexOf(m.key) < 0)) { e.push('public.json may not carry ' + p.id + '.' + m.key); }
+      if (!(opts && opts.skipSourceCheck) && m.source !== 'public') { e.push('public.json metric ' + p.id + '.' + m.key + ' is not marked public'); }
+    });
+  });
+  return e;
+}
+/* Counts (subscribers, followers, posts, videos) are read straight from the platform page, so a newer public read wins.
+   Anything about views is analytics: a fresh owner value wins, because public pages lag. */
+function isCount(key) { return !/^views/.test(key) && !/views|watch|reach|engagement|impressions|clicks|likes|saves|comments/.test(key); }
+function pick(om, pm, now, opts) {
+  if (!om) { return pm; } if (!pm) { return om; }
+  var fresh = om.state === 'ok' && now - t(om.read_at) <= FRESH_MS;
+  if (fresh && isCount(om.key) && pm.state === 'ok' && t(pm.read_at) > t(om.read_at)) { fresh = false; }
+  if (opts && opts.ownerAlways) { fresh = true; }
+  if (opts && opts.publicAlways) { fresh = false; }
+  if (fresh) { return om; }
+  if (pm.state === 'ok' && !(om.state === 'ok' && t(om.read_at) >= t(pm.read_at))) { return pm; }
+  return om;
+}
+function mergePlatform(o, p, now, opts) {
+  if (!p || !(p.metrics || []).length && !(p.items || []).length) { return o; }
+  var keys = [], map = {};
+  (o.metrics || []).forEach(function (m) { keys.push(m.key); map[m.key] = { o: m }; });
+  (p.metrics || []).forEach(function (m) { if (!map[m.key]) { keys.push(m.key); map[m.key] = {}; } map[m.key].p = m; });
+  var out = JSON.parse(JSON.stringify(o)); out.metrics = keys.map(function (k) { return JSON.parse(JSON.stringify(pick(map[k].o, map[k].p, now, opts))); });
+  var ownerFresh = (o.metrics || []).some(function (m) { return m.state === 'ok' && now - t(m.read_at) <= FRESH_MS; });
+  if (!ownerFresh && p.items && p.items.length) { out.items = p.items; }
+  if (!out.items && p.items && p.items.length) { out.items = p.items; }
+  var oks = out.metrics.filter(function (m) { return m.state === 'ok'; });
+  out.state = oks.length === 0 ? (out.metrics.length && out.metrics.every(function (m) { return m.state === 'unavailable'; }) ? 'unavailable' : 'waiting') : (oks.length === out.metrics.length ? 'ok' : 'partial');
+  var ra = oks.reduce(function (a, m) { return t(m.read_at) > t(a) ? m.read_at : a; }, '1970-01-01T00:00:00Z');
+  if (oks.length) { out.read_at = ra; } else { delete out.read_at; }
+  return out;
+}
+function merge(owner, pub, now, opts) {
+  var byPub = {}; (pub.platforms || []).forEach(function (p) { byPub[p.id] = p; });
+  var plats = owner.platforms.map(function (o) { return mergePlatform(o, byPub[o.id], now, opts); });
+  var upd = plats.reduce(function (a, p) { return p.read_at && t(p.read_at) > t(a) ? p.read_at : a; }, owner.updated_at);
+  return { version: 1, updated_at: upd, platforms: plats };
+}
+function jumps(prev, next, opts) {
+  var e = [];
+  if (opts && opts.skipJump) { return e; }
+  var pm = {}; (prev.platforms || []).forEach(function (p) { (p.metrics || []).forEach(function (m) { if (m.state === 'ok') { pm[p.id + '.' + m.key] = m.value; } }); });
+  next.platforms.forEach(function (p) { p.metrics.forEach(function (m) {
+    var old = pm[p.id + '.' + m.key];
+    if (m.state === 'ok' && typeof old === 'number' && old >= 50 && (m.value > old * 3 || m.value < old / 3)) { e.push('jump held for review: ' + p.id + '.' + m.key + ' ' + old + ' -> ' + m.value); }
+  }); });
+  if (t(next.updated_at) < t(prev.updated_at)) { e.push('updated_at went backwards'); }
+  return e;
+}
+function build(owner, pub, prev, now, opts) {
+  var errs = [];
+  V.validate(owner).forEach(function (x) { errs.push('owner.json: ' + x); });
+  V.validate(pub).forEach(function (x) { errs.push('public.json: ' + x); });
+  errs = errs.concat(checkPublic(pub, opts));
+  if (errs.length) { return { errors: errs }; }
+  var next = merge(owner, pub, now, opts), v = V.validate(next);
+  if (v.length) { return { errors: v.map(function (x) { return 'merged: ' + x; }) }; }
+  var j = jumps(prev, next, opts); if (j.length) { return { errors: j }; }
+  return { data: next };
+}
+module.exports = { build: build, merge: merge, PUBLIC_ALLOWED: PUBLIC_ALLOWED, FRESH_MS: FRESH_MS };
+if (require.main === module) {
+  var root = path.join(__dirname, '..'), rd = function (f) { return JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')); };
+  var r = build(rd('owner.json'), rd('public.json'), rd('data.json'), Date.now());
+  if (r.errors) { console.error('REFUSED, data.json not changed:\n - ' + r.errors.join('\n - ')); process.exit(1); }
+  var out = JSON.stringify(r.data, null, 1) + '\n';
+  if (out !== fs.readFileSync(path.join(root, 'data.json'), 'utf8')) { fs.writeFileSync(path.join(root, 'data.json'), out); console.log('data.json updated'); } else { console.log('no change'); }
+}

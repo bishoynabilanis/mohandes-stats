@@ -1,0 +1,64 @@
+/* Auto-refresh test: owner/public merge, guards, workflow path guard. Run: node tests/refresh-test.js
+   REFRESH_BAD=1..7 must FAIL (1 public beats fresh owner, 2 allowlist off, 3 jump check off, 4 stale owner never replaced, 5 public source check off, 6 workflow commits everything, 7 rounded numbers guessed). */
+'use strict';
+var fs = require('fs'), path = require('path');
+var root = path.join(__dirname, '..'), bad = process.env.REFRESH_BAD, fails = 0, n = 0;
+function chk(c, m) { n++; if (!c) { fails++; console.log('FAIL: ' + m); } }
+var B = require('../tools/build.js'), V = require('../validate.js');
+var opts = {};
+if (bad === '1') { opts.publicAlways = true; } if (bad === '2') { opts.skipAllowlist = true; } if (bad === '3') { opts.skipJump = true; }
+if (bad === '4') { opts.ownerAlways = true; } if (bad === '5') { opts.skipSourceCheck = true; }
+var NOW = Date.parse('2026-11-30T12:00:00Z');
+function iso(h) { return new Date(NOW - h * 3600e3).toISOString(); }
+var IDS = ['youtube', 'facebook', 'instagram', 'tiktok', 'pinterest', 'blogger', 'site', 'trendradar_youtube'];
+function file(over) { return { version: 1, updated_at: iso(1), platforms: IDS.map(function (id) { var p = { id: id, name: id, state: 'waiting', metrics: [] }; (over[id] || []).forEach(function (m) { p.metrics.push({ key: m[0], label: m[0], value: m[1], state: 'ok', source: m[3] || 'owner', read_at: iso(m[2]) }); }); if (p.metrics.length) { p.state = 'ok'; p.read_at = p.metrics[0].read_at; } return p; }) }; }
+function val(r, id, key) { var p = r.data.platforms.filter(function (x) { return x.id === id; })[0]; var m = p.metrics.filter(function (x) { return x.key === key; })[0]; return m ? m.value : undefined; }
+var prev = file({ youtube: [['subscribers', 36, 5]] });
+var r = B.build(file({ youtube: [['views_last_13_videos', 5480, 2]] }), file({ youtube: [['views_last_13_videos', 3295, 0.5, 'public']] }), prev, NOW, opts);
+chk(r.data && val(r, 'youtube', 'views_last_13_videos') === 5480, 'a fresh owner views value wins over a newer public one (public pages lag)');
+r = B.build(file({ blogger: [['posts', 11, 9]] }), file({ blogger: [['posts', 17, 0.5, 'public']] }), prev, NOW, opts);
+chk(r.data && val(r, 'blogger', 'posts') === 17, 'a newer public count (posts) wins over an older owner count');
+r = B.build(file({ blogger: [['posts', 17, 0.2]] }), file({ blogger: [['posts', 11, 3, 'public']] }), prev, NOW, opts);
+chk(r.data && val(r, 'blogger', 'posts') === 17, 'an older public count never replaces a newer owner count');
+r = B.build(file({ youtube: [['subscribers', 40, 60]] }), file({ youtube: [['subscribers', 38, 0.5, 'public']] }), prev, NOW, opts);
+chk(r.data && val(r, 'youtube', 'subscribers') === 38, 'an owner value older than 48 h is replaced by a newer public value');
+r = B.build(file({ youtube: [['subscribers', 40, 60]] }), file({ youtube: [['subscribers', 38, 70, 'public']] }), prev, NOW, opts);
+chk(r.data && val(r, 'youtube', 'subscribers') === 40, 'an older public value never replaces a newer owner value, even a stale one');
+r = B.build(file({ youtube: [['subscribers', 40, 2]] }), file({ tiktok: [['followers', 2, 0.5, 'public']] }), prev, NOW, opts);
+chk(r.data && val(r, 'tiktok', 'followers') === 2 && val(r, 'youtube', 'subscribers') === 40, 'a public value fills a platform the owner file does not cover');
+r = B.build(file({}), file({ youtube: [['subscribers', 38, 0.5, 'public']], pinterest: [['views_clicks', 3, 0.5, 'public']] }), prev, NOW, opts);
+chk(r.errors && r.errors.join().indexOf('may not carry pinterest.views_clicks') >= 0, 'public.json is refused when it carries a metric outside the public list');
+r = B.build(file({}), file({ youtube: [['subscribers', 38, 0.5, 'owner']] }), prev, NOW, opts);
+chk(r.errors && r.errors.join().indexOf('not marked public') >= 0, 'public.json is refused when a value is not marked public');
+r = B.build(file({}), file({ youtube: [['subscribers', 400, 0.5, 'public']] }), prev, NOW, opts);
+chk(r.data || r.errors, 'small base numbers do not trigger the jump check');
+var big = file({ youtube: [['subscribers', 1000, 5]] });
+r = B.build(file({}), file({ youtube: [['subscribers', 9000, 0.5, 'public']] }), big, NOW, opts);
+chk(r.errors && r.errors.join().indexOf('jump held') >= 0, 'a 9x jump is held, data.json stays');
+var broken = file({}); broken.platforms[0].metrics.push({ key: 'x', label: 'x', value: 0, state: 'waiting' });
+r = B.build(file({}), broken, prev, NOW, opts); chk(r.errors && r.errors.length > 0, 'a file with a waiting value of 0 is refused (never 0)');
+r = B.build(file({}), file({}), file({ youtube: [['subscribers', 1, -5]] }), NOW, opts); chk(r.data, 'empty public.json does not wipe anything');
+var old = file({}); old.updated_at = iso(0); var nw = file({}); nw.updated_at = iso(3);
+r = B.build(nw, file({}), old, NOW, opts); chk(r.errors && r.errors.join().indexOf('backwards') >= 0, 'a file older than the last good data.json is refused');
+r = B.build(file({ youtube: [['subscribers', 40, 2]] }), file({ youtube: [['subscribers', 38, 0.5, 'public']] }), prev, NOW, opts);
+chk(r.data && V.validate(r.data).length === 0, 'the merged result passes the contract');
+chk(r.data && JSON.stringify(r.data).indexOf('"value":0') < 0, 'no zero is invented in the merged result');
+['owner.json', 'public.json', 'data.json'].forEach(function (f) { chk(V.validate(JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'))).length === 0, f + ' passes the contract'); });
+var real = B.build(JSON.parse(fs.readFileSync(path.join(root, 'owner.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(root, 'public.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8')), Date.now(), opts);
+chk(real.data, 'the shipped owner.json + public.json build cleanly' + (real.errors ? ': ' + real.errors.join('; ') : ''));
+var fsrc = fs.readFileSync(path.join(root, 'tools/fetch-public.js'), 'utf8');
+if (bad === '7') { fsrc = fsrc.replace('return m[2] ? null : int(Math.round(n));', 'return int(Math.round(n));'); }
+var fm = { exports: {} }; new Function('module', 'require', 'process', '__dirname', fsrc)(fm, function (q) { return q === './adapt.js' ? {} : require(q); }, { argv: [] }, path.join(root, 'tools'));
+var FP = fm.exports;
+chk(FP.subsFromPage('<b>36 subscribers</b>') === 36, 'reader: reads "36 subscribers"');
+chk(FP.subsFromPage('<b>1.2K subscribers</b>') === null, 'reader: a rounded "1.2K" is not guessed, it stays waiting');
+chk(FP.subsFromPage('<html>nothing here</html>') === null, 'reader: no number on the page gives null, never 0');
+var rss = '<feed><entry><title>A &amp; B</title><link rel="alternate" href="https://www.youtube.com/shorts/x"/><published>2026-11-29T10:00:00+00:00</published><media:group><media:community><media:starRating count="3"/><media:statistics views="72"/></media:community></media:group></entry><entry><title>no stats</title><link rel="alternate" href="https://www.youtube.com/shorts/y"/><published>2026-11-29T09:00:00+00:00</published></entry></feed>';
+var vv = FP.parseRss(rss); chk(vv.length === 1 && vv[0].views === 72 && vv[0].likes === 3 && vv[0].title === 'A & B', 'reader: RSS entry with views is read, an entry without views is skipped');
+var yml = fs.readFileSync(path.join(root, '.github/workflows/refresh.yml'), 'utf8');
+if (bad === '6') { yml = yml.replace('git add public.json data.json', 'git add -A'); }
+chk(/git add public\.json data\.json\n/.test(yml) && !/git add (-A|\.|--all)/.test(yml), 'workflow adds only public.json and data.json');
+chk(!/secrets\./.test(yml) && /permissions:\s*\n\s*contents: write/.test(yml), 'workflow uses no stored secret, only the built-in contents permission');
+chk(/node tests\/contract-test\.js && node tests\/refresh-test\.js/.test(yml), 'workflow runs the tests before building');
+chk(/node tools\/build\.js/.test(yml) && yml.indexOf('node tools/build.js') > yml.indexOf('fetch-public'), 'build runs after the public read');
+console.log(fails ? 'refresh-test FAIL ' + fails + ' of ' + n : 'refresh-test PASS ' + n + ' checks'); process.exit(fails ? 1 : 0);
