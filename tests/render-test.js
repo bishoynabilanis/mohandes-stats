@@ -1,4 +1,4 @@
-/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..6 must FAIL)
+/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..9 must FAIL)
    The app runs inside an iframe of exactly 390px, because headless Chrome never makes a window narrower than 500px; the test asserts the width the page really saw.
    Serves the app from a small local server with a fixture data.json per case, then reads the page after it ran. */
 'use strict';
@@ -14,6 +14,7 @@ var PROBE = "<script>setTimeout(function(){var r={over:document.documentElement.
 function readApp(f) {
   var s = fs.readFileSync(path.join(root, f), 'utf8');
   if (f === 'app.js') {
+    if (bad === '7') { s = s.replace("'views_last_13_videos', 'videos']", "'views_last_13_videos', 'videos_in_feed']"); }
     if (bad === '1') { s = s.replace("return h('div', { class: (cls || 'v') + ' w', text: 'مستني الرقم' });", "return h('div', { class: (cls || 'v') + ' w', text: '0' });"); }
     if (bad === '4') { s = s.replace("OLD_MS = 24 * 3600 * 1000", "OLD_MS = 1e15"); }
   }
@@ -43,7 +44,7 @@ function dump(url) {
     });
   });
 }
-function base() { var d = JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8')); var now = new Date().toISOString(); d.updated_at = now; d.platforms.forEach(function (p) { if (p.read_at) { p.read_at = now; } p.metrics.forEach(function (m) { if (m.read_at) { m.read_at = now; } }); }); return d; }
+function base() { var d = JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8')); if (bad === '8') { d.platforms.forEach(function (p) { if (p.id === 'blogger') { p.notes = ['مجموع مشاهدات المقالات 266 أقل من إجمالي المدونة 291.']; } }); } var now = new Date().toISOString(); d.updated_at = now; d.platforms.forEach(function (p) { if (p.read_at) { p.read_at = now; } p.metrics.forEach(function (m) { if (m.read_at) { m.read_at = now; } }); }); return d; }
 function probe(dom) { var m = /data-probe="([^"]*)"/.exec(dom); if (!m) { return null; } return JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')); }
 function text(dom) { return dom.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' '); }
 function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 0) { return ''; } var j = dom.indexOf('</a>', i); return dom.slice(i, j); }
@@ -58,6 +59,7 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   chk(['youtube', 'facebook', 'instagram', 'tiktok', 'pinterest', 'blogger', 'site', 'trendradar_youtube'].every(function (id) { return cardHtml(dom, id).length > 50; }), 'eight platform cards');
   chk(/مجموع المتابعين على المنصات \(نفس الشخص ممكن يتحسب أكتر من مرة\)/.test(t) && />\s*71\s*</.test(dom), 'headline total of followers is 71 (36+32+0+2+1)');
   chk(/class="chip ok"/.test(cardHtml(dom, 'youtube')), 'youtube card has the ok chip with its text');
+  chk(/>\s*19\s*</.test(cardHtml(dom, 'youtube')) && !/>\s*15\s*</.test(cardHtml(dom, 'youtube')), 'youtube card shows 19 videos (owner count), not the feed number 15');
   chk(/مش متاح لسه/.test(cardHtml(dom, 'site')) && /مش متاح/.test(cardHtml(dom, 'site')), 'site card says not available');
   chk(/ناقص، في أرقام مستنية/.test(cardHtml(dom, 'pinterest')), 'pinterest card says some numbers are waiting');
   // 2. real zero stays zero, waiting never shows 0
@@ -74,10 +76,16 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   chk(/مقدرتش أجيب الأرقام|مفيش أرقام/.test(t) && !/مجموع المتابعين/.test(t), 'a broken data file shows a plain message, not numbers');
   // 5. detail page
   fixture = JSON.stringify(base()); dom = await dump(U + '#/p/blogger'); t = text(dom);
-  chk((dom.match(/class="days"[\s\S]*?<\/ul>/) || [''])[0].split('<li').length - 1 === 5, 'blogger shows 5 day bars');
-  chk(/266/.test(t) && /291/.test(t) && /مش مفسّر/.test(t), 'blogger says the per-post list does not add up to the total');
+  chk((dom.match(/class="days"[\s\S]*?<\/ul>/) || [''])[0].split('<li').length - 1 === 7, 'blogger shows 7 day bars');
+  chk(/حسب إحصائيات بلوجر: 480 من 493/.test(t) && /مش مؤكد إنهم قرّاء/.test(t) && !/زيارات شكلها آلي/.test(t) && /469/.test(t) && !/266/.test(t) && !/291/.test(t), 'blogger notes: Blogger says 480 of 493 views are US/search, readers not confirmed, the 17 articles sum to 469 of 493, no stale 266 or 291');
   chk(/الغلاية/.test(t), 'blogger lists posts with Arabic names');
   pr = probe(dom); chk(pr && !pr.over && pr.tap.length === 0 && pr.small.length === 0 && pr.cut.length === 0, 'blogger detail passes the size checks ' + (pr ? JSON.stringify(pr).slice(0, 200) : 'no probe'));
+  dom = await dump(U + '#/p/youtube'); t = text(dom); pr = probe(dom);
+  chk(/ساعات المشاهدة \(٧ أيام\)/.test(t) && /مشتركين جداد/.test(t) && /مشاهدات آخر ٤٨ ساعة/.test(t) && /تقريبي، من ستوديو/.test(t) && /مشاهدات ٧ أيام \(تقريبي\)/.test(t), 'youtube detail shows the studio numbers and says which are approximate');
+  chk(pr && !pr.over && pr.tap.length === 0 && pr.small.length === 0 && pr.cut.length === 0, 'youtube detail passes the size checks ' + (pr ? JSON.stringify(pr).slice(0, 200) : 'no probe'));
+  chk(/>\s*19\s*</.test(dom), 'youtube detail shows 19 videos');
+  dom = await dump(U + '#/p/facebook'); t = text(dom);
+  chk(/إعجابات الصفحة/.test(t) && /منشورات \(الإجمالي\)/.test(t) && /مشاهدات \(٧ أيام\)/.test(t), 'facebook detail shows page likes, total posts and 7-day media views');
   dom = await dump(U + '#/p/instagram'); t = text(dom);
   chk(/منشور متعدد الصور/.test(t) && /افتح على المنصة/.test(t) && /instagram\.com\/p\/DgVdPW4EjYj\//.test(dom), 'instagram detail lists both posts with their links');
   dom = await dump(U + (bad === '5' ? '#/p/trend-radar' : '#/p/trendradar_youtube')); t = text(dom); pr = probe(dom);

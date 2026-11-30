@@ -9,6 +9,7 @@ var opts = {};
 if (bad === '1') { opts.publicAlways = true; } if (bad === '2') { opts.skipAllowlist = true; } if (bad === '3') { opts.skipJump = true; }
 if (bad === '8') { opts.skipZeroGuard = true; }
 if (bad === '4') { opts.ownerAlways = true; } if (bad === '5') { opts.skipSourceCheck = true; }
+if (bad === '9') { B.PUBLIC_ALLOWED.youtube.push('videos_in_feed'); }
 var NOW = Date.parse('2026-11-30T12:00:00Z');
 function iso(h) { return new Date(NOW - h * 3600e3).toISOString(); }
 var IDS = ['youtube', 'facebook', 'instagram', 'tiktok', 'pinterest', 'blogger', 'site', 'trendradar_youtube'];
@@ -42,6 +43,8 @@ r = B.build(file({ youtube: [['subscribers', 0, 0.5]] }), file({}), prev, NOW, o
 chk(r.data && val(r, 'youtube', 'subscribers') === 0, 'a real 0 from owner.json is still accepted');
 r = B.build(file({}), file({ tiktok: [['followers', 0, 0.5, 'public']] }), prev, NOW, opts);
 chk(r.data && val(r, 'tiktok', 'followers') === 0, 'a public 0 with no earlier real count is accepted as it is');
+r = B.build(file({}), file({ youtube: [['videos_in_feed', 15, 0.5, 'public']] }), prev, NOW, opts);
+chk(r.errors && r.errors.join().indexOf('may not carry youtube.videos_in_feed') >= 0, 'the feed video count (15) is not allowed in public.json, the youtube card shows the owner count');
 var broken = file({}); broken.platforms[0].metrics.push({ key: 'x', label: 'x', value: 0, state: 'waiting' });
 r = B.build(file({}), broken, prev, NOW, opts); chk(r.errors && r.errors.length > 0, 'a file with a waiting value of 0 is refused (never 0)');
 r = B.build(file({}), file({}), file({ youtube: [['subscribers', 1, -5]] }), NOW, opts); chk(r.data, 'empty public.json does not wipe anything');

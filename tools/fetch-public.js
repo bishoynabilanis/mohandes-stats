@@ -47,7 +47,7 @@ async function main() {
   async function run(name, f) { try { await f(); done.push(name); } catch (e) { failed.push(name + ': ' + e.message); } }
   await run('youtube', async function () {
     var r = await youtube(SRC.yt.handle, SRC.yt.channelId, null, at); if (r.subs === null && !r.vids.length) { throw new Error('nothing readable'); }
-    raw.metrics.push(mk('youtube', 'subscribers', r.subs, at), mk('youtube', 'videos_in_feed', r.vids.length || null, at), mk('youtube', 'views_last_13_videos', r.vids.length ? r.vids.slice(0, 13).reduce(function (a, v) { return a + (v.views || 0); }, 0) : null, at));
+    raw.metrics.push(mk('youtube', 'subscribers', r.subs, at), mk('youtube', 'views_last_13_videos', r.vids.length ? r.vids.slice(0, 13).reduce(function (a, v) { return a + (v.views || 0); }, 0) : null, at));
     r.vids.forEach(function (v) { raw.youtubeVideos.push(v); });
   });
   await run('trendradar_youtube', async function () {
