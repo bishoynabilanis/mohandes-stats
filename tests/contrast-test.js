@@ -15,4 +15,5 @@ var acc = {}; (/ACCENT = \{([^}]*)\}/.exec(app) || ['', ''])[1].replace(/(\w+): 
 chk(Object.keys(acc).length === 8, 'eight platform accents found');
 Object.keys(acc).forEach(function (k) { var r = ratio('#07101f', acc[k]); chk(r >= 4.5, 'monogram text on ' + k + ' accent is ' + r.toFixed(2)); var g = ratio(acc[k], v.card); chk(g >= 3, 'accent bar ' + k + ' against card is ' + g.toFixed(2) + ' (graphic needs 3)'); });
 chk(ratio('#ff8a50', v.card) >= 3 && ratio(v.orange, '#0a1427') >= 3, 'bar fill against its track is 3:1 or better');
+chk(ratio(v.cyan, '#0a1427') >= 3, 'goal bar fill against its track is 3:1 or better');
 console.log(fails ? 'contrast-test FAIL ' + fails + ' of ' + n : 'contrast-test PASS ' + n + ' checks'); process.exit(fails ? 1 : 0);
