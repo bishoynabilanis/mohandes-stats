@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-11-30T04:05:11.950Z",
+ "updated_at": "2026-11-30T04:10:14.468Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 36,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T04:05:11.950Z"
+     "read_at": "2026-11-30T04:10:14.468Z"
     },
     {
      "key": "views_last_13_videos",
@@ -29,7 +29,7 @@
      "value": 15,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T04:05:11.950Z"
+     "read_at": "2026-11-30T04:10:14.468Z"
     }
    ],
    "items": [
@@ -210,7 +210,7 @@
      ]
     }
    ],
-   "read_at": "2026-11-30T04:05:11.950Z",
+   "read_at": "2026-11-30T04:10:14.468Z",
    "state": "ok"
   },
   {
@@ -223,7 +223,7 @@
      "value": 32,
      "state": "ok",
      "source": "owner",
-     "read_at": "2026-11-29T22:25:00+04:00"
+     "read_at": "2026-11-30T08:08:06+04:00"
     },
     {
      "key": "reach_7d",
@@ -231,7 +231,7 @@
      "value": 68,
      "state": "ok",
      "source": "owner",
-     "read_at": "2026-11-29T22:25:00+04:00",
+     "read_at": "2026-11-30T08:08:06+04:00",
      "note": "ناس مختلفة شافت المحتوى في آخر ٧ أيام."
     },
     {
@@ -240,7 +240,7 @@
      "value": 22,
      "state": "ok",
      "source": "owner",
-     "read_at": "2026-11-29T22:25:00+04:00",
+     "read_at": "2026-11-30T08:08:06+04:00",
      "note": "تفاعل المنشورات في نفس الـ٧ أيام."
     },
     {
@@ -314,7 +314,7 @@
      ]
     }
    ],
-   "read_at": "2026-11-29T22:25:00+04:00",
+   "read_at": "2026-11-30T04:08:06.000+00:00",
    "state": "ok"
   },
   {
@@ -326,32 +326,32 @@
      "label": "متابعين",
      "value": 0,
      "state": "ok",
-     "source": "api",
-     "read_at": "2026-11-29T22:24:56+04:00"
+     "source": "owner",
+     "read_at": "2026-11-30T08:07:29+04:00"
     },
     {
      "key": "following",
      "label": "بيتابع",
      "value": 0,
      "state": "ok",
-     "source": "api",
-     "read_at": "2026-11-29T22:24:56+04:00"
+     "source": "owner",
+     "read_at": "2026-11-30T08:07:29+04:00"
     },
     {
      "key": "media",
      "label": "منشورات",
      "value": 2,
      "state": "ok",
-     "source": "api",
-     "read_at": "2026-11-29T22:24:56+04:00"
+     "source": "owner",
+     "read_at": "2026-11-30T08:07:29+04:00"
     },
     {
      "key": "post_reach",
      "label": "وصول المنشورات",
      "value": 0,
      "state": "ok",
-     "source": "api",
-     "read_at": "2026-11-29T22:24:56+04:00",
+     "source": "owner",
+     "read_at": "2026-11-30T08:07:29+04:00",
      "note": "الحساب اتفتح يوم ٢٨ نوفمبر، والأرقام لسه صغيرة."
     },
     {
@@ -359,24 +359,24 @@
      "label": "إعجابات",
      "value": 0,
      "state": "ok",
-     "source": "api",
-     "read_at": "2026-11-29T22:24:56+04:00"
+     "source": "owner",
+     "read_at": "2026-11-30T08:07:29+04:00"
     },
     {
      "key": "comments",
      "label": "تعليقات",
      "value": 0,
      "state": "ok",
-     "source": "api",
-     "read_at": "2026-11-29T22:24:56+04:00"
+     "source": "owner",
+     "read_at": "2026-11-30T08:07:29+04:00"
     },
     {
      "key": "saves",
      "label": "حفظ",
      "value": 0,
      "state": "ok",
-     "source": "api",
-     "read_at": "2026-11-29T22:24:56+04:00"
+     "source": "owner",
+     "read_at": "2026-11-30T08:07:29+04:00"
     }
    ],
    "items": [
@@ -429,7 +429,7 @@
      ]
     }
    ],
-   "read_at": "2026-11-29T22:24:56+04:00",
+   "read_at": "2026-11-30T04:07:29.000+00:00",
    "state": "ok"
   },
   {
@@ -442,7 +442,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T04:05:11.950Z"
+     "read_at": "2026-11-30T04:10:14.468Z"
     },
     {
      "key": "videos",
@@ -450,7 +450,7 @@
      "value": 4,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T04:05:11.950Z"
+     "read_at": "2026-11-30T04:10:14.468Z"
     },
     {
      "key": "likes_total",
@@ -461,7 +461,7 @@
      "read_at": "2026-11-29T22:23:00+04:00"
     }
    ],
-   "read_at": "2026-11-30T04:05:11.950Z",
+   "read_at": "2026-11-30T04:10:14.468Z",
    "state": "ok"
   },
   {
@@ -474,23 +474,23 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T04:05:11.950Z"
+     "read_at": "2026-11-30T04:10:14.468Z"
     },
     {
      "key": "following",
      "label": "بيتابع",
      "value": 0,
      "state": "ok",
-     "source": "public",
-     "read_at": "2026-11-29T22:27:41+04:00"
+     "source": "owner",
+     "read_at": "2026-11-30T08:08:23+04:00"
     },
     {
      "key": "pins",
      "label": "دبابيس",
      "value": 6,
      "state": "ok",
-     "source": "public",
-     "read_at": "2026-11-29T22:27:41+04:00"
+     "source": "owner",
+     "read_at": "2026-11-30T08:08:23+04:00"
     },
     {
      "key": "monthly_views",
@@ -509,7 +509,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 13
       },
       {
        "label": "حفظ",
@@ -529,7 +529,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 49
+       "value": 60
       },
       {
        "label": "حفظ",
@@ -540,9 +540,73 @@
        "value": 1
       }
      ]
+    },
+    {
+     "title": "can opener pin",
+     "url": null,
+     "date": null,
+     "kind": "دبوس",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 60
+      },
+      {
+       "label": "حفظ",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "blanket pin",
+     "url": null,
+     "date": null,
+     "kind": "دبوس",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 60
+      },
+      {
+       "label": "حفظ",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "vacuum sealer pin",
+     "url": null,
+     "date": null,
+     "kind": "دبوس",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 62
+      },
+      {
+       "label": "حفظ",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "coffee grinder pin",
+     "url": null,
+     "date": null,
+     "kind": "دبوس",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 68
+      },
+      {
+       "label": "حفظ",
+       "value": 0
+      }
+     ]
     }
    ],
-   "read_at": "2026-11-30T04:05:11.950Z",
+   "read_at": "2026-11-30T04:10:14.468Z",
    "state": "partial"
   },
   {
@@ -555,33 +619,33 @@
      "value": 17,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T04:05:11.950Z"
+     "read_at": "2026-11-30T04:10:14.468Z"
     },
     {
      "key": "views_today",
      "label": "مشاهدات النهارده",
-     "value": 89,
+     "value": 94,
      "state": "ok",
      "source": "owner",
-     "read_at": "2026-11-29T22:28:00+04:00",
+     "read_at": "2026-11-30T08:07:00+04:00",
      "note": "اليوم بتوقيت بلوجر (المحيط الهادي)."
     },
     {
      "key": "views_yesterday",
      "label": "مشاهدات إمبارح",
-     "value": 95,
+     "value": 197,
      "state": "ok",
      "source": "owner",
-     "read_at": "2026-11-29T22:28:00+04:00",
+     "read_at": "2026-11-30T08:07:00+04:00",
      "note": "إمبارح بتوقيت بلوجر (المحيط الهادي)."
     },
     {
      "key": "views_7d",
      "label": "مشاهدات ٧ أيام",
-     "value": 291,
+     "value": 493,
      "state": "ok",
      "source": "owner",
-     "read_at": "2026-11-29T22:28:00+04:00"
+     "read_at": "2026-11-30T08:07:00+04:00"
     },
     {
      "key": "views_month",
@@ -594,10 +658,10 @@
     {
      "key": "views_all_time",
      "label": "كل المشاهدات",
-     "value": 291,
+     "value": 493,
      "state": "ok",
      "source": "owner",
-     "read_at": "2026-11-29T22:28:00+04:00",
+     "read_at": "2026-11-30T08:07:00+04:00",
      "note": "المدونة بدأت يوم ٢٥ نوفمبر."
     },
     {
@@ -606,7 +670,7 @@
      "value": 0,
      "state": "ok",
      "source": "owner",
-     "read_at": "2026-11-29T22:28:00+04:00"
+     "read_at": "2026-11-30T08:07:00+04:00"
     },
     {
      "key": "comments",
@@ -614,7 +678,7 @@
      "value": 0,
      "state": "ok",
      "source": "owner",
-     "read_at": "2026-11-29T22:28:00+04:00"
+     "read_at": "2026-11-30T08:07:00+04:00"
     }
    ],
    "items": [
@@ -650,7 +714,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 31
+       "value": 44
       }
      ]
     },
@@ -751,7 +815,7 @@
      ]
     }
    ],
-   "read_at": "2026-11-30T04:05:11.950Z",
+   "read_at": "2026-11-30T04:10:14.468Z",
    "series": [
     {
      "date": "2026-11-25",
@@ -804,7 +868,7 @@
      "value": 5,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T04:05:11.950Z"
+     "read_at": "2026-11-30T04:10:14.468Z"
     },
     {
      "key": "videos",
@@ -845,7 +909,7 @@
      "value": 295,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T04:05:11.950Z",
+     "read_at": "2026-11-30T04:10:14.468Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
@@ -1181,7 +1245,7 @@
      ]
     }
    ],
-   "read_at": "2026-11-30T04:05:11.950Z",
+   "read_at": "2026-11-30T04:10:14.468Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
