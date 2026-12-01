@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-11-30T15:33:00.443Z",
+ "updated_at": "2026-12-01T04:27:27.732Z",
  "platforms": [
   {
    "id": "youtube",
@@ -9,22 +9,70 @@
     {
      "key": "subscribers",
      "label": "مشتركين",
-     "value": 39,
+     "value": 43,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T15:33:00.443Z"
+     "read_at": "2026-12-01T04:27:27.732Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 1940,
+     "value": 2910,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T15:33:00.443Z",
+     "read_at": "2026-12-01T04:27:27.732Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
    "items": [
+    {
+     "title": "ماكينة الفشار: حبّات كتير ما بتفرقعش؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/cuZ4ohsD2W8",
+     "date": "2026-11-30T18:52:23+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 8
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "منقّي الهوا ضعيف؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/PnPmTXooCDU",
+     "date": "2026-11-30T18:20:14+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 11
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "المرطّب مفيهوش بخار؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/BW-MdlGnax0",
+     "date": "2026-11-30T18:17:13+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 12
+      },
+      {
+       "label": "إعجابات",
+       "value": 1
+      }
+     ]
+    },
     {
      "title": "ماكينة الخبز مش بتعجن؟ ممكن تكون الأسباب دي #Shorts",
      "url": "https://www.youtube.com/shorts/_XDsaQgYB8A",
@@ -33,11 +81,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 86
       },
       {
        "label": "إعجابات",
-       "value": 0
+       "value": 3
       }
      ]
     },
@@ -49,11 +97,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 64
+       "value": 120
       },
       {
        "label": "إعجابات",
-       "value": 1
+       "value": 3
       }
      ]
     },
@@ -65,11 +113,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 25
+       "value": 122
       },
       {
        "label": "إعجابات",
-       "value": 2
+       "value": 3
       }
      ]
     },
@@ -81,11 +129,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 68
+       "value": 114
       },
       {
        "label": "إعجابات",
-       "value": 2
+       "value": 4
       }
      ]
     },
@@ -97,11 +145,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 2
+       "value": 4
       },
       {
        "label": "إعجابات",
-       "value": 0
+       "value": 1
       }
      ]
     },
@@ -113,11 +161,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 438
+       "value": 971
       },
       {
        "label": "إعجابات",
-       "value": 10
+       "value": 12
       }
      ]
     },
@@ -129,7 +177,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 111
+       "value": 260
       },
       {
        "label": "إعجابات",
@@ -145,11 +193,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 69
+       "value": 226
       },
       {
        "label": "إعجابات",
-       "value": 1
+       "value": 2
       }
      ]
     },
@@ -161,11 +209,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 424
+       "value": 755
       },
       {
        "label": "إعجابات",
-       "value": 4
+       "value": 6
       }
      ]
     },
@@ -177,11 +225,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 154
+       "value": 221
       },
       {
        "label": "إعجابات",
-       "value": 3
+       "value": 4
       }
      ]
     },
@@ -193,11 +241,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 164
+       "value": 285
       },
       {
        "label": "إعجابات",
-       "value": 4
+       "value": 7
       }
      ]
     },
@@ -209,64 +257,16 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 208
+       "value": 315
       },
       {
        "label": "إعجابات",
-       "value": 7
-      }
-     ]
-    },
-    {
-     "title": "التوستر مش بيسخن؟ ممكن تكون الأسباب دي #Shorts",
-     "url": "https://www.youtube.com/shorts/3HW8TixCXwo",
-     "date": "2026-11-29T15:02:16+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 213
-      },
-      {
-       "label": "إعجابات",
-       "value": 2
-      }
-     ]
-    },
-    {
-     "title": "المروحة بتزن ومش بتلف؟ ممكن تكون الأسباب دي #Shorts",
-     "url": "https://www.youtube.com/shorts/Ufhzkd_6Dro",
-     "date": "2026-11-29T15:00:26+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 552
-      },
-      {
-       "label": "إعجابات",
-       "value": 5
-      }
-     ]
-    },
-    {
-     "title": "الخلاط مش بيلف؟ ممكن تكون الأسباب دي #Shorts",
-     "url": "https://www.youtube.com/shorts/8luFh_ngEd8",
-     "date": "2026-11-29T14:33:47+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 1119
-      },
-      {
-       "label": "إعجابات",
-       "value": 6
+       "value": 8
       }
      ]
     }
    ],
-   "read_at": "2026-11-30T15:33:00.443Z",
+   "read_at": "2026-12-01T04:27:27.732Z",
    "state": "ok"
   },
   {
@@ -291,7 +291,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T15:33:00.443Z"
+     "read_at": "2026-12-01T04:27:27.732Z"
     },
     {
      "key": "videos",
@@ -299,7 +299,7 @@
      "value": 5,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T15:33:00.443Z"
+     "read_at": "2026-12-01T04:27:27.732Z"
     },
     {
      "key": "likes_total",
@@ -307,10 +307,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T15:33:00.443Z"
+     "read_at": "2026-12-01T04:27:27.732Z"
     }
    ],
-   "read_at": "2026-11-30T15:33:00.443Z",
+   "read_at": "2026-12-01T04:27:27.732Z",
    "state": "ok"
   },
   {
@@ -323,10 +323,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T15:33:00.443Z"
+     "read_at": "2026-12-01T04:27:27.732Z"
     }
    ],
-   "read_at": "2026-11-30T15:33:00.443Z",
+   "read_at": "2026-12-01T04:27:27.732Z",
    "state": "ok"
   },
   {
@@ -339,10 +339,10 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T15:33:00.443Z"
+     "read_at": "2026-12-01T04:27:27.732Z"
     }
    ],
-   "read_at": "2026-11-30T15:33:00.443Z",
+   "read_at": "2026-12-01T04:27:27.732Z",
    "state": "ok"
   },
   {
@@ -361,15 +361,15 @@
      "value": 5,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T15:33:00.443Z"
+     "read_at": "2026-12-01T04:27:27.732Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 239,
+     "value": 457,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-30T15:33:00.443Z",
+     "read_at": "2026-12-01T04:27:27.732Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
@@ -382,7 +382,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 2
+       "value": 9
       }
      ]
     },
@@ -394,7 +394,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 20
+       "value": 141
       }
      ]
     },
@@ -406,7 +406,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 4
+       "value": 7
       }
      ]
     },
@@ -418,7 +418,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 12
+       "value": 42
       }
      ]
     },
@@ -430,7 +430,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 10
+       "value": 20
       }
      ]
     },
@@ -442,7 +442,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 22
+       "value": 27
       }
      ]
     },
@@ -454,7 +454,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 73
+       "value": 101
       }
      ]
     },
@@ -466,7 +466,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 21
+       "value": 23
       }
      ]
     },
@@ -478,7 +478,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 19
+       "value": 24
       }
      ]
     },
@@ -502,7 +502,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 18
+       "value": 16
       }
      ]
     },
@@ -526,7 +526,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 21
+       "value": 30
       }
      ]
     },
@@ -555,7 +555,7 @@
      ]
     }
    ],
-   "read_at": "2026-11-30T15:33:00.443Z",
+   "read_at": "2026-12-01T04:27:27.732Z",
    "state": "ok"
   }
  ]
