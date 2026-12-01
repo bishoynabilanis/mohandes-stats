@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-01T18:07:16.892Z",
+ "updated_at": "2026-12-01T18:47:15.716Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 43,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T18:07:16.892Z"
+     "read_at": "2026-12-01T18:47:15.716Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 5480,
+     "value": 1653,
      "state": "ok",
-     "source": "owner",
-     "read_at": "2026-11-29T22:27:00+04:00",
+     "source": "public",
+     "read_at": "2026-12-01T18:47:15.716Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -256,7 +256,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-01T18:07:16.892Z",
+   "read_at": "2026-12-01T18:47:15.716Z",
    "state": "ok"
   },
   {
@@ -269,7 +269,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T18:07:16.892Z"
+     "read_at": "2026-12-01T18:47:15.716Z"
     },
     {
      "key": "reach_7d",
@@ -385,7 +385,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-01T18:07:16.892Z",
+   "read_at": "2026-12-01T18:47:15.716Z",
    "state": "ok"
   },
   {
@@ -529,7 +529,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T18:07:16.892Z"
+     "read_at": "2026-12-01T18:47:15.716Z"
     },
     {
      "key": "videos",
@@ -537,7 +537,7 @@
      "value": 6,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T18:07:16.892Z"
+     "read_at": "2026-12-01T18:47:15.716Z"
     },
     {
      "key": "likes_total",
@@ -545,10 +545,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-11-29T22:23:00+04:00"
+     "read_at": "2026-12-01T18:47:15.716Z"
     }
    ],
-   "read_at": "2026-12-01T18:07:16.892Z",
+   "read_at": "2026-12-01T18:47:15.716Z",
    "state": "ok"
   },
   {
@@ -561,7 +561,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T18:07:16.892Z"
+     "read_at": "2026-12-01T18:47:15.716Z"
     },
     {
      "key": "following",
@@ -693,7 +693,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-01T18:07:16.892Z",
+   "read_at": "2026-12-01T18:47:15.716Z",
    "state": "partial"
   },
   {
@@ -706,7 +706,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T18:07:16.892Z"
+     "read_at": "2026-12-01T18:47:15.716Z"
     },
     {
      "key": "views_today",
@@ -973,7 +973,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-01T18:07:16.892Z",
+   "read_at": "2026-12-01T18:47:15.716Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1035,7 +1035,7 @@
      "value": 6,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T18:07:16.892Z"
+     "read_at": "2026-12-01T18:47:15.716Z"
     },
     {
      "key": "videos",
@@ -1073,193 +1073,30 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 715,
+     "value": 758,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T18:07:16.892Z",
+     "read_at": "2026-12-01T18:47:15.716Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
     {
-     "title": "Pakistan troops to Saudi",
-     "url": null,
+     "title": "Italy Win Fourth Straight Davis Cup, Beating Alcaraz's Spain in Bologna | December 1, 2026",
+     "url": "https://www.youtube.com/shorts/RC8TwQgi2dA",
+     "date": "2026-12-01T08:56:58+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 3
+       "value": 34
       }
      ]
     },
     {
-     "title": "Taiwan local elections",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 9
-      }
-     ]
-    },
-    {
-     "title": "Google halts Belgian data centre",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 0
-      }
-     ]
-    },
-    {
-     "title": "Peru helicopter crash",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 3
-      }
-     ]
-    },
-    {
-     "title": "Uganda mRNA Ebola trial",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 1
-      }
-     ]
-    },
-    {
-     "title": "USWNT qualifies",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 36
-      }
-     ]
-    },
-    {
-     "title": "MSF staff killed",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 159
-      }
-     ]
-    },
-    {
-     "title": "CENTCOM disables ship",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 13
-      }
-     ]
-    },
-    {
-     "title": "Tirana protest",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 9
-      }
-     ]
-    },
-    {
-     "title": "AI labs encryption",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 9
-      }
-     ]
-    },
-    {
-     "title": "OpenAI countersues Apple",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 6
-      }
-     ]
-    },
-    {
-     "title": "El Nino floods",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 6
-      }
-     ]
-    },
-    {
-     "title": "Argentina central bank",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 5
-      }
-     ]
-    },
-    {
-     "title": "Hera crater",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 3
-      }
-     ]
-    },
-    {
-     "title": "Trump Pickaxe Mountain",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 31
-      }
-     ]
-    },
-    {
-     "title": "GPT-6.2",
-     "url": null,
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 18
-      }
-     ]
-    },
-    {
-     "title": "Huawei HBM",
-     "url": null,
+     "title": "Shenzhou-23 Returns to Earth With Pakistan's First Astronaut in Orbit | December 1, 2026",
+     "url": "https://www.youtube.com/shorts/UIznFLrjY_o",
+     "date": "2026-12-01T08:27:30+00:00",
      "kind": "فيديو",
      "metrics": [
       {
@@ -1269,150 +1106,163 @@
      ]
     },
     {
-     "title": "Saudi coalition Houthi targets",
-     "url": null,
+     "title": "Southern California Braces for 'Life-Threatening' Flash Flooding as Storm Hits LA | Dec 1, 2026",
+     "url": "https://www.youtube.com/shorts/pV21w_2i5as",
+     "date": "2026-12-01T07:58:11+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 16
+       "value": 67
       }
      ]
     },
     {
-     "title": "FIFA cyberattack",
-     "url": null,
+     "title": "Duterte Pleads Not Guilty as Crimes Against Humanity Trial Opens at the ICC | December 1, 2026",
+     "url": "https://www.youtube.com/shorts/csvS2r6ZtLE",
+     "date": "2026-12-01T07:25:36+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 12
+       "value": 32
       }
      ]
     },
     {
-     "title": "EU Tesla vote",
-     "url": null,
+     "title": "US Military Strike on Suspected Drug Boat in Caribbean Kills Six, Says SOUTHCOM | December 1, 2026",
+     "url": "https://www.youtube.com/shorts/v98E4Du12bU",
+     "date": "2026-12-01T06:42:05+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 6
+       "value": 8
       }
      ]
     },
     {
-     "title": "JERA talks",
-     "url": null,
+     "title": "Kim Jong Un Heads to China on First State Visit, the First Since 1982 | Dec 1, 2026",
+     "url": "https://www.youtube.com/shorts/MfNG5dw7hqg",
+     "date": "2026-12-01T06:15:58+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 6
+       "value": 25
       }
      ]
     },
     {
-     "title": "AI tools Nov 5",
-     "url": null,
+     "title": "Trump Says He Is Working on Legislation to Bring Film and TV Back to the US | Nov 30, 2026",
+     "url": "https://www.youtube.com/shorts/cS_3mDC83Xw",
+     "date": "2026-11-30T12:45:49+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 5
+       "value": 19
       }
      ]
     },
     {
-     "title": "Houthis Saudi strike",
-     "url": null,
+     "title": "Israel to seek first death penalty for Palestinian under new law | Nov 30, 2026",
+     "url": "https://www.youtube.com/shorts/6yh5J5B_4Mc",
+     "date": "2026-11-30T11:24:45+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 5
+       "value": 231
       }
      ]
     },
     {
-     "title": "AI British courtrooms",
-     "url": null,
+     "title": "Iran's rial falls past 3 million per US dollar, a record | November 30, 2026",
+     "url": "https://www.youtube.com/shorts/tIhasyTq3KA",
+     "date": "2026-11-30T11:03:22+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 5
+       "value": 10
       }
      ]
     },
     {
-     "title": "Canada AI compute",
-     "url": null,
+     "title": "Iran says 3 tankers hit naval mines in Strait of Hormuz | November 30, 2026",
+     "url": "https://www.youtube.com/shorts/cymd5mE5Y2o",
+     "date": "2026-11-30T10:01:56+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 4
+       "value": 48
       }
      ]
     },
     {
-     "title": "Ukraine drone raid",
-     "url": null,
+     "title": "Indonesia's Prabowo accuses ex-police chief of treason, kill plot | Nov 30, 2026",
+     "url": "https://www.youtube.com/shorts/9gVRxzb-Wkc",
+     "date": "2026-11-30T08:29:54+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 4
+       "value": 46
       }
      ]
     },
     {
-     "title": "Claude API",
-     "url": null,
+     "title": "Magnitude 7.4 quake off Alaska triggers tsunami warning, no tsunami | Nov 30",
+     "url": "https://www.youtube.com/shorts/PK9ji1cE9uk",
+     "date": "2026-11-30T06:53:03+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 3
+       "value": 46
       }
      ]
     },
     {
-     "title": "AFP cyberattack",
-     "url": null,
+     "title": "Spain election: right-wing bloc wins majority as Sanchez concedes | Nov 30, 2026",
+     "url": "https://www.youtube.com/shorts/YBt6PX4xN4Q",
+     "date": "2026-11-30T06:06:03+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 3
+       "value": 122
       }
      ]
     },
     {
-     "title": "Iran warning shots F-16",
-     "url": null,
+     "title": "Pakistan Sends Troops to Saudi Arabia, Military Says (Nov 29, 2026)",
+     "url": "https://www.youtube.com/shorts/aXT83KTetiA",
+     "date": "2026-11-29T13:58:42+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 2
+       "value": 26
       }
      ]
     },
     {
-     "title": "Gulf states Kuwait drone",
-     "url": null,
+     "title": "Taiwan Local Elections: DPP Wins 10 of 22 Races, KMT 11 (Nov 28, 2026)",
+     "url": "https://www.youtube.com/shorts/6n5kEY8-YnQ",
+     "date": "2026-11-29T07:05:36+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 28
       }
      ]
     }
    ],
-   "read_at": "2026-12-01T18:07:16.892Z",
+   "read_at": "2026-12-01T18:47:15.716Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
