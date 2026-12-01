@@ -8,7 +8,7 @@ var FRESH_MS = 48 * 3600 * 1000;
 var ORDER = ['youtube', 'facebook', 'instagram', 'tiktok', 'pinterest', 'blogger', 'site', 'trendradar_youtube'];
 var PUBLIC_ALLOWED = {
   youtube: ['subscribers', 'views_last_13_videos'], trendradar_youtube: ['subscribers', 'views_last_15_videos'],
-  tiktok: ['followers', 'videos', 'likes_total'], blogger: ['posts'], pinterest: ['followers']
+  tiktok: ['followers', 'videos', 'likes_total'], blogger: ['posts'], pinterest: ['followers'], facebook: ['followers']
 };
 function t(s) { return Date.parse(s) || 0; }
 function checkPublic(pub, opts) {
