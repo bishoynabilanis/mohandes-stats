@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-01T06:07:19.167Z",
+ "updated_at": "2026-12-01T06:27:16.980Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 43,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T06:07:19.167Z"
+     "read_at": "2026-12-01T06:27:16.980Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 2693,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T06:07:19.167Z",
+     "read_at": "2026-12-01T06:27:16.980Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -69,7 +69,7 @@
       },
       {
        "label": "إعجابات",
-       "value": 0
+       "value": 1
       }
      ]
     },
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-01T06:07:19.167Z",
+   "read_at": "2026-12-01T06:27:16.980Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T06:07:19.167Z"
+     "read_at": "2026-12-01T06:27:16.980Z"
     }
    ],
-   "read_at": "2026-12-01T06:07:19.167Z",
+   "read_at": "2026-12-01T06:27:16.980Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T06:07:19.167Z"
+     "read_at": "2026-12-01T06:27:16.980Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 5,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T06:07:19.167Z"
+     "read_at": "2026-12-01T06:27:16.980Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T06:07:19.167Z"
+     "read_at": "2026-12-01T06:27:16.980Z"
     }
    ],
-   "read_at": "2026-12-01T06:07:19.167Z",
+   "read_at": "2026-12-01T06:27:16.980Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T06:07:19.167Z"
+     "read_at": "2026-12-01T06:27:16.980Z"
     }
    ],
-   "read_at": "2026-12-01T06:07:19.167Z",
+   "read_at": "2026-12-01T06:27:16.980Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T06:07:19.167Z"
+     "read_at": "2026-12-01T06:27:16.980Z"
     }
    ],
-   "read_at": "2026-12-01T06:07:19.167Z",
+   "read_at": "2026-12-01T06:27:16.980Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 5,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T06:07:19.167Z"
+     "read_at": "2026-12-01T06:27:16.980Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 474,
+     "value": 472,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T06:07:19.167Z",
+     "read_at": "2026-12-01T06:27:16.980Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Kim Jong Un Heads to China on First State Visit, the First Since 1982 | Dec 1, 2026",
+     "url": "https://www.youtube.com/shorts/MfNG5dw7hqg",
+     "date": "2026-12-01T06:15:58+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Trump Says He Is Working on Legislation to Bring Film and TV Back to the US | Nov 30, 2026",
      "url": "https://www.youtube.com/shorts/cS_3mDC83Xw",
@@ -392,7 +404,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 13
+       "value": 14
       }
      ]
     },
@@ -428,7 +440,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 42
+       "value": 43
       }
      ]
     },
@@ -464,7 +476,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 101
+       "value": 103
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 6
       }
      ]
-    },
-    {
-     "title": "Argentina bans central bank from printing money for government",
-     "url": "https://www.youtube.com/shorts/Oo30DnzM2CQ",
-     "date": "2026-11-28T07:51:54+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 6
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-01T06:07:19.167Z",
+   "read_at": "2026-12-01T06:27:16.980Z",
    "state": "ok"
   }
  ]
