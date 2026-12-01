@@ -117,8 +117,9 @@
     frag.appendChild(h('h2', { class: 'sec', text: 'المنصات' }));
     var grid = h('div', { class: 'grid' });
     d.platforms.forEach(function (p) {
-      var c = chipFor(p, now), a = h('a', { class: 'card', href: '#/p/' + p.id, style: '--accent:' + ACCENT[p.id], 'aria-label': p.name });
-      a.appendChild(h('div', { class: 'chead' }, [h('span', { class: 'mono', text: MONO[p.id] }), h('h3', { text: p.name }), chipEl(c)]));
+      /* No aria-label here: the card's accessible name is its visible content, so the two never mismatch. The monogram is decorative. */
+      var c = chipFor(p, now), a = h('a', { class: 'card', href: '#/p/' + p.id, style: '--accent:' + ACCENT[p.id] });
+      a.appendChild(h('div', { class: 'chead' }, [h('span', { class: 'mono', 'aria-hidden': 'true', text: MONO[p.id] }), h('h3', { text: p.name }), chipEl(c)]));
       var mets = h('div', { class: 'mets' });
       (HEAD[p.id] || []).forEach(function (k) {
         var m = metricByKey(p, k); if (!m) { return; }
