@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-01T08:47:15.347Z",
+ "updated_at": "2026-12-01T09:07:17.247Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 43,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T08:47:15.347Z"
+     "read_at": "2026-12-01T09:07:17.247Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 1960,
+     "value": 1963,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T08:47:15.347Z",
+     "read_at": "2026-12-01T09:07:17.247Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -49,7 +49,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 4
       },
       {
        "label": "إعجابات",
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-01T08:47:15.347Z",
+   "read_at": "2026-12-01T09:07:17.247Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T08:47:15.347Z"
+     "read_at": "2026-12-01T09:07:17.247Z"
     }
    ],
-   "read_at": "2026-12-01T08:47:15.347Z",
+   "read_at": "2026-12-01T09:07:17.247Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T08:47:15.347Z"
+     "read_at": "2026-12-01T09:07:17.247Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 6,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T08:47:15.347Z"
+     "read_at": "2026-12-01T09:07:17.247Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T08:47:15.347Z"
+     "read_at": "2026-12-01T09:07:17.247Z"
     }
    ],
-   "read_at": "2026-12-01T08:47:15.347Z",
+   "read_at": "2026-12-01T09:07:17.247Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T08:47:15.347Z"
+     "read_at": "2026-12-01T09:07:17.247Z"
     }
    ],
-   "read_at": "2026-12-01T08:47:15.347Z",
+   "read_at": "2026-12-01T09:07:17.247Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T08:47:15.347Z"
+     "read_at": "2026-12-01T09:07:17.247Z"
     }
    ],
-   "read_at": "2026-12-01T08:47:15.347Z",
+   "read_at": "2026-12-01T09:07:17.247Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 6,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T08:47:15.347Z"
+     "read_at": "2026-12-01T09:07:17.247Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 468,
+     "value": 470,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-01T08:47:15.347Z",
+     "read_at": "2026-12-01T09:07:17.247Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Italy Win Fourth Straight Davis Cup, Beating Alcaraz's Spain in Bologna | December 1, 2026",
+     "url": "https://www.youtube.com/shorts/RC8TwQgi2dA",
+     "date": "2026-12-01T08:56:58+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
     {
      "title": "Shenzhou-23 Returns to Earth With Pakistan's First Astronaut in Orbit | December 1, 2026",
      "url": "https://www.youtube.com/shorts/UIznFLrjY_o",
@@ -416,7 +428,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 2
+       "value": 4
       }
      ]
     },
@@ -428,7 +440,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 1
       }
      ]
     },
@@ -440,7 +452,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 2
+       "value": 7
       }
      ]
     },
@@ -452,7 +464,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 13
+       "value": 14
       }
      ]
     },
@@ -476,7 +488,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 7
+       "value": 8
       }
      ]
     },
@@ -500,7 +512,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 27
+       "value": 24
       }
      ]
     },
@@ -512,7 +524,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 30
+       "value": 31
       }
      ]
     },
@@ -524,7 +536,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 106
+       "value": 103
       }
      ]
     },
@@ -548,24 +560,12 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 28
-      }
-     ]
-    },
-    {
-     "title": "Google Halts Belgian Data Centre Construction (Nov 28, 2026)",
-     "url": "https://www.youtube.com/shorts/vdRaS1mW1iw",
-     "date": "2026-11-29T06:45:25+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 1
+       "value": 25
       }
      ]
     }
    ],
-   "read_at": "2026-12-01T08:47:15.347Z",
+   "read_at": "2026-12-01T09:07:17.247Z",
    "state": "ok"
   }
  ]
