@@ -1,5 +1,5 @@
 /* Auto-refresh test: owner/public merge, guards, workflow path guard. Run: node tests/refresh-test.js
-   REFRESH_BAD=1..7 must FAIL (1 public beats fresh owner, 2 allowlist off, 3 jump check off, 4 stale owner never replaced, 5 public source check off, 6 workflow commits everything, 7 rounded numbers guessed, 8 public zero over a real count allowed). */
+   REFRESH_BAD=1..10 must FAIL (1 public beats fresh owner, 2 allowlist off, 3 jump check off, 4 stale owner never replaced, 5 public source check off, 6 workflow commits everything, 7 rounded numbers guessed, 8 public zero over a real count allowed, 9 feed video count allowlisted, 10 rounded facebook followers guessed). */
 'use strict';
 var fs = require('fs'), path = require('path');
 var root = path.join(__dirname, '..'), bad = process.env.REFRESH_BAD, fails = 0, n = 0;
@@ -10,6 +10,7 @@ if (bad === '1') { opts.publicAlways = true; } if (bad === '2') { opts.skipAllow
 if (bad === '8') { opts.skipZeroGuard = true; }
 if (bad === '4') { opts.ownerAlways = true; } if (bad === '5') { opts.skipSourceCheck = true; }
 if (bad === '9') { B.PUBLIC_ALLOWED.youtube.push('videos_in_feed'); }
+if (bad === '10') { B.PUBLIC_ALLOWED.facebook = ['reach_7d']; }
 var NOW = Date.parse('2026-11-30T12:00:00Z');
 function iso(h) { return new Date(NOW - h * 3600e3).toISOString(); }
 var IDS = ['youtube', 'facebook', 'instagram', 'tiktok', 'pinterest', 'blogger', 'site', 'trendradar_youtube'];
@@ -45,6 +46,10 @@ r = B.build(file({}), file({ tiktok: [['followers', 0, 0.5, 'public']] }), prev,
 chk(r.data && val(r, 'tiktok', 'followers') === 0, 'a public 0 with no earlier real count is accepted as it is');
 r = B.build(file({}), file({ youtube: [['videos_in_feed', 15, 0.5, 'public']] }), prev, NOW, opts);
 chk(r.errors && r.errors.join().indexOf('may not carry youtube.videos_in_feed') >= 0, 'the feed video count (15) is not allowed in public.json, the youtube card shows the owner count');
+r = B.build(file({ facebook: [['followers', 32, 30]] }), file({ facebook: [['followers', 33, 0.5, 'public']] }), prev, NOW, opts);
+chk(r.data && val(r, 'facebook', 'followers') === 33, 'a newer public facebook followers count wins over a stale owner count');
+r = B.build(file({}), file({ facebook: [['reach_7d', 68, 0.5, 'public']] }), prev, NOW, opts);
+chk(r.errors && r.errors.join().indexOf('may not carry facebook.reach_7d') >= 0, 'facebook reach stays owner-only, never a public value');
 var broken = file({}); broken.platforms[0].metrics.push({ key: 'x', label: 'x', value: 0, state: 'waiting' });
 r = B.build(file({}), broken, prev, NOW, opts); chk(r.errors && r.errors.length > 0, 'a file with a waiting value of 0 is refused (never 0)');
 r = B.build(file({}), file({}), file({ youtube: [['subscribers', 1, -5]] }), NOW, opts); chk(r.data, 'empty public.json does not wipe anything');
@@ -58,11 +63,15 @@ var real = B.build(JSON.parse(fs.readFileSync(path.join(root, 'owner.json'), 'ut
 chk(real.data, 'the shipped owner.json + public.json build cleanly' + (real.errors ? ': ' + real.errors.join('; ') : ''));
 var fsrc = fs.readFileSync(path.join(root, 'tools/fetch-public.js'), 'utf8');
 if (bad === '7') { fsrc = fsrc.replace('return m[2] ? null : int(Math.round(n));', 'return int(Math.round(n));'); }
+if (bad === '10') { fsrc = fsrc.replace('return m[2] ? null : int(m[1]);', 'return int(m[1]);'); }
 var fm = { exports: {} }; new Function('module', 'require', 'process', '__dirname', fsrc)(fm, function (q) { return q === './adapt.js' ? {} : require(q); }, { argv: [] }, path.join(root, 'tools'));
 var FP = fm.exports;
 chk(FP.subsFromPage('<b>36 subscribers</b>') === 36, 'reader: reads "36 subscribers"');
 chk(FP.subsFromPage('<b>1.2K subscribers</b>') === null, 'reader: a rounded "1.2K" is not guessed, it stays waiting');
 chk(FP.subsFromPage('<html>nothing here</html>') === null, 'reader: no number on the page gives null, never 0');
+chk(FP.fbFromPage('<meta name="description" content="Bishoy Nabil. 33 followers \u00b7 54 talking about this.">') === 33, 'reader: reads "33 followers" from the facebook page description');
+chk(FP.fbFromPage('<b>1.2K followers</b>') === null, 'reader: a rounded "1.2K followers" is not guessed, it stays waiting');
+chk(FP.fbFromPage('<html>nothing here</html>') === null, 'reader: no facebook number on the page gives null, never 0');
 var rss = '<feed><entry><title>A &amp; B</title><link rel="alternate" href="https://www.youtube.com/shorts/x"/><published>2026-11-29T10:00:00+00:00</published><media:group><media:community><media:starRating count="3"/><media:statistics views="72"/></media:community></media:group></entry><entry><title>no stats</title><link rel="alternate" href="https://www.youtube.com/shorts/y"/><published>2026-11-29T09:00:00+00:00</published></entry></feed>';
 var vv = FP.parseRss(rss); chk(vv.length === 1 && vv[0].views === 72 && vv[0].likes === 3 && vv[0].title === 'A & B', 'reader: RSS entry with views is read, an entry without views is skipped');
 var yml = fs.readFileSync(path.join(root, '.github/workflows/refresh.yml'), 'utf8');
