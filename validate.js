@@ -34,6 +34,7 @@
         var y = w + 'item ' + k + ': ';
         if (!it || typeof it.title !== 'string' || !it.title) { e.push(y + 'title missing'); return; }
         if (it.url != null && !/^https:\/\//.test(it.url)) { e.push(y + 'url must be https or null'); }
+        if (it.date != null && !isTime(it.date)) { e.push(y + 'date must be a time or null'); }
         (it.metrics || []).forEach(function (m) { if (typeof m.label !== 'string' || (m.value !== null && (typeof m.value !== 'number' || !isFinite(m.value)))) { e.push(y + 'bad item metric'); } });
       });
     });
@@ -51,5 +52,18 @@
     }
     return null;
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal }; }
+  /* آخر فيديو كان امتى: the newest item that has a usable date, with whole days since it. Items with no date or a bad one are ignored;
+     nothing dated at all = null, so the card stays hidden. A date in the future counts as today (0 days), never negative. */
+  function lastVideo(items, now) {
+    if (!Array.isArray(items)) { return null; }
+    var best = null, bt = -1;
+    items.forEach(function (it) {
+      if (!it || typeof it.title !== 'string' || !it.title || !isTime(it.date)) { return; }
+      var t = Date.parse(it.date);
+      if (t > bt) { bt = t; best = it; }
+    });
+    if (!best) { return null; }
+    return { title: best.title, date: best.date, days: Math.max(0, Math.floor((now - bt) / 86400000)) };
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo }; }
 })(typeof self !== 'undefined' ? self : this);
