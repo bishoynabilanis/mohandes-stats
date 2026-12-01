@@ -1,4 +1,4 @@
-/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..11 must FAIL)
+/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..12 must FAIL)
    The app runs inside an iframe of exactly 390px, because headless Chrome never makes a window narrower than 500px; the test asserts the width the page really saw.
    Serves the app from a small local server with a fixture data.json per case, then reads the page after it ran. */
 'use strict';
@@ -16,6 +16,7 @@ function readApp(f) {
   if (f === 'app.js') {
     if (bad === '7') { s = s.replace("'views_last_13_videos', 'videos']", "'views_last_13_videos', 'videos_in_feed']"); }
     if (bad === '11') { s = s.replace('lv.days >= NUDGE_DAYS', 'lv.days >= 0'); }
+    if (bad === '12') { s = s.replace("style: '--accent:' + ACCENT[p.id] });", "style: '--accent:' + ACCENT[p.id], 'aria-label': p.name });").replace("h('span', { class: 'mono', 'aria-hidden': 'true', text: MONO[p.id] })", "h('span', { class: 'mono', text: MONO[p.id] })"); }
     if (bad === '1') { s = s.replace("return h('div', { class: (cls || 'v') + ' w', text: 'مستني الرقم' });", "return h('div', { class: (cls || 'v') + ' w', text: '0' });"); }
     if (bad === '4') { s = s.replace("OLD_MS = 24 * 3600 * 1000", "OLD_MS = 1e15"); }
     if (bad === '10') { s = s.replace("if (!m || m.state !== 'ok') { return null; }\n    var g = window.StatsValidate.nextGoal(m.value);", "if (!m) { return null; }\n    var g = window.StatsValidate.nextGoal(Number(m.value));"); }
@@ -59,6 +60,8 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   if (pr) { chk(!pr.over, 'no sideways scroll at 390px'); chk(pr.small.length === 0, 'all text is 14px or bigger: ' + pr.small.slice(0, 3)); chk(pr.tap.length === 0, 'all buttons and cards are at least 44px: ' + pr.tap.slice(0, 3)); chk(pr.cut.length === 0, 'no cut-off text: ' + pr.cut.slice(0, 3)); }
   chk(/اتحدّثت دلوقتي/.test(t), 'strip says it was just updated');
   chk(['youtube', 'facebook', 'instagram', 'tiktok', 'pinterest', 'blogger', 'site', 'trendradar_youtube'].every(function (id) { return cardHtml(dom, id).length > 50; }), 'eight platform cards');
+  chk(!/<a class="card"[^>]*aria-label/.test(dom), 'platform cards have no aria-label: the accessible name is the visible content, no mismatch');
+  chk((dom.match(/class="mono" aria-hidden="true"/g) || []).length === 8, 'all eight monograms are aria-hidden (decorative)');
   var fbK = { youtube: 'subscribers', facebook: 'followers', instagram: 'followers', tiktok: 'followers', pinterest: 'followers' }, sum = 0, ytv = null;
   base().platforms.forEach(function (p) { var k = fbK[p.id]; if (!k) { return; } var m = p.metrics.filter(function (x) { return x.key === k; })[0]; if (m && m.state === 'ok') { sum += m.value; if (p.id === 'youtube') { ytv = m.value; } } });
   var vmod = { exports: {} }; new Function('module', 'self', fs.readFileSync(path.join(root, 'validate.js'), 'utf8'))(vmod, undefined);
@@ -71,9 +74,11 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   chk(/>\s*19\s*</.test(cardHtml(dom, 'youtube')) && !/>\s*15\s*</.test(cardHtml(dom, 'youtube')), 'youtube card shows 19 videos (owner count), not the feed number 15');
   chk(/مش متاح لسه/.test(cardHtml(dom, 'site')) && /مش متاح/.test(cardHtml(dom, 'site')), 'site card says not available');
   chk(/ناقص، في أرقام مستنية/.test(cardHtml(dom, 'pinterest')), 'pinterest card says some numbers are waiting');
-  // 1b. last-video card: normal state shows the newest dated video, no nudge
-  chk(/class="lastvid"/.test(dom) && /آخر فيديو على يوتيوب/.test(t) && /نزل (النهارده|امبارح|من )/.test(t), 'last-video card shows the newest dated video with its age');
-  chk(!/nudge/.test(dom) && !/وقت فيديو جديد/.test(t), 'a fresh video is not a nudge');
+  // 1b. last-video card: normal state. Item dates are set relative to now, so this case never depends on the real data.json dates.
+  d = base(); d.platforms.forEach(function (p) { if (p.id === 'youtube') { var k = 0; (p.items || []).forEach(function (it) { if (it.date) { it.date = new Date(Date.now() - (1 + k++) * 86400000).toISOString(); } }); } });
+  fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
+  chk(/class="lastvid"/.test(dom) && /آخر فيديو على يوتيوب/.test(t) && /نزل امبارح/.test(t), 'last-video card shows the newest dated video, 1 day old');
+  chk(!/nudge/.test(dom) && !/وقت فيديو جديد/.test(t), 'a recent video is not a nudge');
   // 1c. last-video card: 10-day-old video turns into the nudge (headline and icon change too, not only colour)
   d = base(); d.platforms.forEach(function (p) { if (p.id === 'youtube') { (p.items || []).forEach(function (it) { if (it.date) { it.date = new Date(Date.now() - 10 * 86400000).toISOString(); } }); } });
   fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
