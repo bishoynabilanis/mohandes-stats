@@ -1,10 +1,11 @@
-/* Contract + adapter test. Run: node tests/contract-test.js    (CONTRACT_BAD=1, 2, 3 or 4 node tests/contract-test.js must FAIL) */
+/* Contract + adapter test. Run: node tests/contract-test.js    (CONTRACT_BAD=1, 2, 3, 4 or 5 node tests/contract-test.js must FAIL) */
 'use strict';
 var fs = require('fs'), path = require('path'), vm = require('vm');
 var root = path.join(__dirname, '..'), bad = process.env.CONTRACT_BAD, fails = 0, n = 0;
 function chk(c, m) { n++; if (!c) { fails++; console.log('FAIL: ' + m); } }
 var vsrc = fs.readFileSync(path.join(root, 'validate.js'), 'utf8');
 if (bad === '1') { vsrc = vsrc.replace("} else if (m.value !== null) { e.push(x + 'waiting or unavailable must have value null (never 0)'); }", "}"); }
+if (bad === '5') { vsrc = vsrc.replace("        if (it.date != null && !isTime(it.date)) { e.push(y + 'date must be a time or null'); }\n", ""); }
 var mod = { exports: {} }; new Function('module', 'self', vsrc)(mod, undefined); var V = mod.exports;
 var asrc = fs.readFileSync(path.join(root, 'tools/adapt.js'), 'utf8');
 if (bad === '2') { asrc = asrc.replace("value: state === 'ok' ? m.value : null", "value: state === 'ok' ? m.value : 0"); }
@@ -23,6 +24,8 @@ d = good(); d.platforms[0].metrics[0].value = -3; chk(V.validate(d).length > 0, 
 d = good(); d.platforms[0].metrics.push({ key: 'views', label: 'مشاهدات', value: 0, state: 'waiting' }); chk(V.validate(d).length > 0, 'waiting metric with 0 rejected (never 0 for waiting)');
 d = good(); d.platforms[0].metrics.push({ key: 'views', label: 'مشاهدات', value: 0, state: 'unavailable' }); chk(V.validate(d).length > 0, 'unavailable metric with 0 rejected');
 d = good(); d.platforms[0].items = [{ title: 'x', url: 'http://insecure.example/' }]; chk(V.validate(d).length > 0, 'http item url rejected');
+d = good(); d.platforms[0].items = [{ title: 'x', url: null, date: 'مش تاريخ' }]; chk(V.validate(d).length > 0, 'item with a bad date rejected');
+d = good(); d.platforms[0].items = [{ title: 'x', url: null, date: '2026-11-29T15:08:00Z' }, { title: 'y', url: null, date: null }]; chk(V.validate(d).length === 0, 'items with a good date or no date pass');
 d = good(); d.platforms[0].metrics[0].read_at = undefined; chk(V.validate(d).length > 0, 'ok metric without read_at rejected');
 var raw = { updatedAt: '2026-11-29T22:25:00+04:00', metrics: [
   { platform: 'youtube', metric: 'subscribers', value: 36, status: 'ok', readAt: '2026-11-29T22:23:00+04:00', source: 'YouTube channel page (public)' },

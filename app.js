@@ -1,7 +1,7 @@
 /* أرقام المهندس: dashboard. Reads data.json (contract version 1), shows plain-language cards. Unknown numbers are never shown as 0. */
 (function () {
   'use strict';
-  var LAST_KEY = 'ms-last-data', POLL_MS = 60000, OLD_MS = 24 * 3600 * 1000;
+  var LAST_KEY = 'ms-last-data', POLL_MS = 60000, OLD_MS = 24 * 3600 * 1000, NUDGE_DAYS = 7;
   var ACCENT = { youtube: '#ff4d4d', facebook: '#4c8dff', instagram: '#e1569b', tiktok: '#22d3ee', pinterest: '#f4511e', blogger: '#fb923c', site: '#a78bfa', trendradar_youtube: '#34d399' };
   var MONO = { youtube: 'YT', facebook: 'FB', instagram: 'IG', tiktok: 'TT', pinterest: 'PI', blogger: 'BL', site: 'WEB', trendradar_youtube: 'TR' };
   var HEAD = { youtube: ['subscribers', 'views_last_13_videos', 'videos'], facebook: ['followers', 'reach_7d', 'engagement_7d'], instagram: ['followers', 'media', 'post_reach'], tiktok: ['followers', 'videos', 'likes_total'], pinterest: ['followers', 'pins', 'monthly_views'], blogger: ['views_all_time', 'views_today', 'posts'], site: ['visits'], trendradar_youtube: ['subscribers', 'videos', 'lifetime_views_per_video_sum'] };
@@ -14,7 +14,9 @@
     off: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 12h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
     old: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     net: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9 9 0 0 1 12 0M9 16a4.5 4.5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
-    go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor"/></svg>',
+    bulb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.6.5-1 1.1-1 2.1h-5c0-1-.4-1.6-1-2.1A6 6 0 0 1 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
   };
   var state = { data: null, from: 'none', error: '', loading: false };
   var $main = document.getElementById('main'), $strip = document.getElementById('strip'), $title = document.getElementById('title'), $back = document.getElementById('back'), $refresh = document.getElementById('refresh');
@@ -60,6 +62,22 @@
     return h('div', { class: 'goal' }, [h('div', { class: 'gtxt' }, [h('span', { text: 'الرقم الجاي ' }), h('b', { text: fmt(g.next) }), h('span', { class: 'gleft', text: 'باقي ' + fmt(g.left) })]), bar]);
   }
   function metricByKey(p, k) { for (var i = 0; i < p.metrics.length; i++) { if (p.metrics[i].key === k) { return p.metrics[i]; } } return null; }
+  /* آخر فيديو كان امتى: small card on home for the main YouTube channel. Hidden completely when no video has a usable date.
+     After NUDGE_DAYS it turns into a nudge: the headline and the icon change too, not only the colour. */
+  function lastVidEl(d, now) {
+    var p = null;
+    d.platforms.forEach(function (x) { if (x.id === 'youtube') { p = x; } });
+    var lv = p && window.StatsValidate.lastVideo ? window.StatsValidate.lastVideo(p.items, now) : null;
+    if (!lv) { return null; }
+    var nudge = lv.days >= NUDGE_DAYS;
+    var when = lv.days === 0 ? 'نزل النهارده' : lv.days === 1 ? 'نزل امبارح' : 'نزل من ' + (lv.days === 2 ? 'يومين' : lv.days + ' ' + (lv.days <= 10 ? 'أيام' : 'يوم'));
+    var tx = h('div', { class: 'lvtx' }, [
+      h('h2', { text: nudge ? 'وقت فيديو جديد؟' : 'آخر فيديو على يوتيوب' }),
+      h('p', { class: 'lvt', text: '«' + lv.title + '»' }),
+      h('p', { class: 'lvw', text: when + ' · ' + day(lv.date) })
+    ]);
+    return h('section', { class: 'lastvid' + (nudge ? ' nudge' : '') }, [h('span', { class: 'lvic', html: nudge ? ICON.bulb : ICON.play }), tx]);
+  }
 
   /* ---------- strip ---------- */
   function renderStrip() {
@@ -95,6 +113,7 @@
     });
     hero.appendChild(ul);
     frag.appendChild(hero);
+    var lve = lastVidEl(d, now); if (lve) { frag.appendChild(lve); }
     frag.appendChild(h('h2', { class: 'sec', text: 'المنصات' }));
     var grid = h('div', { class: 'grid' });
     d.platforms.forEach(function (p) {
