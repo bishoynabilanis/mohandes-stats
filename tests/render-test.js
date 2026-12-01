@@ -1,4 +1,4 @@
-/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..9 must FAIL)
+/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..11 must FAIL)
    The app runs inside an iframe of exactly 390px, because headless Chrome never makes a window narrower than 500px; the test asserts the width the page really saw.
    Serves the app from a small local server with a fixture data.json per case, then reads the page after it ran. */
 'use strict';
@@ -15,6 +15,7 @@ function readApp(f) {
   var s = fs.readFileSync(path.join(root, f), 'utf8');
   if (f === 'app.js') {
     if (bad === '7') { s = s.replace("'views_last_13_videos', 'videos']", "'views_last_13_videos', 'videos_in_feed']"); }
+    if (bad === '11') { s = s.replace('lv.days >= NUDGE_DAYS', 'lv.days >= 0'); }
     if (bad === '1') { s = s.replace("return h('div', { class: (cls || 'v') + ' w', text: 'مستني الرقم' });", "return h('div', { class: (cls || 'v') + ' w', text: '0' });"); }
     if (bad === '4') { s = s.replace("OLD_MS = 24 * 3600 * 1000", "OLD_MS = 1e15"); }
     if (bad === '10') { s = s.replace("if (!m || m.state !== 'ok') { return null; }\n    var g = window.StatsValidate.nextGoal(m.value);", "if (!m) { return null; }\n    var g = window.StatsValidate.nextGoal(Number(m.value));"); }
@@ -58,14 +59,29 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   if (pr) { chk(!pr.over, 'no sideways scroll at 390px'); chk(pr.small.length === 0, 'all text is 14px or bigger: ' + pr.small.slice(0, 3)); chk(pr.tap.length === 0, 'all buttons and cards are at least 44px: ' + pr.tap.slice(0, 3)); chk(pr.cut.length === 0, 'no cut-off text: ' + pr.cut.slice(0, 3)); }
   chk(/اتحدّثت دلوقتي/.test(t), 'strip says it was just updated');
   chk(['youtube', 'facebook', 'instagram', 'tiktok', 'pinterest', 'blogger', 'site', 'trendradar_youtube'].every(function (id) { return cardHtml(dom, id).length > 50; }), 'eight platform cards');
-  chk(/مجموع المتابعين على المنصات \(نفس الشخص ممكن يتحسب أكتر من مرة\)/.test(t) && />\s*71\s*</.test(dom), 'headline total of followers is 71 (36+32+0+2+1)');
+  var fbK = { youtube: 'subscribers', facebook: 'followers', instagram: 'followers', tiktok: 'followers', pinterest: 'followers' }, sum = 0, ytv = null;
+  base().platforms.forEach(function (p) { var k = fbK[p.id]; if (!k) { return; } var m = p.metrics.filter(function (x) { return x.key === k; })[0]; if (m && m.state === 'ok') { sum += m.value; if (p.id === 'youtube') { ytv = m.value; } } });
+  var vmod = { exports: {} }; new Function('module', 'self', fs.readFileSync(path.join(root, 'validate.js'), 'utf8'))(vmod, undefined);
+  chk(/مجموع المتابعين على المنصات \(نفس الشخص ممكن يتحسب أكتر من مرة\)/.test(t) && new RegExp('>\\s*' + sum + '\\s*<').test(dom), 'headline total equals the sum of the fixture follower numbers (' + sum + ')');
   chk(/class="chip ok"/.test(cardHtml(dom, 'youtube')), 'youtube card has the ok chip with its text');
-  chk(/الرقم الجاي[\s\S]*?<b>50<\/b>[\s\S]*?باقي 14/.test(cardHtml(dom, 'youtube')) && /role="progressbar"[^>]*aria-valuenow="44"/.test(cardHtml(dom, 'youtube')), 'youtube card shows the next number 50, 14 to go, bar at 44%');
+  var goal = vmod.exports.nextGoal(ytv);
+  chk(new RegExp('الرقم الجاي[\\s\\S]*?<b>' + goal.next + '<\\/b>[\\s\\S]*?باقي ' + goal.left).test(cardHtml(dom, 'youtube')) && new RegExp('role="progressbar"[^>]*aria-valuenow="' + goal.pct + '"').test(cardHtml(dom, 'youtube')), 'youtube card shows the next number for its fixture count (' + ytv + '): ' + goal.next + ', ' + goal.left + ' to go, bar at ' + goal.pct + '%');
   chk(/الرقم الجاي[\s\S]*?<b>10<\/b>[\s\S]*?باقي 10/.test(cardHtml(dom, 'instagram')), 'a real 0 followers shows next 10, 10 to go');
   chk(!/الرقم الجاي/.test(cardHtml(dom, 'site')) && !/الرقم الجاي/.test(cardHtml(dom, 'blogger')), 'platforms without a follower count get no goal bar');
   chk(/>\s*19\s*</.test(cardHtml(dom, 'youtube')) && !/>\s*15\s*</.test(cardHtml(dom, 'youtube')), 'youtube card shows 19 videos (owner count), not the feed number 15');
   chk(/مش متاح لسه/.test(cardHtml(dom, 'site')) && /مش متاح/.test(cardHtml(dom, 'site')), 'site card says not available');
   chk(/ناقص، في أرقام مستنية/.test(cardHtml(dom, 'pinterest')), 'pinterest card says some numbers are waiting');
+  // 1b. last-video card: normal state shows the newest dated video, no nudge
+  chk(/class="lastvid"/.test(dom) && /آخر فيديو على يوتيوب/.test(t) && /نزل (النهارده|امبارح|من )/.test(t), 'last-video card shows the newest dated video with its age');
+  chk(!/nudge/.test(dom) && !/وقت فيديو جديد/.test(t), 'a fresh video is not a nudge');
+  // 1c. last-video card: 10-day-old video turns into the nudge (headline and icon change too, not only colour)
+  d = base(); d.platforms.forEach(function (p) { if (p.id === 'youtube') { (p.items || []).forEach(function (it) { if (it.date) { it.date = new Date(Date.now() - 10 * 86400000).toISOString(); } }); } });
+  fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
+  chk(/class="lastvid nudge"/.test(dom) && /وقت فيديو جديد؟/.test(t) && !/آخر فيديو على يوتيوب/.test(t), 'a 10-day-old video shows the nudge headline');
+  // 1d. last-video card: no dated videos, no card at all
+  d = base(); d.platforms.forEach(function (p) { if (p.id === 'youtube') { (p.items || []).forEach(function (it) { delete it.date; }); } });
+  fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
+  chk(!/lastvid/.test(dom) && !/آخر فيديو على يوتيوب/.test(t), 'no dated videos: the card stays hidden');
   // 2. real zero stays zero, waiting never shows 0
   var d = base(); d.platforms.forEach(function (p) { if (p.id === 'youtube') { p.state = 'waiting'; delete p.read_at; p.metrics.forEach(function (m) { m.state = 'waiting'; m.value = null; delete m.read_at; }); } });
   fixture = JSON.stringify(d); dom = await dump(U); var yt = cardHtml(dom, 'youtube'), ig = cardHtml(dom, 'instagram');
