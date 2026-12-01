@@ -56,13 +56,17 @@ function merge(owner, pub, now, opts) {
   var upd = plats.reduce(function (a, p) { return p.read_at && t(p.read_at) > t(a) ? p.read_at : a; }, owner.updated_at);
   return { version: 1, updated_at: upd, platforms: plats };
 }
+/* مجموع نافذة متحركة (مشاهدات آخر N فيديو): نزوله الكبير طبيعي لما دفعة فيديوهات جديدة تطرد فيديوهات قديمة عالية المشاهدات من النافذة. الصعود ×3 يفضل محجوز للمراجعة. */
+var WINDOW_SUM = /^views_last_\d+_videos$/;
 function jumps(prev, next, opts) {
   var e = [];
   if (opts && opts.skipJump) { return e; }
   var pm = {}; (prev.platforms || []).forEach(function (p) { (p.metrics || []).forEach(function (m) { if (m.state === 'ok') { pm[p.id + '.' + m.key] = m.value; } }); });
   next.platforms.forEach(function (p) { p.metrics.forEach(function (m) {
     var old = pm[p.id + '.' + m.key];
-    if (m.state === 'ok' && typeof old === 'number' && old >= 50 && (m.value > old * 3 || m.value < old / 3)) { e.push('jump held for review: ' + p.id + '.' + m.key + ' ' + old + ' -> ' + m.value); }
+    var drop = m.value < old / 3, spike = m.value > old * 3;
+    if (WINDOW_SUM.test(m.key) && drop && !(opts && opts.windowSumDropGuard)) { drop = false; }
+    if (m.state === 'ok' && typeof old === 'number' && old >= 50 && (spike || drop)) { e.push('jump held for review: ' + p.id + '.' + m.key + ' ' + old + ' -> ' + m.value); }
   }); });
   if (t(next.updated_at) < t(prev.updated_at)) { e.push('updated_at went backwards'); }
   return e;

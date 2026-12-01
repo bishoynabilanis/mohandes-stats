@@ -1,5 +1,5 @@
 /* Auto-refresh test: owner/public merge, guards, workflow path guard. Run: node tests/refresh-test.js
-   REFRESH_BAD=1..10 must FAIL (1 public beats fresh owner, 2 allowlist off, 3 jump check off, 4 stale owner never replaced, 5 public source check off, 6 workflow commits everything, 7 rounded numbers guessed, 8 public zero over a real count allowed, 9 feed video count allowlisted, 10 rounded facebook followers guessed). */
+   REFRESH_BAD=1..10 must FAIL (1 public beats fresh owner, 2 allowlist off, 3 jump check off, 4 stale owner never replaced, 5 public source check off, 6 workflow commits everything, 7 rounded numbers guessed, 8 public zero over a real count allowed, 9 feed video count allowlisted, 10 rounded facebook followers guessed, 11 windowed-sum drop guard back on). */
 'use strict';
 var fs = require('fs'), path = require('path');
 var root = path.join(__dirname, '..'), bad = process.env.REFRESH_BAD, fails = 0, n = 0;
@@ -10,6 +10,7 @@ if (bad === '1') { opts.publicAlways = true; } if (bad === '2') { opts.skipAllow
 if (bad === '8') { opts.skipZeroGuard = true; }
 if (bad === '4') { opts.ownerAlways = true; } if (bad === '5') { opts.skipSourceCheck = true; }
 if (bad === '9') { B.PUBLIC_ALLOWED.youtube.push('videos_in_feed'); }
+if (bad === '11') { opts.windowSumDropGuard = true; }
 if (bad === '10') { B.PUBLIC_ALLOWED.facebook = ['reach_7d']; }
 var NOW = Date.parse('2026-11-30T12:00:00Z');
 function iso(h) { return new Date(NOW - h * 3600e3).toISOString(); }
@@ -59,6 +60,13 @@ r = B.build(file({ youtube: [['subscribers', 40, 2]] }), file({ youtube: [['subs
 chk(r.data && V.validate(r.data).length === 0, 'the merged result passes the contract');
 chk(r.data && JSON.stringify(r.data).indexOf('"value":0') < 0, 'no zero is invented in the merged result');
 ['owner.json', 'public.json', 'data.json'].forEach(function (f) { chk(V.validate(JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'))).length === 0, f + ' passes the contract'); });
+var wprev = file({ youtube: [['views_last_13_videos', 5480, 5]] });
+r = B.build(file({}), file({ youtube: [['views_last_13_videos', 1646, 0.5, 'public']] }), wprev, NOW, opts);
+chk(r.data && val(r, 'youtube', 'views_last_13_videos') === 1646, 'a windowed views sum dropping after a publish burst is accepted (old videos leave the window)');
+r = B.build(file({}), file({ youtube: [['views_last_13_videos', 20000, 0.5, 'public']] }), wprev, NOW, opts);
+chk(r.errors && r.errors.join().indexOf('jump held') >= 0, 'a windowed views sum jumping x3+ is still held');
+r = B.build(file({}), file({ youtube: [['subscribers', 1646, 0.5, 'public']] }), file({ youtube: [['subscribers', 5480, 5]] }), NOW, opts);
+chk(r.errors && r.errors.join().indexOf('jump held') >= 0, 'a plain count dropping below a third is still held');
 var real = B.build(JSON.parse(fs.readFileSync(path.join(root, 'owner.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(root, 'public.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8')), Date.now(), opts);
 chk(real.data, 'the shipped owner.json + public.json build cleanly' + (real.errors ? ': ' + real.errors.join('; ') : ''));
 var fsrc = fs.readFileSync(path.join(root, 'tools/fetch-public.js'), 'utf8');
