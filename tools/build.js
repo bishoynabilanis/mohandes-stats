@@ -87,7 +87,9 @@ function build(owner, pub, prev, now, opts) {
   if (errs.length) { return { errors: errs }; }
   pub = dropPublicZeros(pub, prev, opts);
   var next = merge(owner, pub, now, opts);
-  if (opts && opts.history) { next.platforms.forEach(function (p) { var sk = stuckFor(p, opts.history, now, opts); if (sk) { p.stuck = sk; } }); }
+  if (opts && opts.history) { next.platforms.forEach(function (p) { var sk = stuckFor(p, opts.history, now, opts); if (sk) { p.stuck = sk; } });
+    var bw = weeklyBest(next.platforms, opts.history, opts);
+    if (bw && !(opts && opts.weekOff)) { next.platforms.forEach(function (p) { if (p.id === bw.id) { p.best_week = { key: bw.key, delta: bw.delta, days: bw.days }; } }); } }
   var v = V.validate(next);
   if (v.length) { return { errors: v.map(function (x) { return 'merged: ' + x; }) }; }
   var j = jumps(prev, next, opts); if (j.length) { return { errors: j }; }
@@ -114,7 +116,31 @@ function stuckFor(p, hist, now, opts) {
   var days = Math.round((now - Date.parse(oldest + 'T12:00:00Z')) / 86400e3);
   return { key: k, days: days };
 }
-module.exports = { build: build, merge: merge, PUBLIC_ALLOWED: PUBLIC_ALLOWED, FRESH_MS: FRESH_MS, stuckFor: stuckFor, STUCK_DAYS: STUCK_DAYS };
+/* أحسن قناة: the recorded follower count with the biggest gain gets p.best_week.
+   Newest recorded day vs the record nearest 7 days back (the oldest record when history is
+   shorter - the line always says the real span). Needs two records at least 2 days apart and
+   a gain above zero; a tie or no growth shows nothing. Deltas come from recorded reads only. */
+var WEEK_SPAN = 7;
+function weeklyBest(platforms, hist, opts) {
+  if (!hist || !Array.isArray(hist.days) || hist.days.length < 2) { return null; }
+  var best = null;
+  (platforms || []).forEach(function (p) {
+    var k = FOLLOW_KEY[p.id]; if (!k) { return; }
+    var m = (p.metrics || []).filter(function (x) { return x.key === k; })[0];
+    if (!m || m.source !== 'public') { return; }
+    var full = p.id + '.' + k, recs = [];
+    hist.days.forEach(function (d) { var v = (d.counts || {})[full]; if (v !== undefined) { recs.push({ date: d.date, v: v }); } });
+    if (recs.length < 2) { return; }
+    var latest = recs[recs.length - 1], cutoff = Date.parse(latest.date + 'T00:00:00Z') - ((opts && opts.weekSpan) || WEEK_SPAN) * 86400e3, base = recs[0];
+    for (var i = recs.length - 2; i >= 0; i--) { if (Date.parse(recs[i].date + 'T00:00:00Z') <= cutoff) { base = recs[i]; break; } }
+    var span = Math.round((Date.parse(latest.date + 'T00:00:00Z') - Date.parse(base.date + 'T00:00:00Z')) / 86400e3);
+    var delta = latest.v - base.v;
+    if (span < 2 || delta <= 0) { return; }
+    if (!best || delta > best.delta) { best = { id: p.id, key: k, delta: delta, days: span }; }
+  });
+  return best;
+}
+module.exports = { build: build, merge: merge, PUBLIC_ALLOWED: PUBLIC_ALLOWED, FRESH_MS: FRESH_MS, stuckFor: stuckFor, STUCK_DAYS: STUCK_DAYS, weeklyBest: weeklyBest, WEEK_SPAN: WEEK_SPAN };
 if (require.main === module) {
   var root = path.join(__dirname, '..'), rd = function (f) { return JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')); };
   var hist = null; try { hist = rd('history.json'); } catch (e) { /* no history yet: no stuck flags */ }

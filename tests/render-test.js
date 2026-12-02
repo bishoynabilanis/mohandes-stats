@@ -21,6 +21,7 @@ function readApp(f) {
     if (bad === '4') { s = s.replace("OLD_MS = 24 * 3600 * 1000", "OLD_MS = 1e15"); }
     if (bad === '13') { s = s.replace("if (w > STALE_MS)", "if (w > 1e15)").replace("if (w > OK_MS)", "if (w > 1e15)").replace("age <= OK_MS ? 'ok' : (age <= STALE_MS ? 'stale' : 'old')", "'ok'"); }
     if (bad === '14') { s = s.split("if (p.stuck)").join("if (false && p.stuck)"); }
+    if (bad === '15') { s = s.split("if (p.best_week)").join("if (false && p.best_week)"); }
     if (bad === '10') { s = s.replace("if (!m || m.state !== 'ok') { return null; }\n    var g = window.StatsValidate.nextGoal(m.value);", "if (!m) { return null; }\n    var g = window.StatsValidate.nextGoal(Number(m.value));"); }
   }
   if (f === 'style.css') {
@@ -150,6 +151,15 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   d = base(); d.platforms.forEach(function (p) { if (p.id === 'tiktok') { p.stuck = { key: 'followers', days: 7 }; } });
   fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
   chk(/الرقم ده واقف من 7 أيام/.test(cardHtml(dom, 'tiktok')), 'a 7-day streak reads "واقف من 7 أيام"');
+  // 9. best channel of the week: a platform carrying p.best_week shows the gain line on card and detail
+  d = base(); d.platforms.forEach(function (p) { if (p.id === 'youtube') { p.best_week = { key: 'subscribers', delta: 5, days: 4 }; } });
+  fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
+  var yb = cardHtml(dom, 'youtube');
+  chk(/class="bestweek"/.test(yb) && /أحسن قناة الفترة دي: كسبت \+5 مشتركين في 4 أيام/.test(yb), 'youtube card shows the best-week line with its gain');
+  chk(!/bestweek/.test(cardHtml(dom, 'tiktok')), 'platforms without the flag show no best-week line');
+  dom = await dump(U + '#/p/youtube');
+  chk(/class="bestweek"/.test(dom) && /كسبت \+5 مشتركين في 4 أيام/.test(dom), 'youtube detail shows the best-week line too');
+  pr = probe(dom); chk(pr && !pr.over && pr.tap.length === 0 && pr.small.length === 0 && pr.cut.length === 0, 'youtube detail with the best-week line passes the size checks ' + (pr ? JSON.stringify(pr).slice(0, 200) : 'no probe'));
   srv.close();
   console.log(fails ? 'render-test FAIL ' + fails + ' of ' + n : 'render-test PASS ' + n + ' checks'); process.exit(fails ? 1 : 0);
 })();

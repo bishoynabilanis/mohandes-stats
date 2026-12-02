@@ -11,7 +11,7 @@ if (bad === '8') { opts.skipZeroGuard = true; }
 if (bad === '4') { opts.ownerAlways = true; } if (bad === '5') { opts.skipSourceCheck = true; }
 if (bad === '9') { B.PUBLIC_ALLOWED.youtube.push('videos_in_feed'); }
 if (bad === '11') { opts.windowSumDropGuard = true; }
-if (bad === '12') { opts.stuckMinDays = 1; }
+if (bad === '12') { opts.stuckMinDays = 1; } if (bad === '13') { opts.weekOff = true; }
 if (bad === '10') { B.PUBLIC_ALLOWED.facebook = ['reach_7d']; }
 var NOW = Date.parse('2026-11-30T12:00:00Z');
 function iso(h) { return new Date(NOW - h * 3600e3).toISOString(); }
@@ -113,4 +113,22 @@ r = B.build(file({ tiktok: [['followers', 9, 2]] }), file({}), prev, NOW, Object
 chk(!r.data.platforms.filter(function (x) { return x.id === 'tiktok'; })[0].stuck, 'an owner-sourced displayed count is never flagged from public history');
 r = B.build(file({}), pubTk(2), prev, NOW, Object.assign({}, opts));
 chk(!r.data.platforms.filter(function (x) { return x.id === 'tiktok'; })[0].stuck, 'no history file: no flag, never invented');
+// best channel of the week: the biggest recorded follower gain flags one platform
+var wk = [], wi; for (wi = 4; wi >= 0; wi--) { wk.push([new Date(NOW - wi * 86400e3).toISOString().slice(0, 10), 2 + (4 - wi)]); } // tiktok 2..6 over 5 days: +4
+var wkh = histFrom(wk);
+var wyv = [40, 41, 42, 44, 45]; wkh.days.forEach(function (d, i) { d.counts['youtube.subscribers'] = wyv[i]; }); // youtube +5 wins
+var wkpub = file({ youtube: [['subscribers', 45, 0.5, 'public']], tiktok: [['followers', 6, 0.5, 'public']] });
+r = B.build(file({}), wkpub, prev, NOW, Object.assign({}, opts, { history: wkh }));
+var yw = r.data.platforms.filter(function (x) { return x.id === 'youtube'; })[0], tw = r.data.platforms.filter(function (x) { return x.id === 'tiktok'; })[0];
+chk(yw.best_week && yw.best_week.key === 'subscribers' && yw.best_week.delta === 5 && yw.best_week.days === 4, 'weekly best: the biggest recorded gain flags youtube (+5 in 4 days)');
+chk(!tw.best_week, 'weekly best: the smaller gain stays clean');
+chk(r.data && V.validate(r.data).length === 0, 'the best-week flag passes the contract');
+var flat = histFrom([[wk[0][0], 7], [wk[4][0], 7]]); flat.days.forEach(function (d) { d.counts['youtube.subscribers'] = 45; });
+r = B.build(file({}), wkpub, prev, NOW, Object.assign({}, opts, { history: flat }));
+chk(!r.data.platforms.some(function (p) { return p.best_week; }), 'weekly best: no growth anywhere shows nothing');
+r = B.build(file({}), wkpub, prev, NOW, Object.assign({}, opts, { history: histFrom([[wk[4][0], 6]]) }));
+chk(!r.data.platforms.some(function (p) { return p.best_week; }), 'weekly best: one recorded day shows nothing');
+r = B.build(file({ youtube: [['subscribers', 45, 0.5]] }), file({ tiktok: [['followers', 6, 0.5, 'public']] }), prev, NOW, Object.assign({}, opts, { history: wkh }));
+chk(!r.data.platforms.filter(function (x) { return x.id === 'youtube'; })[0].best_week, 'weekly best: an owner-sourced displayed count is never flagged from public history');
+chk(r.data.platforms.filter(function (x) { return x.id === 'tiktok'; })[0].best_week.delta === 4, 'weekly best: the public-sourced platform still wins while the owner one stays clean');
 console.log(fails ? 'refresh-test FAIL ' + fails + ' of ' + n : 'refresh-test PASS ' + n + ' checks'); process.exit(fails ? 1 : 0);
