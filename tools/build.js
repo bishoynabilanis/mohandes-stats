@@ -86,15 +86,39 @@ function build(owner, pub, prev, now, opts) {
   errs = errs.concat(checkPublic(pub, opts));
   if (errs.length) { return { errors: errs }; }
   pub = dropPublicZeros(pub, prev, opts);
-  var next = merge(owner, pub, now, opts), v = V.validate(next);
+  var next = merge(owner, pub, now, opts);
+  if (opts && opts.history) { next.platforms.forEach(function (p) { var sk = stuckFor(p, opts.history, now, opts); if (sk) { p.stuck = sk; } }); }
+  var v = V.validate(next);
   if (v.length) { return { errors: v.map(function (x) { return 'merged: ' + x; }) }; }
   var j = jumps(prev, next, opts); if (j.length) { return { errors: j }; }
   return { data: next };
 }
-module.exports = { build: build, merge: merge, PUBLIC_ALLOWED: PUBLIC_ALLOWED, FRESH_MS: FRESH_MS };
+/* الرقم الواقف: a public follower count that has not moved for STUCK_DAYS straight recorded days gets p.stuck.
+   Only public-sourced displayed counts qualify (history holds public reads); a day with no record is skipped,
+   a day with a different value breaks the streak. No history, no flag - the nudge never invents movement. */
+var FOLLOW_KEY = { youtube: 'subscribers', facebook: 'followers', instagram: 'followers', tiktok: 'followers', pinterest: 'followers' };
+var STUCK_DAYS = 7;
+function stuckFor(p, hist, now, opts) {
+  var min = (opts && opts.stuckMinDays) || STUCK_DAYS;
+  if (!hist || !Array.isArray(hist.days)) { return null; }
+  var k = FOLLOW_KEY[p.id]; if (!k) { return null; }
+  var m = null; (p.metrics || []).forEach(function (x) { if (x.key === k) { m = x; } });
+  if (!m || m.state !== 'ok' || m.source !== 'public') { return null; }
+  var streak = 0, oldest = null;
+  for (var i = hist.days.length - 1; i >= 0; i--) {
+    var v = (hist.days[i].counts || {})[p.id + '.' + k];
+    if (v === undefined) { continue; }
+    if (v === m.value) { streak++; oldest = hist.days[i].date; } else { break; }
+  }
+  if (streak < min || !oldest) { return null; }
+  var days = Math.round((now - Date.parse(oldest + 'T12:00:00Z')) / 86400e3);
+  return { key: k, days: days };
+}
+module.exports = { build: build, merge: merge, PUBLIC_ALLOWED: PUBLIC_ALLOWED, FRESH_MS: FRESH_MS, stuckFor: stuckFor, STUCK_DAYS: STUCK_DAYS };
 if (require.main === module) {
   var root = path.join(__dirname, '..'), rd = function (f) { return JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')); };
-  var r = build(rd('owner.json'), rd('public.json'), rd('data.json'), Date.now());
+  var hist = null; try { hist = rd('history.json'); } catch (e) { /* no history yet: no stuck flags */ }
+  var r = build(rd('owner.json'), rd('public.json'), rd('data.json'), Date.now(), { history: hist });
   if (r.errors) { console.error('REFUSED, data.json not changed:\n - ' + r.errors.join('\n - ')); process.exit(1); }
   var out = JSON.stringify(r.data, null, 1) + '\n';
   if (out !== fs.readFileSync(path.join(root, 'data.json'), 'utf8')) { fs.writeFileSync(path.join(root, 'data.json'), out); console.log('data.json updated'); } else { console.log('no change'); }

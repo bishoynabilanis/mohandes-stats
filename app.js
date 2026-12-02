@@ -139,6 +139,7 @@
       a.appendChild(mets);
       var gl = goalEl(p); if (gl) { a.appendChild(gl); }
       if (p.read_at) { a.appendChild(h('p', { class: 'when', text: 'اتقرا ' + ago(p.read_at, now) })); }
+      if (p.stuck) { a.appendChild(h('p', { class: 'stuck', html: ICON.wait }, [h('span', { text: 'الرقم ده واقف من ' + plural(p.stuck.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }
       a.appendChild(h('div', { class: 'go', html: '<span>التفاصيل</span>' + ICON.go }));
       grid.appendChild(a);
     });
@@ -162,6 +163,7 @@
     var top = h('div', { class: 'chead', style: '--accent:' + ACCENT[p.id] }, [h('span', { class: 'mono', text: MONO[p.id] }), h('h2', { class: 'sec', style: 'margin:0;flex:1', text: p.name }), chipEl(c)]);
     frag.appendChild(top);
     if (p.read_at) { frag.appendChild(h('p', { class: 'when', text: 'اتقرا ' + ago(p.read_at, now) })); }
+    if (p.stuck) { frag.appendChild(h('p', { class: 'stuck', html: ICON.wait }, [h('span', { text: 'الرقم ده واقف من ' + plural(p.stuck.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }
     var gd = goalEl(p); if (gd) { frag.appendChild(gd); }
     frag.appendChild(h('h3', { class: 'sec', text: 'الأرقام' }));
     var seenSrc = {};
