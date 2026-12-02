@@ -29,6 +29,7 @@
   }
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
   function plural(n, one, two, few, many) { if (n === 1) { return one; } if (n === 2) { return two; } if (n <= 10) { return n + ' ' + few; } return n + ' ' + many; }
+  var UNIT_WORDS = { subscribers: ['مشترك', 'مشتركين', 'مشتركين', 'مشترك'], followers: ['متابع', 'متابعين', 'متابعين', 'متابع'] };
   function ago(iso, now) {
     var s = Math.max(0, Math.round((now - Date.parse(iso)) / 1000));
     if (s < 60) { return 'دلوقتي'; }
@@ -140,6 +141,7 @@
       var gl = goalEl(p); if (gl) { a.appendChild(gl); }
       if (p.read_at) { a.appendChild(h('p', { class: 'when', text: 'اتقرا ' + ago(p.read_at, now) })); }
       if (p.stuck) { a.appendChild(h('p', { class: 'stuck', html: ICON.wait }, [h('span', { text: 'الرقم ده واقف من ' + plural(p.stuck.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }
+      if (p.best_week) { var bw = p.best_week, uw = UNIT_WORDS[bw.key] || UNIT_WORDS.followers; a.appendChild(h('p', { class: 'bestweek', html: ICON.ok }, [h('span', { text: 'أحسن قناة ' + (bw.days >= 7 ? 'الأسبوع ده' : 'الفترة دي') + ': كسبت +' + (bw.delta === 1 ? '1 ' + uw[0] : plural(bw.delta, uw[0], uw[1], uw[2], uw[3])) + ' في ' + plural(bw.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }
       a.appendChild(h('div', { class: 'go', html: '<span>التفاصيل</span>' + ICON.go }));
       grid.appendChild(a);
     });
@@ -164,6 +166,7 @@
     frag.appendChild(top);
     if (p.read_at) { frag.appendChild(h('p', { class: 'when', text: 'اتقرا ' + ago(p.read_at, now) })); }
     if (p.stuck) { frag.appendChild(h('p', { class: 'stuck', html: ICON.wait }, [h('span', { text: 'الرقم ده واقف من ' + plural(p.stuck.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }
+    if (p.best_week) { var bw = p.best_week, uw = UNIT_WORDS[bw.key] || UNIT_WORDS.followers; frag.appendChild(h('p', { class: 'bestweek', html: ICON.ok }, [h('span', { text: 'أحسن قناة ' + (bw.days >= 7 ? 'الأسبوع ده' : 'الفترة دي') + ': كسبت +' + (bw.delta === 1 ? '1 ' + uw[0] : plural(bw.delta, uw[0], uw[1], uw[2], uw[3])) + ' في ' + plural(bw.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }
     var gd = goalEl(p); if (gd) { frag.appendChild(gd); }
     frag.appendChild(h('h3', { class: 'sec', text: 'الأرقام' }));
     var seenSrc = {};
