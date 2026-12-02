@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-02T13:27:17.773Z",
+ "updated_at": "2026-12-02T13:47:15.730Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T13:27:17.773Z"
+     "read_at": "2026-12-02T13:47:15.730Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 907,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T13:27:17.773Z",
+     "read_at": "2026-12-02T13:47:15.730Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T13:27:17.773Z",
+   "read_at": "2026-12-02T13:47:15.730Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T13:27:17.773Z"
+     "read_at": "2026-12-02T13:47:15.730Z"
     }
    ],
-   "read_at": "2026-12-02T13:27:17.773Z",
+   "read_at": "2026-12-02T13:47:15.730Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T13:27:17.773Z"
+     "read_at": "2026-12-02T13:47:15.730Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T13:27:17.773Z"
+     "read_at": "2026-12-02T13:47:15.730Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T13:27:17.773Z"
+     "read_at": "2026-12-02T13:47:15.730Z"
     }
    ],
-   "read_at": "2026-12-02T13:27:17.773Z",
+   "read_at": "2026-12-02T13:47:15.730Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T13:27:17.773Z"
+     "read_at": "2026-12-02T13:47:15.730Z"
     }
    ],
-   "read_at": "2026-12-02T13:27:17.773Z",
+   "read_at": "2026-12-02T13:47:15.730Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T13:27:17.773Z"
+     "read_at": "2026-12-02T13:47:15.730Z"
     }
    ],
-   "read_at": "2026-12-02T13:27:17.773Z",
+   "read_at": "2026-12-02T13:47:15.730Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T13:27:17.773Z"
+     "read_at": "2026-12-02T13:47:15.730Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 860,
+     "value": 861,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T13:27:17.773Z",
+     "read_at": "2026-12-02T13:47:15.730Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "UN: Reasonable Grounds Israel Committed War Crimes in Lebanon #Shorts",
+     "url": "https://www.youtube.com/shorts/UH9ynaozxVo",
+     "date": "2026-12-02T13:30:48+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
     {
      "title": "Sir Michael Caine, Two-Time Oscar Winner, Dies at 93 | December 2, 2026",
      "url": "https://www.youtube.com/shorts/PwQE8W0IfF8",
@@ -392,7 +404,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 48
+       "value": 61
       }
      ]
     },
@@ -404,7 +416,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 3
       }
      ]
     },
@@ -416,7 +428,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 2
       }
      ]
     },
@@ -428,7 +440,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 11
+       "value": 7
       }
      ]
     },
@@ -476,7 +488,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 42
+       "value": 43
       }
      ]
     },
@@ -524,7 +536,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 36
+       "value": 37
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 302
       }
      ]
-    },
-    {
-     "title": "Iran's rial falls past 3 million per US dollar, a record | November 30, 2026",
-     "url": "https://www.youtube.com/shorts/tIhasyTq3KA",
-     "date": "2026-11-30T11:03:22+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 15
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-02T13:27:17.773Z",
+   "read_at": "2026-12-02T13:47:15.730Z",
    "state": "ok"
   }
  ]
