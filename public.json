@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-02T10:27:15.849Z",
+ "updated_at": "2026-12-02T10:47:15.820Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,19 +12,35 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T10:27:15.849Z"
+     "read_at": "2026-12-02T10:47:15.820Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 1047,
+     "value": 879,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T10:27:15.849Z",
+     "read_at": "2026-12-02T10:47:15.820Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
    "items": [
+    {
+     "title": "مزيل الرطوبة مش بيجمع مية؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/1CH8wf1yTlk",
+     "date": "2026-12-02T10:30:05+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "المروحة بتطلع صوت خرخشة؟ ممكن تكون الأسباب دي #Shorts",
      "url": "https://www.youtube.com/shorts/JkUhoF5kDzk",
@@ -248,25 +264,9 @@
        "value": 1
       }
      ]
-    },
-    {
-     "title": "ماكينة الحلاقة مش بتشحن؟ ممكن تكون الأسباب دي #Shorts",
-     "url": "https://www.youtube.com/shorts/CtLchIKkasU",
-     "date": "2026-11-29T20:59:18+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 978
-      },
-      {
-       "label": "إعجابات",
-       "value": 12
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-02T10:27:15.849Z",
+   "read_at": "2026-12-02T10:47:15.820Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T10:27:15.849Z"
+     "read_at": "2026-12-02T10:47:15.820Z"
     }
    ],
-   "read_at": "2026-12-02T10:27:15.849Z",
+   "read_at": "2026-12-02T10:47:15.820Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T10:27:15.849Z"
+     "read_at": "2026-12-02T10:47:15.820Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T10:27:15.849Z"
+     "read_at": "2026-12-02T10:47:15.820Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T10:27:15.849Z"
+     "read_at": "2026-12-02T10:47:15.820Z"
     }
    ],
-   "read_at": "2026-12-02T10:27:15.849Z",
+   "read_at": "2026-12-02T10:47:15.820Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T10:27:15.849Z"
+     "read_at": "2026-12-02T10:47:15.820Z"
     }
    ],
-   "read_at": "2026-12-02T10:27:15.849Z",
+   "read_at": "2026-12-02T10:47:15.820Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T10:27:15.849Z"
+     "read_at": "2026-12-02T10:47:15.820Z"
     }
    ],
-   "read_at": "2026-12-02T10:27:15.849Z",
+   "read_at": "2026-12-02T10:47:15.820Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T10:27:15.849Z"
+     "read_at": "2026-12-02T10:47:15.820Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 861,
+     "value": 815,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T10:27:15.849Z",
+     "read_at": "2026-12-02T10:47:15.820Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Trump Says Turkey Will Get F-35s After Giving Up Russian S-400s | December 2, 2026",
+     "url": "https://www.youtube.com/shorts/LquiGYhf5qY",
+     "date": "2026-12-02T10:33:41+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Warren Buffett, 'Oracle of Omaha', Dies at 96; $1.1T Berkshire Legacy | December 2, 2026",
      "url": "https://www.youtube.com/shorts/ucI3XlqC4PM",
@@ -392,7 +404,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 2
       }
      ]
     },
@@ -476,7 +488,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 64
+       "value": 74
       }
      ]
     },
@@ -524,7 +536,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 297
+       "value": 302
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 54
       }
      ]
-    },
-    {
-     "title": "Indonesia's Prabowo accuses ex-police chief of treason, kill plot | Nov 30, 2026",
-     "url": "https://www.youtube.com/shorts/9gVRxzb-Wkc",
-     "date": "2026-11-30T08:29:54+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 62
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-02T10:27:15.849Z",
+   "read_at": "2026-12-02T10:47:15.820Z",
    "state": "ok"
   }
  ]
