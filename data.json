@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-02T07:27:15.427Z",
+ "updated_at": "2026-12-02T07:47:19.989Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T07:27:15.427Z"
+     "read_at": "2026-12-02T07:47:19.989Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 991,
+     "value": 1025,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T07:27:15.427Z",
+     "read_at": "2026-12-02T07:47:19.989Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -107,7 +107,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 94
+       "value": 118
       },
       {
        "label": "إعجابات",
@@ -139,7 +139,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 58
+       "value": 59
       },
       {
        "label": "إعجابات",
@@ -187,7 +187,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 38
+       "value": 37
       },
       {
        "label": "إعجابات",
@@ -219,7 +219,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 170
+       "value": 174
       },
       {
        "label": "إعجابات",
@@ -235,7 +235,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 139
+       "value": 140
       },
       {
        "label": "إعجابات",
@@ -251,7 +251,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 164
+       "value": 169
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T07:27:15.427Z",
+   "read_at": "2026-12-02T07:47:19.989Z",
    "state": "ok"
   },
   {
@@ -321,7 +321,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T07:27:15.427Z"
+     "read_at": "2026-12-02T07:47:19.989Z"
     },
     {
      "key": "reach_7d",
@@ -437,7 +437,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T07:27:15.427Z",
+   "read_at": "2026-12-02T07:47:19.989Z",
    "state": "ok"
   },
   {
@@ -581,7 +581,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T07:27:15.427Z"
+     "read_at": "2026-12-02T07:47:19.989Z"
     },
     {
      "key": "videos",
@@ -589,7 +589,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T07:27:15.427Z"
+     "read_at": "2026-12-02T07:47:19.989Z"
     },
     {
      "key": "likes_total",
@@ -597,10 +597,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T07:27:15.427Z"
+     "read_at": "2026-12-02T07:47:19.989Z"
     }
    ],
-   "read_at": "2026-12-02T07:27:15.427Z",
+   "read_at": "2026-12-02T07:47:19.989Z",
    "state": "ok"
   },
   {
@@ -613,7 +613,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T07:27:15.427Z"
+     "read_at": "2026-12-02T07:47:19.989Z"
     },
     {
      "key": "following",
@@ -745,7 +745,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T07:27:15.427Z",
+   "read_at": "2026-12-02T07:47:19.989Z",
    "state": "partial"
   },
   {
@@ -758,7 +758,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T07:27:15.427Z"
+     "read_at": "2026-12-02T07:47:19.989Z"
     },
     {
      "key": "views_today",
@@ -1025,7 +1025,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T07:27:15.427Z",
+   "read_at": "2026-12-02T07:47:19.989Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1087,7 +1087,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T07:27:15.427Z"
+     "read_at": "2026-12-02T07:47:19.989Z"
     },
     {
      "key": "videos",
@@ -1125,14 +1125,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 1039,
+     "value": 895,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T07:27:15.427Z",
+     "read_at": "2026-12-02T07:47:19.989Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "California Storm Turns Deadly: Man, 72, Presumed Dead, Rescues, Flooding | December 2, 2026",
+     "url": "https://www.youtube.com/shorts/XimmYaRwf14",
+     "date": "2026-12-02T07:35:17+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
     {
      "title": "Euro Zone Inflation Eases to 3.7% as ECB Rate Hike Looms | December 2, 2026",
      "url": "https://www.youtube.com/shorts/pYss7F1qAIo",
@@ -1153,7 +1165,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 1
       }
      ]
     },
@@ -1249,7 +1261,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 287
+       "value": 288
       }
      ]
     },
@@ -1300,21 +1312,9 @@
        "value": 74
       }
      ]
-    },
-    {
-     "title": "Spain election: right-wing bloc wins majority as Sanchez concedes | Nov 30, 2026",
-     "url": "https://www.youtube.com/shorts/YBt6PX4xN4Q",
-     "date": "2026-11-30T06:06:03+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 147
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-02T07:27:15.427Z",
+   "read_at": "2026-12-02T07:47:19.989Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
