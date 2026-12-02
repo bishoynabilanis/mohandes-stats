@@ -1,7 +1,7 @@
 /* أرقام المهندس: dashboard. Reads data.json (contract version 1), shows plain-language cards. Unknown numbers are never shown as 0. */
 (function () {
   'use strict';
-  var LAST_KEY = 'ms-last-data', POLL_MS = 60000, OLD_MS = 24 * 3600 * 1000, NUDGE_DAYS = 7;
+  var LAST_KEY = 'ms-last-data', POLL_MS = 60000, OLD_MS = 24 * 3600 * 1000, NUDGE_DAYS = 7, OK_MS = 26 * 3600 * 1000, STALE_MS = 48 * 3600 * 1000;
   var ACCENT = { youtube: '#ff4d4d', facebook: '#4c8dff', instagram: '#e1569b', tiktok: '#22d3ee', pinterest: '#f4511e', blogger: '#fb923c', site: '#a78bfa', trendradar_youtube: '#34d399' };
   var MONO = { youtube: 'YT', facebook: 'FB', instagram: 'IG', tiktok: 'TT', pinterest: 'PI', blogger: 'BL', site: 'WEB', trendradar_youtube: 'TR' };
   var HEAD = { youtube: ['subscribers', 'views_last_13_videos', 'videos'], facebook: ['followers', 'reach_7d', 'engagement_7d'], instagram: ['followers', 'media', 'post_reach'], tiktok: ['followers', 'videos', 'likes_total'], pinterest: ['followers', 'pins', 'monthly_views'], blogger: ['views_all_time', 'views_today', 'posts'], site: ['visits'], trendradar_youtube: ['subscribers', 'videos', 'lifetime_views_per_video_sum'] };
@@ -37,9 +37,20 @@
     var d = Math.round(hh / 24); return 'من ' + plural(d, 'يوم', 'يومين', 'أيام', 'يوم');
   }
   function day(iso) { try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', timeZone: 'Asia/Dubai' }).format(new Date(iso)); } catch (e) { return ''; } }
+  /* لون الكارت بيتحدد بأقدم رقم ظاهر عليه، مش بأحدث قراءة: رقم اتقري من ساعة ما يخبّيش رقم عنده يومين.
+     نفس حدود البناء: الرقم العام بيتقري كل ساعة (أخضر لحد ٢٦ ساعة)، رقم صاحب الحساب طازج لحد ٤٨ ساعة (أصفر)، بعدها أحمر. */
+  function worstAge(p, now) {
+    var w = null;
+    p.metrics.forEach(function (m) { if (m.state === 'ok' && m.read_at) { var a = now - Date.parse(m.read_at); if (w === null || a > w) { w = a; } } });
+    return w;
+  }
+  function tier(age) { return age <= OK_MS ? 'ok' : (age <= STALE_MS ? 'stale' : 'old'); }
   function chipFor(p, now) {
-    var old = p.read_at && now - Date.parse(p.read_at) > OLD_MS;
-    if (old && p.state !== 'waiting' && p.state !== 'unavailable') { return ['old', 'رقم قديم', ICON.old]; }
+    var w = worstAge(p, now);
+    if (w !== null && p.state !== 'waiting' && p.state !== 'unavailable') {
+      if (w > STALE_MS) { return ['old', 'رقم قديم', ICON.old]; }
+      if (w > OK_MS) { return ['stale', 'أقدم من يوم', ICON.old]; }
+    }
     if (p.state === 'ok') { return ['ok', 'محدّث', ICON.ok]; }
     if (p.state === 'partial') { return ['partial', 'ناقص، في أرقام مستنية', ICON.wait]; }
     if (p.state === 'unavailable') { return ['unavailable', 'مش متاح لسه', ICON.off]; }
@@ -160,6 +171,7 @@
       if (m.note) { sub.push(m.note); }
       if (m.state !== 'ok' && m.source === 'login') { sub.push(SOURCE_TXT.login); } else if (m.state === 'unavailable') { sub.push(SOURCE_TXT.none); } else if (m.state === 'ok' && m.source && !seenSrc[m.source]) { seenSrc[m.source] = 1; sub.push(SOURCE_TXT[m.source] || ''); }
       sub.forEach(function (t) { if (t) { left.appendChild(h('span', { class: 'n', text: t })); } });
+      if (m.state === 'ok' && m.read_at) { left.appendChild(h('span', { class: 'chip mage ' + tier(now - Date.parse(m.read_at)), text: ago(m.read_at, now) })); }
       frag.appendChild(h('div', { class: 'drow' }, [left, valEl(m, 'v')]));
     });
     (p.notes || []).forEach(function (t) { frag.appendChild(h('p', { class: 'note', text: t })); });

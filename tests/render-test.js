@@ -1,4 +1,4 @@
-/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..12 must FAIL)
+/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..13 must FAIL)
    The app runs inside an iframe of exactly 390px, because headless Chrome never makes a window narrower than 500px; the test asserts the width the page really saw.
    Serves the app from a small local server with a fixture data.json per case, then reads the page after it ran. */
 'use strict';
@@ -19,6 +19,7 @@ function readApp(f) {
     if (bad === '12') { s = s.replace("style: '--accent:' + ACCENT[p.id] });", "style: '--accent:' + ACCENT[p.id], 'aria-label': p.name });").replace("h('span', { class: 'mono', 'aria-hidden': 'true', text: MONO[p.id] })", "h('span', { class: 'mono', text: MONO[p.id] })"); }
     if (bad === '1') { s = s.replace("return h('div', { class: (cls || 'v') + ' w', text: 'مستني الرقم' });", "return h('div', { class: (cls || 'v') + ' w', text: '0' });"); }
     if (bad === '4') { s = s.replace("OLD_MS = 24 * 3600 * 1000", "OLD_MS = 1e15"); }
+    if (bad === '13') { s = s.replace("if (w > STALE_MS)", "if (w > 1e15)").replace("if (w > OK_MS)", "if (w > 1e15)").replace("age <= OK_MS ? 'ok' : (age <= STALE_MS ? 'stale' : 'old')", "'ok'"); }
     if (bad === '10') { s = s.replace("if (!m || m.state !== 'ok') { return null; }\n    var g = window.StatsValidate.nextGoal(m.value);", "if (!m) { return null; }\n    var g = window.StatsValidate.nextGoal(Number(m.value));"); }
   }
   if (f === 'style.css') {
@@ -107,7 +108,7 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   chk(/الغلاية/.test(t), 'blogger lists posts with Arabic names');
   pr = probe(dom); chk(pr && !pr.over && pr.tap.length === 0 && pr.small.length === 0 && pr.cut.length === 0, 'blogger detail passes the size checks ' + (pr ? JSON.stringify(pr).slice(0, 200) : 'no probe'));
   dom = await dump(U + '#/p/youtube'); t = text(dom); pr = probe(dom);
-  chk(/ساعات المشاهدة \(٧ أيام\)/.test(t) && /مشتركين جداد/.test(t) && /مشاهدات آخر ٤٨ ساعة/.test(t) && /تقريبي، من ستوديو/.test(t) && /مشاهدات ٧ أيام \(تقريبي\)/.test(t), 'youtube detail shows the studio numbers and says which are approximate');
+  chk(/ساعات المشاهدة \(٧ أيام\)/.test(t) && /مشتركين جداد/.test(t) && /مشاهدات آخر ٤٨ ساعة/.test(t) && /تقريبي، من ستوديو/.test(t) && /مشاهدات ٧ أيام \(تقريبي، من ستوديو\)/.test(t), 'youtube detail shows the studio numbers and says which are approximate');
   chk(pr && !pr.over && pr.tap.length === 0 && pr.small.length === 0 && pr.cut.length === 0, 'youtube detail passes the size checks ' + (pr ? JSON.stringify(pr).slice(0, 200) : 'no probe'));
   chk(/>\s*19\s*</.test(dom), 'youtube detail shows 19 videos');
   dom = await dump(U + '#/p/facebook'); t = text(dom);
@@ -117,6 +118,25 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   dom = await dump(U + (bad === '5' ? '#/p/trend-radar' : '#/p/trendradar_youtube')); t = text(dom); pr = probe(dom);
   chk(/مش متطابقين/.test(t) && /399/.test(t) && /مشاهدات ٢٨ يوم/.test(t), 'trend radar detail shows both numbers and the mismatch note');
   chk(pr && !pr.over && pr.tap.length === 0 && pr.small.length === 0 && pr.cut.length === 0, 'trend radar detail passes the size checks');
+  // 6. freshness chip: a 2-hour public number must not hide a 40-hour owner number (amber tier)
+  d = base(); var t2h = new Date(Date.now() - 2 * 3600000).toISOString(), t40h = new Date(Date.now() - 40 * 3600000).toISOString();
+  d.platforms.forEach(function (p) { if (p.id === 'facebook') { p.metrics.forEach(function (m) { m.read_at = m.key === 'followers' ? t2h : t40h; }); } });
+  fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
+  var fb = cardHtml(dom, 'facebook');
+  chk(/class="chip stale"/.test(fb) && /أقدم من يوم/.test(fb) && !/class="chip old"/.test(fb), 'facebook card turns amber on a 40-hour owner number even with a 2-hour public one');
+  chk(/class="chip ok"/.test(cardHtml(dom, 'youtube')), 'an all-fresh youtube card stays green');
+  dom = await dump(U + '#/p/facebook');
+  chk(/متابعين[\s\S]{0,200}class="chip mage ok">من ساعتين/.test(dom), 'facebook detail: the 2-hour followers number carries a green "من ساعتين" chip');
+  chk((dom.match(/class="chip mage stale">من يومين/g) || []).length >= 5, 'facebook detail: the 40-hour owner numbers each carry an amber "من يومين" chip');
+  pr = probe(dom); chk(pr && !pr.over && pr.tap.length === 0 && pr.small.length === 0 && pr.cut.length === 0, 'facebook detail with age chips passes the size checks ' + (pr ? JSON.stringify(pr).slice(0, 200) : 'no probe'));
+  // 7. past the 48-hour build rule the same mix turns red
+  d = base(); var t50h = new Date(Date.now() - 50 * 3600000).toISOString();
+  d.platforms.forEach(function (p) { if (p.id === 'facebook') { p.metrics.forEach(function (m) { m.read_at = m.key === 'followers' ? t2h : t50h; }); } });
+  fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
+  fb = cardHtml(dom, 'facebook');
+  chk(/class="chip old"/.test(fb) && /رقم قديم/.test(fb), 'facebook card turns red once the oldest number passes 48 hours');
+  dom = await dump(U + '#/p/facebook');
+  chk((dom.match(/class="chip mage old">/g) || []).length >= 5, 'facebook detail: the 50-hour owner numbers each carry a red age chip');
   srv.close();
   console.log(fails ? 'render-test FAIL ' + fails + ' of ' + n : 'render-test PASS ' + n + ' checks'); process.exit(fails ? 1 : 0);
 })();
