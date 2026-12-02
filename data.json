@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-02T04:07:16.688Z",
+ "updated_at": "2026-12-02T04:27:16.626Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T04:07:16.688Z"
+     "read_at": "2026-12-02T04:27:16.626Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 1959,
+     "value": 1946,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T04:07:16.688Z",
+     "read_at": "2026-12-02T04:27:16.626Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -68,14 +68,30 @@
    ],
    "items": [
     {
-     "title": "طبق الميكروويف مش بيلف؟",
-     "url": null,
-     "date": "2026-11-29T15:08:00Z",
+     "title": "جرس الباب الذكي أوفلاين؟ حل المشكلة خطوة بخطوة من رينج | صيانة أجهزة منزلية #Shorts",
+     "url": "https://www.youtube.com/shorts/_6gRmAJOx6Q",
+     "date": "2026-12-01T17:28:46+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 72
+       "value": 40
+      },
+      {
+       "label": "إعجابات",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "title": "الراوتر: الواي فاي بيفصل والكابل تمام؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/nM0BOho7BUY",
+     "date": "2026-12-01T11:13:13+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 94
       },
       {
        "label": "إعجابات",
@@ -84,179 +100,215 @@
      ]
     },
     {
-     "title": "غسالة الأطباق بتسرّب ميّة؟",
-     "url": null,
-     "date": "2026-11-29T15:06:00Z",
+     "title": "الساندوتش ميكر: الأكل بيلزق في الأطباق؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/gJwD_a0ifn4",
+     "date": "2026-12-01T08:13:03+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 45
+       "value": 41
+      },
+      {
+       "label": "إعجابات",
+       "value": 1
       }
      ]
     },
     {
-     "title": "التوستر مش بيسخن؟",
-     "url": null,
-     "date": "2026-11-29T15:02:00Z",
+     "title": "جهاز سلق البيض: البيض بيطلع مش متساوي؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/OFfIlT8hMNY",
+     "date": "2026-12-01T06:06:49+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 107
+       "value": 54
       },
       {
-       "label": "آخر ٤٨ ساعة",
-       "value": 136
-      },
-      {
-       "label": "مشاهدات ٧ أيام",
-       "value": 198
+       "label": "إعجابات",
+       "value": 4
       }
      ]
     },
     {
-     "title": "المروحة بتزن ومش بتلف؟",
-     "url": null,
-     "date": "2026-11-29T15:00:00Z",
+     "title": "ماكينة الفشار: حبّات كتير ما بتفرقعش؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/cuZ4ohsD2W8",
+     "date": "2026-11-30T18:52:23+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 66
+       "value": 38
       },
       {
-       "label": "آخر ٤٨ ساعة",
-       "value": 86
-      },
-      {
-       "label": "مشاهدات ٧ أيام",
-       "value": 328
+       "label": "إعجابات",
+       "value": 1
       }
      ]
     },
     {
-     "title": "الخلاط مش بيلف؟",
-     "url": null,
-     "date": "2026-11-29T14:33:00Z",
+     "title": "منقّي الهوا ضعيف؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/PnPmTXooCDU",
+     "date": "2026-11-30T18:20:14+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 586
+       "value": 61
       },
       {
-       "label": "تعليقات",
-       "value": 5
-      },
-      {
-       "label": "آخر ٤٨ ساعة",
-       "value": 823
-      },
-      {
-       "label": "مشاهدات ٧ أيام (تقريبي)",
-       "value": 1100
+       "label": "إعجابات",
+       "value": 4
       }
      ]
     },
     {
-     "title": "السشوار بيفصل لوحده؟",
-     "url": null,
-     "date": "2026-11-28T19:43:00Z",
+     "title": "المرطّب مفيهوش بخار؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/BW-MdlGnax0",
+     "date": "2026-11-30T18:17:13+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
+       "value": 37
+      },
+      {
+       "label": "إعجابات",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "title": "ماكينة الخبز مش بتعجن؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/_XDsaQgYB8A",
+     "date": "2026-11-30T15:11:24+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 125
+      },
+      {
+       "label": "إعجابات",
        "value": 3
       }
      ]
     },
     {
-     "title": "السخان شغال والمية فاترة؟",
-     "url": null,
-     "date": "2026-11-25T13:30:00Z",
+     "title": "حلة الضغط بتسرّب بخار؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/dyGnLZbhflw",
+     "date": "2026-11-30T10:05:27+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1264
+       "value": 164
+      },
+      {
+       "label": "إعجابات",
+       "value": 4
       }
      ]
     },
     {
-     "title": "الغسالة مش بتلف؟ 4 أسباب",
-     "url": null,
-     "date": "2026-11-25T08:21:00Z",
+     "title": "محضّر الطعام مش بيشتغل؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/OPl_mDeV8RA",
+     "date": "2026-11-30T06:15:08+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
+       "value": 139
+      },
+      {
+       "label": "إعجابات",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "title": "القلاية الهوائية مش بتسخن؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/s6A23FyDCyE",
+     "date": "2026-11-30T06:14:02+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 163
+      },
+      {
+       "label": "إعجابات",
        "value": 5
       }
      ]
     },
     {
-     "title": "الغسالة مش بتلف؟",
-     "url": null,
-     "date": "2026-11-25T07:35:00Z",
+     "title": "مفرمة اللحمة بتقف؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/wic2zG5UrmI",
+     "date": "2026-11-29T21:14:34+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1274
+       "value": 13
+      },
+      {
+       "label": "إعجابات",
+       "value": 1
       }
      ]
     },
     {
-     "title": "الغسالة مش بتصرف؟ خطوات فحص آمنة",
-     "url": null,
-     "date": "2026-11-24T18:19:00Z",
+     "title": "ماكينة الحلاقة مش بتشحن؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/CtLchIKkasU",
+     "date": "2026-11-29T20:59:18+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1304
-      }
-     ]
-    },
-    {
-     "title": "المكنسة شفطها ضعيف؟",
-     "url": null,
-     "date": "2026-11-23T13:15:00Z",
-     "kind": "فيديو",
-     "metrics": [
+       "value": 977
+      },
       {
-       "label": "مشاهدات",
+       "label": "إعجابات",
        "value": 12
       }
      ]
     },
     {
-     "title": "الكاتل مش بيسخّن؟ خطوات فحص آمنة",
-     "url": null,
-     "date": "2026-11-23T11:51:00Z",
+     "title": "القهوة طالعة فاترة؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/LA4W0YjhmhI",
+     "date": "2026-11-29T20:43:50+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 302
+       "value": 276
+      },
+      {
+       "label": "إعجابات",
+       "value": 3
       }
      ]
     },
     {
-     "title": "طريقة عمل السيريا الكهربائية",
-     "url": null,
-     "date": "2026-09-14T12:09:00Z",
+     "title": "الخلّاط اليدوي بيبطّأ؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/hJP0QxWJacA",
+     "date": "2026-11-29T20:29:55+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 440
+       "value": 240
+      },
+      {
+       "label": "إعجابات",
+       "value": 2
       }
      ]
     }
    ],
-   "read_at": "2026-12-02T04:07:16.688Z",
+   "read_at": "2026-12-02T04:27:16.626Z",
    "state": "ok"
   },
   {
@@ -269,7 +321,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T04:07:16.688Z"
+     "read_at": "2026-12-02T04:27:16.626Z"
     },
     {
      "key": "reach_7d",
@@ -385,7 +437,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T04:07:16.688Z",
+   "read_at": "2026-12-02T04:27:16.626Z",
    "state": "ok"
   },
   {
@@ -529,7 +581,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T04:07:16.688Z"
+     "read_at": "2026-12-02T04:27:16.626Z"
     },
     {
      "key": "videos",
@@ -537,7 +589,7 @@
      "value": 6,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T04:07:16.688Z"
+     "read_at": "2026-12-02T04:27:16.626Z"
     },
     {
      "key": "likes_total",
@@ -545,10 +597,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T04:07:16.688Z"
+     "read_at": "2026-12-02T04:27:16.626Z"
     }
    ],
-   "read_at": "2026-12-02T04:07:16.688Z",
+   "read_at": "2026-12-02T04:27:16.626Z",
    "state": "ok"
   },
   {
@@ -561,7 +613,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T04:07:16.688Z"
+     "read_at": "2026-12-02T04:27:16.626Z"
     },
     {
      "key": "following",
@@ -693,7 +745,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T04:07:16.688Z",
+   "read_at": "2026-12-02T04:27:16.626Z",
    "state": "partial"
   },
   {
@@ -706,7 +758,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T04:07:16.688Z"
+     "read_at": "2026-12-02T04:27:16.626Z"
     },
     {
      "key": "views_today",
@@ -973,7 +1025,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T04:07:16.688Z",
+   "read_at": "2026-12-02T04:27:16.626Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1035,7 +1087,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T04:07:16.688Z"
+     "read_at": "2026-12-02T04:27:16.626Z"
     },
     {
      "key": "videos",
@@ -1073,10 +1125,10 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 1036,
+     "value": 1038,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T04:07:16.688Z",
+     "read_at": "2026-12-02T04:27:16.626Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
@@ -1233,7 +1285,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 145
+       "value": 147
       }
      ]
     },
@@ -1262,7 +1314,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T04:07:16.688Z",
+   "read_at": "2026-12-02T04:27:16.626Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
