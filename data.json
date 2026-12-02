@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-02T06:27:15.218Z",
+ "updated_at": "2026-12-02T06:47:16.140Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:27:15.218Z"
+     "read_at": "2026-12-02T06:47:16.140Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 991,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:27:15.218Z",
+     "read_at": "2026-12-02T06:47:16.140Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T06:27:15.218Z",
+   "read_at": "2026-12-02T06:47:16.140Z",
    "state": "ok"
   },
   {
@@ -321,7 +321,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:27:15.218Z"
+     "read_at": "2026-12-02T06:47:16.140Z"
     },
     {
      "key": "reach_7d",
@@ -437,7 +437,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T06:27:15.218Z",
+   "read_at": "2026-12-02T06:47:16.140Z",
    "state": "ok"
   },
   {
@@ -581,7 +581,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:27:15.218Z"
+     "read_at": "2026-12-02T06:47:16.140Z"
     },
     {
      "key": "videos",
@@ -589,7 +589,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:27:15.218Z"
+     "read_at": "2026-12-02T06:47:16.140Z"
     },
     {
      "key": "likes_total",
@@ -597,10 +597,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:27:15.218Z"
+     "read_at": "2026-12-02T06:47:16.140Z"
     }
    ],
-   "read_at": "2026-12-02T06:27:15.218Z",
+   "read_at": "2026-12-02T06:47:16.140Z",
    "state": "ok"
   },
   {
@@ -613,7 +613,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:27:15.218Z"
+     "read_at": "2026-12-02T06:47:16.140Z"
     },
     {
      "key": "following",
@@ -745,7 +745,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T06:27:15.218Z",
+   "read_at": "2026-12-02T06:47:16.140Z",
    "state": "partial"
   },
   {
@@ -758,7 +758,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:27:15.218Z"
+     "read_at": "2026-12-02T06:47:16.140Z"
     },
     {
      "key": "views_today",
@@ -1025,7 +1025,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T06:27:15.218Z",
+   "read_at": "2026-12-02T06:47:16.140Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1087,7 +1087,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:27:15.218Z"
+     "read_at": "2026-12-02T06:47:16.140Z"
     },
     {
      "key": "videos",
@@ -1125,14 +1125,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 1028,
+     "value": 1004,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:27:15.218Z",
+     "read_at": "2026-12-02T06:47:16.140Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Euro Zone Inflation Eases to 3.7% as ECB Rate Hike Looms | December 2, 2026",
+     "url": "https://www.youtube.com/shorts/pYss7F1qAIo",
+     "date": "2026-12-02T06:33:33+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Nuclear Ban Treaty's First Review Conference Opens as Guterres Warns of Risks | December 1, 2026",
      "url": "https://www.youtube.com/shorts/rfnORF1DHVw",
@@ -1153,7 +1165,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 66
+       "value": 65
       }
      ]
     },
@@ -1177,7 +1189,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 144
+       "value": 146
       }
      ]
     },
@@ -1189,7 +1201,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 63
+       "value": 60
       }
      ]
     },
@@ -1213,7 +1225,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 34
+       "value": 33
       }
      ]
     },
@@ -1225,7 +1237,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 25
+       "value": 23
       }
      ]
     },
@@ -1285,7 +1297,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 67
+       "value": 74
       }
      ]
     },
@@ -1300,21 +1312,9 @@
        "value": 147
       }
      ]
-    },
-    {
-     "title": "Pakistan Sends Troops to Saudi Arabia, Military Says (Nov 29, 2026)",
-     "url": "https://www.youtube.com/shorts/aXT83KTetiA",
-     "date": "2026-11-29T13:58:42+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 26
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-02T06:27:15.218Z",
+   "read_at": "2026-12-02T06:47:16.140Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
