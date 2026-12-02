@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-02T06:07:19.006Z",
+ "updated_at": "2026-12-02T06:27:15.218Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:07:19.006Z"
+     "read_at": "2026-12-02T06:27:15.218Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 991,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:07:19.006Z",
+     "read_at": "2026-12-02T06:27:15.218Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T06:07:19.006Z",
+   "read_at": "2026-12-02T06:27:15.218Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:07:19.006Z"
+     "read_at": "2026-12-02T06:27:15.218Z"
     }
    ],
-   "read_at": "2026-12-02T06:07:19.006Z",
+   "read_at": "2026-12-02T06:27:15.218Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:07:19.006Z"
+     "read_at": "2026-12-02T06:27:15.218Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:07:19.006Z"
+     "read_at": "2026-12-02T06:27:15.218Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:07:19.006Z"
+     "read_at": "2026-12-02T06:27:15.218Z"
     }
    ],
-   "read_at": "2026-12-02T06:07:19.006Z",
+   "read_at": "2026-12-02T06:27:15.218Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:07:19.006Z"
+     "read_at": "2026-12-02T06:27:15.218Z"
     }
    ],
-   "read_at": "2026-12-02T06:07:19.006Z",
+   "read_at": "2026-12-02T06:27:15.218Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:07:19.006Z"
+     "read_at": "2026-12-02T06:27:15.218Z"
     }
    ],
-   "read_at": "2026-12-02T06:07:19.006Z",
+   "read_at": "2026-12-02T06:27:15.218Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:07:19.006Z"
+     "read_at": "2026-12-02T06:27:15.218Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 1048,
+     "value": 1028,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T06:07:19.006Z",
+     "read_at": "2026-12-02T06:27:15.218Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Nuclear Ban Treaty's First Review Conference Opens as Guterres Warns of Risks | December 1, 2026",
+     "url": "https://www.youtube.com/shorts/rfnORF1DHVw",
+     "date": "2026-12-02T06:09:00+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Italy Win Fourth Straight Davis Cup, Beating Alcaraz's Spain in Bologna | December 1, 2026",
      "url": "https://www.youtube.com/shorts/RC8TwQgi2dA",
@@ -392,7 +404,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 65
+       "value": 66
       }
      ]
     },
@@ -404,7 +416,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 29
+       "value": 32
       }
      ]
     },
@@ -416,7 +428,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 146
+       "value": 144
       }
      ]
     },
@@ -428,7 +440,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 60
+       "value": 63
       }
      ]
     },
@@ -452,7 +464,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 33
+       "value": 34
       }
      ]
     },
@@ -464,7 +476,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 23
+       "value": 25
       }
      ]
     },
@@ -512,7 +524,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 61
+       "value": 62
       }
      ]
     },
@@ -524,7 +536,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 66
+       "value": 67
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 26
       }
      ]
-    },
-    {
-     "title": "Taiwan Local Elections: DPP Wins 10 of 22 Races, KMT 11 (Nov 28, 2026)",
-     "url": "https://www.youtube.com/shorts/6n5kEY8-YnQ",
-     "date": "2026-11-29T07:05:36+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 30
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-02T06:07:19.006Z",
+   "read_at": "2026-12-02T06:27:15.218Z",
    "state": "ok"
   }
  ]
