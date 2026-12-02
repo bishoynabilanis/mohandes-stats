@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-02T11:27:17.115Z",
+ "updated_at": "2026-12-02T11:47:16.865Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T11:27:17.115Z"
+     "read_at": "2026-12-02T11:47:16.865Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 891,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T11:27:17.115Z",
+     "read_at": "2026-12-02T11:47:16.865Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T11:27:17.115Z",
+   "read_at": "2026-12-02T11:47:16.865Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T11:27:17.115Z"
+     "read_at": "2026-12-02T11:47:16.865Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T11:27:17.115Z",
+   "read_at": "2026-12-02T11:47:16.865Z",
    "state": "ok"
   },
   {
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T11:27:17.115Z"
+     "read_at": "2026-12-02T11:47:16.865Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T11:27:17.115Z"
+     "read_at": "2026-12-02T11:47:16.865Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T11:27:17.115Z"
+     "read_at": "2026-12-02T11:47:16.865Z"
     }
    ],
-   "read_at": "2026-12-02T11:27:17.115Z",
+   "read_at": "2026-12-02T11:47:16.865Z",
    "state": "ok"
   },
   {
@@ -618,7 +618,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T11:27:17.115Z"
+     "read_at": "2026-12-02T11:47:16.865Z"
     },
     {
      "key": "following",
@@ -750,7 +750,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T11:27:17.115Z",
+   "read_at": "2026-12-02T11:47:16.865Z",
    "state": "partial"
   },
   {
@@ -763,7 +763,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T11:27:17.115Z"
+     "read_at": "2026-12-02T11:47:16.865Z"
     },
     {
      "key": "views_today",
@@ -1030,7 +1030,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-02T11:27:17.115Z",
+   "read_at": "2026-12-02T11:47:16.865Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1092,7 +1092,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T11:27:17.115Z"
+     "read_at": "2026-12-02T11:47:16.865Z"
     },
     {
      "key": "videos",
@@ -1130,14 +1130,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 827,
+     "value": 771,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-02T11:27:17.115Z",
+     "read_at": "2026-12-02T11:47:16.865Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Sir Michael Caine, Two-Time Oscar Winner, Dies at 93 | December 2, 2026",
+     "url": "https://www.youtube.com/shorts/PwQE8W0IfF8",
+     "date": "2026-12-02T11:38:48+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
     {
      "title": "Trump Says Turkey Will Get F-35s After Giving Up Russian S-400s | December 2, 2026",
      "url": "https://www.youtube.com/shorts/LquiGYhf5qY",
@@ -1170,7 +1182,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 7
+       "value": 5
       }
      ]
     },
@@ -1182,7 +1194,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 5
+       "value": 4
       }
      ]
     },
@@ -1206,7 +1218,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 69
+       "value": 67
       }
      ]
     },
@@ -1242,7 +1254,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 72
+       "value": 74
       }
      ]
     },
@@ -1305,21 +1317,9 @@
        "value": 15
       }
      ]
-    },
-    {
-     "title": "Iran says 3 tankers hit naval mines in Strait of Hormuz | November 30, 2026",
-     "url": "https://www.youtube.com/shorts/cymd5mE5Y2o",
-     "date": "2026-11-30T10:01:56+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 54
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-02T11:27:17.115Z",
+   "read_at": "2026-12-02T11:47:16.865Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
