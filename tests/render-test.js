@@ -1,4 +1,4 @@
-/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..13 must FAIL)
+/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..14 must FAIL)
    The app runs inside an iframe of exactly 390px, because headless Chrome never makes a window narrower than 500px; the test asserts the width the page really saw.
    Serves the app from a small local server with a fixture data.json per case, then reads the page after it ran. */
 'use strict';
@@ -20,6 +20,7 @@ function readApp(f) {
     if (bad === '1') { s = s.replace("return h('div', { class: (cls || 'v') + ' w', text: 'مستني الرقم' });", "return h('div', { class: (cls || 'v') + ' w', text: '0' });"); }
     if (bad === '4') { s = s.replace("OLD_MS = 24 * 3600 * 1000", "OLD_MS = 1e15"); }
     if (bad === '13') { s = s.replace("if (w > STALE_MS)", "if (w > 1e15)").replace("if (w > OK_MS)", "if (w > 1e15)").replace("age <= OK_MS ? 'ok' : (age <= STALE_MS ? 'stale' : 'old')", "'ok'"); }
+    if (bad === '14') { s = s.split("if (p.stuck)").join("if (false && p.stuck)"); }
     if (bad === '10') { s = s.replace("if (!m || m.state !== 'ok') { return null; }\n    var g = window.StatsValidate.nextGoal(m.value);", "if (!m) { return null; }\n    var g = window.StatsValidate.nextGoal(Number(m.value));"); }
   }
   if (f === 'style.css') {
@@ -137,6 +138,18 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   chk(/class="chip old"/.test(fb) && /رقم قديم/.test(fb), 'facebook card turns red once the oldest number passes 48 hours');
   dom = await dump(U + '#/p/facebook');
   chk((dom.match(/class="chip mage old">/g) || []).length >= 5, 'facebook detail: the 50-hour owner numbers each carry a red age chip');
+  // 8. stuck-number nudge: a platform carrying p.stuck shows the line on card and detail, others stay clean
+  d = base(); d.platforms.forEach(function (p) { if (p.id === 'tiktok') { p.stuck = { key: 'followers', days: 9 }; } });
+  fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
+  var tk = cardHtml(dom, 'tiktok');
+  chk(/class="stuck"/.test(tk) && /الرقم ده واقف من 9 أيام/.test(tk), 'tiktok card shows the stuck nudge with its days');
+  chk(!/واقف/.test(cardHtml(dom, 'youtube')) && !/واقف/.test(cardHtml(dom, 'facebook')), 'platforms without the flag show no nudge');
+  dom = await dump(U + '#/p/tiktok'); t = text(dom);
+  chk(/class="stuck"/.test(dom) && /الرقم ده واقف من 9 أيام/.test(t), 'tiktok detail shows the stuck nudge too');
+  pr = probe(dom); chk(pr && !pr.over && pr.tap.length === 0 && pr.small.length === 0 && pr.cut.length === 0, 'tiktok detail with the nudge passes the size checks ' + (pr ? JSON.stringify(pr).slice(0, 200) : 'no probe'));
+  d = base(); d.platforms.forEach(function (p) { if (p.id === 'tiktok') { p.stuck = { key: 'followers', days: 7 }; } });
+  fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
+  chk(/الرقم ده واقف من 7 أيام/.test(cardHtml(dom, 'tiktok')), 'a 7-day streak reads "واقف من 7 أيام"');
   srv.close();
   console.log(fails ? 'render-test FAIL ' + fails + ' of ' + n : 'render-test PASS ' + n + ' checks'); process.exit(fails ? 1 : 0);
 })();

@@ -65,6 +65,8 @@ a.card:active { background: var(--card2); }
 .card .go { margin-top: 10px; font-size: 14px; color: var(--cyan); font-weight: 700; display: flex; align-items: center; gap: 4px; }
 .card .go svg { width: 16px; height: 16px; transform: scaleX(-1); }
 .when { color: var(--mut); font-size: 14px; margin: 8px 0 0; }
+.stuck { color: var(--wait); font-size: 14px; margin: 6px 0 0; display: flex; align-items: center; gap: 6px; }
+.stuck svg { width: 15px; height: 15px; flex: none; }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
 .item h4 { margin: 0 0 4px; font-size: 1rem; font-weight: 800; }

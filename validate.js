@@ -30,6 +30,7 @@
         if (!Array.isArray(p.series)) { e.push(w + 'series must be a list'); } else { p.series.forEach(function (x, k) { if (!x || typeof x.date !== 'string' || typeof x.value !== 'number' || !isFinite(x.value) || x.value < 0) { e.push(w + 'series ' + k + ' needs a date and a real number'); } }); }
       }
       if (p.notes !== undefined && (!Array.isArray(p.notes) || p.notes.some(function (t) { return typeof t !== 'string'; }))) { e.push(w + 'notes must be a list of text'); }
+      if (p.stuck !== undefined && (!p.stuck || typeof p.stuck.key !== 'string' || typeof p.stuck.days !== 'number' || !isFinite(p.stuck.days) || p.stuck.days < 0 || Math.floor(p.stuck.days) !== p.stuck.days)) { e.push(w + 'stuck needs a key and whole days'); }
       (p.items || []).forEach(function (it, k) {
         var y = w + 'item ' + k + ': ';
         if (!it || typeof it.title !== 'string' || !it.title) { e.push(y + 'title missing'); return; }

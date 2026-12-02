@@ -23,6 +23,8 @@ jobs:
         run: node tests/contract-test.js && node tests/refresh-test.js
       - name: Read public pages (a failure keeps the old values)
         run: node tools/fetch-public.js || echo "public read failed, keeping the last good public.json"
+      - name: Update the counts history (feeds the stuck-number nudge)
+        run: node tools/history.js
       - name: Build data.json (refuses bad data)
         run: node tools/build.js
       - name: Commit only public.json and data.json
@@ -31,11 +33,11 @@ jobs:
           git config user.email "numbers-bot@users.noreply.github.com"
           for f in $(git status --porcelain | awk '{print $2}'); do
             case "$f" in
-              public.json|data.json) ;;
+              public.json|data.json|history.json) ;;
               *) echo "unexpected change in $f, stopping"; exit 1;;
             esac
           done
-          git add public.json data.json
+          git add public.json data.json history.json
           if git diff --cached --quiet; then echo "nothing to commit"; else
             git commit -m "numbers update"
             git pull --rebase

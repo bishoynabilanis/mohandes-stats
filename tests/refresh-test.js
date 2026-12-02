@@ -1,5 +1,5 @@
 /* Auto-refresh test: owner/public merge, guards, workflow path guard. Run: node tests/refresh-test.js
-   REFRESH_BAD=1..10 must FAIL (1 public beats fresh owner, 2 allowlist off, 3 jump check off, 4 stale owner never replaced, 5 public source check off, 6 workflow commits everything, 7 rounded numbers guessed, 8 public zero over a real count allowed, 9 feed video count allowlisted, 10 rounded facebook followers guessed, 11 windowed-sum drop guard back on). */
+   REFRESH_BAD=1..12 must FAIL (1 public beats fresh owner, 2 allowlist off, 3 jump check off, 4 stale owner never replaced, 5 public source check off, 6 workflow commits everything, 7 rounded numbers guessed, 8 public zero over a real count allowed, 9 feed video count allowlisted, 10 rounded facebook followers guessed, 11 windowed-sum drop guard back on). */
 'use strict';
 var fs = require('fs'), path = require('path');
 var root = path.join(__dirname, '..'), bad = process.env.REFRESH_BAD, fails = 0, n = 0;
@@ -11,6 +11,7 @@ if (bad === '8') { opts.skipZeroGuard = true; }
 if (bad === '4') { opts.ownerAlways = true; } if (bad === '5') { opts.skipSourceCheck = true; }
 if (bad === '9') { B.PUBLIC_ALLOWED.youtube.push('videos_in_feed'); }
 if (bad === '11') { opts.windowSumDropGuard = true; }
+if (bad === '12') { opts.stuckMinDays = 1; }
 if (bad === '10') { B.PUBLIC_ALLOWED.facebook = ['reach_7d']; }
 var NOW = Date.parse('2026-11-30T12:00:00Z');
 function iso(h) { return new Date(NOW - h * 3600e3).toISOString(); }
@@ -83,9 +84,33 @@ chk(FP.fbFromPage('<html>nothing here</html>') === null, 'reader: no facebook nu
 var rss = '<feed><entry><title>A &amp; B</title><link rel="alternate" href="https://www.youtube.com/shorts/x"/><published>2026-11-29T10:00:00+00:00</published><media:group><media:community><media:starRating count="3"/><media:statistics views="72"/></media:community></media:group></entry><entry><title>no stats</title><link rel="alternate" href="https://www.youtube.com/shorts/y"/><published>2026-11-29T09:00:00+00:00</published></entry></feed>';
 var vv = FP.parseRss(rss); chk(vv.length === 1 && vv[0].views === 72 && vv[0].likes === 3 && vv[0].title === 'A & B', 'reader: RSS entry with views is read, an entry without views is skipped');
 var yml = fs.readFileSync(path.join(root, '.github/workflows/refresh.yml'), 'utf8');
-if (bad === '6') { yml = yml.replace('git add public.json data.json', 'git add -A'); }
-chk(/git add public\.json data\.json\n/.test(yml) && !/git add (-A|\.|--all)/.test(yml), 'workflow adds only public.json and data.json');
+if (bad === '6') { yml = yml.replace('git add public.json data.json history.json', 'git add -A'); }
+chk(/git add public\.json data\.json history\.json\n/.test(yml) && !/git add (-A|\.|--all)/.test(yml), 'workflow adds only public.json, data.json and history.json');
 chk(!/secrets\./.test(yml) && /permissions:\s*\n\s*contents: write/.test(yml), 'workflow uses no stored secret, only the built-in contents permission');
 chk(/node tests\/contract-test\.js && node tests\/refresh-test\.js/.test(yml), 'workflow runs the tests before building');
 chk(/node tools\/build\.js/.test(yml) && yml.indexOf('node tools/build.js') > yml.indexOf('fetch-public'), 'build runs after the public read');
+chk(/node tools\/history\.js/.test(yml) && yml.indexOf('node tools/history.js') > yml.indexOf('fetch-public') && yml.indexOf('node tools/history.js') < yml.indexOf('node tools/build.js'), 'history updates between the public read and the build');
+var H = require('../tools/history.js');
+function histFrom(vals) { var h = { version: 1, days: [] }; vals.forEach(function (x) { h.days.push({ date: x[0], counts: { 'tiktok.followers': x[1] } }); }); return h; }
+function pubTk(v) { return file({ tiktok: [['followers', v, 0.5, 'public']] }); }
+var hh = H.update(null, pubTk(2).platforms ? { platforms: pubTk(2).platforms } : {}, NOW); // same-day overwrite
+hh = H.update(hh, { platforms: [{ id: 'tiktok', metrics: [{ key: 'followers', state: 'ok', value: 5, source: 'public', read_at: iso(0) }] }] }, NOW);
+chk(hh.days.length === 1 && hh.days[0].counts['tiktok.followers'] === 5, 'history: one entry per day, later run overwrites the same day');
+var hc = { version: 1, days: [] }; for (var ci = 0; ci < 60; ci++) { hc = H.update(hc, { platforms: [{ id: 'tiktok', metrics: [{ key: 'followers', state: 'ok', value: ci, source: 'public', read_at: iso(0) }] }] }, NOW - (60 - ci) * 86400e3); }
+chk(hc.days.length === H.MAX_DAYS && hc.days[0].counts['tiktok.followers'] === 15, 'history: capped at ' + H.MAX_DAYS + ' days, oldest dropped');
+chk(H.update(null, { platforms: [{ id: 'tiktok', metrics: [{ key: 'followers', state: 'waiting', value: null, source: 'public', read_at: iso(0) }] }] }, NOW).days.length === 0, 'history: a waiting number is never recorded');
+var stuck7 = []; for (var di = 8; di >= 1; di--) { stuck7.push([new Date(NOW - di * 86400e3).toISOString().slice(0, 10), 2]); }
+r = B.build(file({}), pubTk(2), prev, NOW, Object.assign({}, opts, { history: histFrom(stuck7) }));
+var tkp = r.data.platforms.filter(function (x) { return x.id === 'tiktok'; })[0];
+chk(tkp.stuck && tkp.stuck.key === 'followers' && tkp.stuck.days >= 7, 'a public count unchanged for 8 recorded days is flagged stuck (' + JSON.stringify(tkp.stuck || null) + ')');
+chk(V.validate(r.data).length === 0, 'a result carrying stuck still passes the contract');
+r = B.build(file({}), pubTk(2), prev, NOW, Object.assign({}, opts, { history: histFrom(stuck7.slice(0, 6)) }));
+chk(!r.data.platforms.filter(function (x) { return x.id === 'tiktok'; })[0].stuck, 'only 6 same-value days: no flag yet');
+var moved = stuck7.slice(); moved[moved.length - 1] = [moved[moved.length - 1][0], 3];
+r = B.build(file({}), pubTk(2), prev, NOW, Object.assign({}, opts, { history: histFrom(moved) }));
+chk(!r.data.platforms.filter(function (x) { return x.id === 'tiktok'; })[0].stuck, 'a different value yesterday breaks the streak');
+r = B.build(file({ tiktok: [['followers', 9, 2]] }), file({}), prev, NOW, Object.assign({}, opts, { history: histFrom(stuck7) }));
+chk(!r.data.platforms.filter(function (x) { return x.id === 'tiktok'; })[0].stuck, 'an owner-sourced displayed count is never flagged from public history');
+r = B.build(file({}), pubTk(2), prev, NOW, Object.assign({}, opts));
+chk(!r.data.platforms.filter(function (x) { return x.id === 'tiktok'; })[0].stuck, 'no history file: no flag, never invented');
 console.log(fails ? 'refresh-test FAIL ' + fails + ' of ' + n : 'refresh-test PASS ' + n + ' checks'); process.exit(fails ? 1 : 0);
