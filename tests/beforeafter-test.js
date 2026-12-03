@@ -1,4 +1,4 @@
-/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..8 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening)
+/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..9 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows)
    Same real-render approach as render-test.js: the app runs in a 390px iframe in headless Chrome with fixture data.json/history.json; the page HTML is read back after it ran. */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -15,6 +15,7 @@ function readApp(f) {
     if (bad === '4') { s = s.replace(".then(function () { if (state.data) { route(); } });", ";"); } /* race back: late history never renders */
     if (bad === '5') { s = s.replace('if (pts.length < 2) { return null; }', 'if (true) { return null; }'); } /* trend lines never render */
     if (bad === '6') { s = s.replace('H - 3 - (v - mn) / span * (H - 6)', '3 + (v - mn) / span * (H - 6)'); } /* trend line upside down */
+    if (bad === '9') { s = s.replace("waits.push({ name: name0, date: pts[0].date }); return;", 'return;'); } /* one-day platforms vanish again */
   }
   return s;
 }
@@ -71,7 +72,14 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   var dchips = s.match(/<span class="badelta[^"]*"[^>]*>[^<]*<\/span>/g) || [];
   chk(dchips.length >= 3 && dchips.every(function (x) { return x.indexOf('dir="ltr"') >= 0; }), 'every change chip carries dir="ltr" so RTL never flips the sign (got ' + dchips.length + ' chips)');
   chk(dchips.length >= 3 && dchips.every(function (x) { var m = />([^<]*)<\/span>$/.exec(x); return m && (/^[+-]\d/.test(m[1]) || m[1] === '0'); }), 'every change text starts with its sign (+ or -), flat shows a bare 0');
-  chk(s.indexOf('إنستجرام') < 0, 'instagram (one reading only) is skipped');
+  var wM = /<li class="bawait">[\s\S]*?<\/li>/.exec(s);
+  chk(!!wM, 'a platform with one day of readings gets a still-collecting row instead of vanishing');
+  chk(!!wM && wM[0].indexOf('إنستجرام') >= 0, 'the still-collecting row names the platform (instagram in the fixture)');
+  chk(!!wM && wM[0].indexOf('لسه بنجمّع القراءات') >= 0, 'the still-collecting row says readings are still being collected');
+  chk(!!wM && wM[0].indexOf('ديسمبر') >= 0, 'the still-collecting row shows when the first reading landed');
+  chk(!!wM && wM[0].indexOf('badelta') < 0 && wM[0].indexOf('baspark') < 0, 'the still-collecting row shows no change chip and no trend line (nothing to compare yet)');
+  chk(s.indexOf('بنترست') < 0, 'a platform with no readings at all stays out (its card already says the number is waiting)');
+  chk(wM && s.indexOf('bawait') > s.lastIndexOf('basparrow'), 'still-collecting rows come after the platforms that have a change');
   var polys = s.match(/<svg class="baspark[^"]*"[^>]*><polyline points="[^"]*"/g) || [];
   chk(polys.length === 3, 'every shown platform row has its trend line (got ' + polys.length + ')');
   var upM = /<svg class="baspark up"[^>]*><polyline points="([^"]*)"/.exec(s);

@@ -106,17 +106,19 @@
   }
   function beforeAfterEl(d) {
     var hist = state.hist; if (!histOk(hist) || hist.days.length < 2) { return null; }
-    var keys = ['youtube.subscribers', 'facebook.followers', 'instagram.followers', 'tiktok.followers', 'pinterest.followers'], rows = [];
+    var keys = ['youtube.subscribers', 'facebook.followers', 'instagram.followers', 'tiktok.followers', 'pinterest.followers'], rows = [], waits = [];
     keys.forEach(function (k) {
       var pts = [];
       hist.days.forEach(function (dd) { var v = dd.counts[k]; if (typeof v === 'number' && isFinite(v)) { pts.push({ date: dd.date, v: v }); } });
-      if (pts.length < 2 || pts[0].date === pts[pts.length - 1].date) { return; }
       var pid = k.split('.')[0], mk = k.split('.')[1], p = null;
       d.platforms.forEach(function (x) { if (x.id === pid) { p = x; } });
+      var name0 = p ? p.name : pid;
+      if (!pts.length) { return; } /* no public reading ever: the main card already says the number is waiting */
+      if (pts.length < 2 || pts[0].date === pts[pts.length - 1].date) { waits.push({ name: name0, date: pts[0].date }); return; } /* one day only: say so instead of vanishing */
       var m = p ? metricByKey(p, mk) : null;
-      rows.push({ name: p ? p.name : pid, label: m ? m.label : '', pts: pts.map(function (x) { return x.v; }), first: pts[0], last: pts[pts.length - 1], delta: pts[pts.length - 1].v - pts[0].v });
+      rows.push({ name: name0, label: m ? m.label : '', pts: pts.map(function (x) { return x.v; }), first: pts[0], last: pts[pts.length - 1], delta: pts[pts.length - 1].v - pts[0].v });
     });
-    if (!rows.length) { return null; }
+    if (!rows.length && !waits.length) { return null; }
     var sec = h('section', { class: 'ba' });
     sec.appendChild(h('h2', { text: 'قبل وبعد' }));
     sec.appendChild(h('p', { class: 'banote', text: 'التغيّر في المتابعين من قراءات الصفحات العامة اليومية، من أول يوم اتسجّل لحد آخر يوم.' }));
@@ -130,6 +132,12 @@
         h('span', { class: 'badelta ' + dc, dir: 'ltr', text: dtxt }),
         h('span', { class: 'basparrow', html: sparkEl(r.pts, dc) || '' }),
         h('span', { class: 'badays', text: day(r.first.date + 'T12:00:00+04:00') + ' - ' + day(r.last.date + 'T12:00:00+04:00') })
+      ]));
+    });
+    waits.forEach(function (w0) {
+      ul.appendChild(h('li', { class: 'bawait' }, [
+        h('span', { class: 'baname', text: w0.name }),
+        h('span', { class: 'bawaitmsg', text: 'لسه بنجمّع القراءات اليومية - أول قراءة اتسجّلت ' + day(w0.date + 'T12:00:00+04:00') + '، والتغيير يظهر أول ما يكمل يومين.' })
       ]));
     });
     sec.appendChild(ul);
