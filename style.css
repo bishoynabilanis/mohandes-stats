@@ -93,6 +93,7 @@ a.card:active { background: var(--card2); }
 .badelta { font-weight: 900; min-width: 44px; text-align: center; border-radius: 99px; padding: 0 8px; direction: ltr; }
 .badelta.up { color: var(--ok); } .badelta.down { color: var(--old); } .badelta.flat { color: var(--mut); }
 .badays { grid-column: 1 / -1; font-size: 14px; color: var(--mut); }
+.bawaitmsg { grid-column: 1 / -1; font-size: 14px; color: var(--mut); line-height: 1.7; }
 .basparrow { direction: ltr; line-height: 0; }
 .baspark polyline { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .baspark.up polyline { stroke: var(--ok); } .baspark.down polyline { stroke: var(--old); } .baspark.flat polyline { stroke: var(--mut); }
