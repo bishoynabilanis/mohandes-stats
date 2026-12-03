@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-03T08:27:19.204Z",
+ "updated_at": "2026-12-03T08:47:17.807Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,19 +12,35 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:27:19.204Z"
+     "read_at": "2026-12-03T08:47:17.807Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 919,
+     "value": 734,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:27:19.204Z",
+     "read_at": "2026-12-03T08:47:17.807Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
    "items": [
+    {
+     "title": "الغسالة بتهز وهي بتعصر؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/t949QH4FCg4",
+     "date": "2026-12-03T08:30:05+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "الدفاية بتفصل لوحدها؟ ممكن تكون الأسباب دي #Shorts",
      "url": "https://www.youtube.com/shorts/WZVIGnvp7Fg",
@@ -248,25 +264,9 @@
        "value": 3
       }
      ]
-    },
-    {
-     "title": "القلاية الهوائية مش بتسخن؟ ممكن تكون الأسباب دي #Shorts",
-     "url": "https://www.youtube.com/shorts/s6A23FyDCyE",
-     "date": "2026-11-30T06:14:02+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 182
-      },
-      {
-       "label": "إعجابات",
-       "value": 5
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-03T08:27:19.204Z",
+   "read_at": "2026-12-03T08:47:17.807Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:27:19.204Z"
+     "read_at": "2026-12-03T08:47:17.807Z"
     }
    ],
-   "read_at": "2026-12-03T08:27:19.204Z",
+   "read_at": "2026-12-03T08:47:17.807Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:27:19.204Z"
+     "read_at": "2026-12-03T08:47:17.807Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 8,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:27:19.204Z"
+     "read_at": "2026-12-03T08:47:17.807Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:27:19.204Z"
+     "read_at": "2026-12-03T08:47:17.807Z"
     }
    ],
-   "read_at": "2026-12-03T08:27:19.204Z",
+   "read_at": "2026-12-03T08:47:17.807Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:27:19.204Z"
+     "read_at": "2026-12-03T08:47:17.807Z"
     }
    ],
-   "read_at": "2026-12-03T08:27:19.204Z",
+   "read_at": "2026-12-03T08:47:17.807Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:27:19.204Z"
+     "read_at": "2026-12-03T08:47:17.807Z"
     }
    ],
-   "read_at": "2026-12-03T08:27:19.204Z",
+   "read_at": "2026-12-03T08:47:17.807Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:27:19.204Z"
+     "read_at": "2026-12-03T08:47:17.807Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 1040,
+     "value": 1015,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:27:19.204Z",
+     "read_at": "2026-12-03T08:47:17.807Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Houthi Missile Debris Injures Four in Riyadh #Shorts",
+     "url": "https://www.youtube.com/shorts/Y4CS5LhOH4s",
+     "date": "2026-12-03T08:36:53+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Russian Strikes Kill at Least 25 Across Ukraine, Hit German Embassy #Shorts",
      "url": "https://www.youtube.com/shorts/R2R0mBelN68",
@@ -551,21 +563,9 @@
        "value": 39
       }
      ]
-    },
-    {
-     "title": "Trump Says He Is Working on Legislation to Bring Film and TV Back to the US | Nov 30, 2026",
-     "url": "https://www.youtube.com/shorts/cS_3mDC83Xw",
-     "date": "2026-11-30T12:45:49+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 25
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-03T08:27:19.204Z",
+   "read_at": "2026-12-03T08:47:17.807Z",
    "state": "ok"
   }
  ]
