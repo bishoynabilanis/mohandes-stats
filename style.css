@@ -62,6 +62,7 @@ a.card:active { background: var(--card2); }
 .met .v.w { font-size: 1rem; font-weight: 700; color: var(--wait); direction: rtl; line-height: 1.5; padding: 4px 0; }
 .met .v.u { font-size: 1rem; font-weight: 700; color: var(--off); direction: rtl; line-height: 1.5; padding: 4px 0; }
 .met .l { font-size: 14px; color: var(--mut); line-height: 1.4; }
+.met .a { font-size: 14px; font-weight: 700; line-height: 1.4; } .met .a.stale { color: var(--wait); } .met .a.old { color: var(--old); }
 .card .go { margin-top: 10px; font-size: 14px; color: var(--cyan); font-weight: 700; display: flex; align-items: center; gap: 4px; }
 .card .go svg { width: 16px; height: 16px; transform: scaleX(-1); }
 .when { color: var(--mut); font-size: 14px; margin: 8px 0 0; }
