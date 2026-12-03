@@ -131,6 +131,7 @@
       ]));
     }
     var ul = h('ul', { class: 'balist' });
+    var maxDelta = rows.reduce(function (m2, r) { return Math.max(m2, r.delta); }, 0);
     rows.forEach(function (r) {
       var dc = r.delta > 0 ? 'up' : (r.delta < 0 ? 'down' : 'flat');
       var dtxt = r.delta > 0 ? '+' + fmt(r.delta) : fmt(r.delta);
@@ -139,7 +140,10 @@
         h('span', { class: 'bavals', dir: 'ltr', text: fmt(r.first.v) + ' → ' + fmt(r.last.v) }),
         h('span', { class: 'badelta ' + dc, dir: 'ltr', text: dtxt }),
         h('span', { class: 'basparrow', html: sparkEl(r.pts, dc) || '' }),
-        h('span', { class: 'badays', text: day(r.first.date + 'T12:00:00+04:00') + ' - ' + day(r.last.date + 'T12:00:00+04:00') })
+        h('span', { class: 'badays' }, [
+          r.delta === maxDelta && maxDelta > 0 ? h('span', { class: 'babest', text: 'الأعلى نموًا' }) : null,
+          h('span', { class: 'badates', text: day(r.first.date + 'T12:00:00+04:00') + ' - ' + day(r.last.date + 'T12:00:00+04:00') })
+        ])
       ]));
     });
     waits.forEach(function (w0) {

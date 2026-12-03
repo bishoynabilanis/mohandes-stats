@@ -93,7 +93,9 @@ a.card:active { background: var(--card2); }
 .bavals { font-weight: 900; direction: ltr; white-space: nowrap; }
 .badelta { font-weight: 900; min-width: 44px; text-align: center; border-radius: 99px; padding: 0 8px; direction: ltr; }
 .badelta.up { color: var(--ok); } .badelta.down { color: var(--old); } .badelta.flat { color: var(--mut); }
-.badays { grid-column: 1 / -1; font-size: 14px; color: var(--mut); }
+.badays { grid-column: 1 / -1; font-size: 14px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }
+.babest { color: var(--ok); font-weight: 800; white-space: nowrap; }
+.badates { white-space: nowrap; }
 .bawaitmsg { grid-column: 1 / -1; font-size: 14px; color: var(--mut); line-height: 1.7; }
 .basparrow { direction: ltr; line-height: 0; }
 .baspark polyline { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
