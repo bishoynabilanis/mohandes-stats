@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-03T14:47:18.273Z",
+ "updated_at": "2026-12-03T15:07:16.036Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T14:47:18.273Z"
+     "read_at": "2026-12-03T15:07:16.036Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 640,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T14:47:18.273Z",
+     "read_at": "2026-12-03T15:07:16.036Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T14:47:18.273Z",
+   "read_at": "2026-12-03T15:07:16.036Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T14:47:18.273Z"
+     "read_at": "2026-12-03T15:07:16.036Z"
     }
    ],
-   "read_at": "2026-12-03T14:47:18.273Z",
+   "read_at": "2026-12-03T15:07:16.036Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T14:47:18.273Z"
+     "read_at": "2026-12-03T15:07:16.036Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 8,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T14:47:18.273Z"
+     "read_at": "2026-12-03T15:07:16.036Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T14:47:18.273Z"
+     "read_at": "2026-12-03T15:07:16.036Z"
     }
    ],
-   "read_at": "2026-12-03T14:47:18.273Z",
+   "read_at": "2026-12-03T15:07:16.036Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T14:47:18.273Z"
+     "read_at": "2026-12-03T15:07:16.036Z"
     }
    ],
-   "read_at": "2026-12-03T14:47:18.273Z",
+   "read_at": "2026-12-03T15:07:16.036Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T14:47:18.273Z"
+     "read_at": "2026-12-03T15:07:16.036Z"
     }
    ],
-   "read_at": "2026-12-03T14:47:18.273Z",
+   "read_at": "2026-12-03T15:07:16.036Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T14:47:18.273Z"
+     "read_at": "2026-12-03T15:07:16.036Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 671,
+     "value": 624,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T14:47:18.273Z",
+     "read_at": "2026-12-03T15:07:16.036Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Nepal Declares 3,915 Missing People Dead After August Floods #Shorts",
+     "url": "https://www.youtube.com/shorts/hJrOYKz4yzQ",
+     "date": "2026-12-03T15:00:02+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 65 #Shorts",
      "url": "https://www.youtube.com/shorts/UCr7S8cknGA",
@@ -452,7 +464,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 27
+       "value": 31
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 90
       }
      ]
-    },
-    {
-     "title": "Shenzhou-23 Returns to Earth With Pakistan's First Astronaut in Orbit | December 1, 2026",
-     "url": "https://www.youtube.com/shorts/UIznFLrjY_o",
-     "date": "2026-12-01T08:27:30+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 51
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-03T14:47:18.273Z",
+   "read_at": "2026-12-03T15:07:16.036Z",
    "state": "ok"
   }
  ]
