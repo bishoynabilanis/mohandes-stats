@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-03T08:47:17.807Z",
+ "updated_at": "2026-12-03T09:07:17.844Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:47:17.807Z"
+     "read_at": "2026-12-03T09:07:17.844Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 734,
+     "value": 740,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:47:17.807Z",
+     "read_at": "2026-12-03T09:07:17.844Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -91,7 +91,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 2
+       "value": 7
       },
       {
        "label": "إعجابات",
@@ -139,7 +139,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 30
+       "value": 31
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T08:47:17.807Z",
+   "read_at": "2026-12-03T09:07:17.844Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:47:17.807Z"
+     "read_at": "2026-12-03T09:07:17.844Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T08:47:17.807Z",
+   "read_at": "2026-12-03T09:07:17.844Z",
    "state": "ok"
   },
   {
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:47:17.807Z"
+     "read_at": "2026-12-03T09:07:17.844Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 8,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:47:17.807Z"
+     "read_at": "2026-12-03T09:07:17.844Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:47:17.807Z"
+     "read_at": "2026-12-03T09:07:17.844Z"
     }
    ],
-   "read_at": "2026-12-03T08:47:17.807Z",
+   "read_at": "2026-12-03T09:07:17.844Z",
    "state": "ok"
   },
   {
@@ -618,7 +618,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:47:17.807Z"
+     "read_at": "2026-12-03T09:07:17.844Z"
     },
     {
      "key": "following",
@@ -750,7 +750,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T08:47:17.807Z",
+   "read_at": "2026-12-03T09:07:17.844Z",
    "state": "partial"
   },
   {
@@ -763,7 +763,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:47:17.807Z"
+     "read_at": "2026-12-03T09:07:17.844Z"
     },
     {
      "key": "views_today",
@@ -1030,7 +1030,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T08:47:17.807Z",
+   "read_at": "2026-12-03T09:07:17.844Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1092,7 +1092,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:47:17.807Z"
+     "read_at": "2026-12-03T09:07:17.844Z"
     },
     {
      "key": "videos",
@@ -1130,14 +1130,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 1015,
+     "value": 978,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T08:47:17.807Z",
+     "read_at": "2026-12-03T09:07:17.844Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Nvidia Lawyer Contradicts CEO Huang, Lawmakers Say #Shorts",
+     "url": "https://www.youtube.com/shorts/Xp_4nagxoEY",
+     "date": "2026-12-03T09:00:02+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Houthi Missile Debris Injures Four in Riyadh #Shorts",
      "url": "https://www.youtube.com/shorts/Y4CS5LhOH4s",
@@ -1158,7 +1170,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 2
       }
      ]
     },
@@ -1305,21 +1317,9 @@
        "value": 19
       }
      ]
-    },
-    {
-     "title": "Kim Jong Un Heads to China on First State Visit, the First Since 1982 | Dec 1, 2026",
-     "url": "https://www.youtube.com/shorts/MfNG5dw7hqg",
-     "date": "2026-12-01T06:15:58+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 39
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-03T08:47:17.807Z",
+   "read_at": "2026-12-03T09:07:17.844Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
