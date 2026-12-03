@@ -83,6 +83,16 @@ a.card:active { background: var(--card2); }
 .drow .v { font-size: 1.4rem; font-weight: 900; direction: ltr; }
 .drow .v.w { font-size: 1rem; color: var(--wait); direction: rtl; } .drow .v.u { font-size: 1rem; color: var(--off); direction: rtl; }
 .note { color: var(--mut); font-size: 14px; padding: 4px 4px 0; }
+.ba { margin: 18px 16px 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.ba h2 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
+.banote { margin: 0 0 10px; font-size: 14px; color: var(--mut); line-height: 1.6; }
+.balist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.balist li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px 10px; background: var(--card2); border-radius: 12px; padding: 8px 12px; }
+.baname { font-weight: 700; }
+.bavals { font-weight: 900; direction: ltr; }
+.badelta { font-weight: 900; min-width: 44px; text-align: center; border-radius: 99px; padding: 0 8px; direction: ltr; }
+.badelta.up { color: var(--ok); } .badelta.down { color: var(--old); } .badelta.flat { color: var(--mut); }
+.badays { grid-column: 1 / -1; font-size: 14px; color: var(--mut); }
 .about { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-top: 20px; }
 .about h2 { margin: 0 0 6px; font-size: 1rem; } .about ul { margin: 0; padding: 0 20px 0 0; color: var(--mut); font-size: 14px; } .about li { margin: 4px 0; }
 .err { background: var(--card); border: 1px solid rgba(251,146,60,.7); border-radius: 18px; padding: 18px; text-align: center; }

@@ -18,7 +18,7 @@
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor"/></svg>',
     bulb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.6.5-1 1.1-1 2.1h-5c0-1-.4-1.6-1-2.1A6 6 0 0 1 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
   };
-  var state = { data: null, from: 'none', error: '', loading: false };
+  var state = { data: null, hist: null, from: 'none', error: '', loading: false };
   var $main = document.getElementById('main'), $strip = document.getElementById('strip'), $title = document.getElementById('title'), $back = document.getElementById('back'), $refresh = document.getElementById('refresh');
 
   function h(tag, attrs, kids) {
@@ -91,6 +91,39 @@
     return h('section', { class: 'lastvid' + (nudge ? ' nudge' : '') }, [h('span', { class: 'lvic', html: nudge ? ICON.bulb : ICON.play }), tx]);
   }
 
+  /* قبل وبعد: the daily public reads in history.json, first against latest, per platform. A platform needs readings on two different days to say anything; with no usable history the section hides completely. The numbers come only from history.json (public reads), never from the owner-side data.json. */
+  function histOk(hj) { return hj && hj.version === 1 && Array.isArray(hj.days) && hj.days.every(function (d) { return d && typeof d.date === 'string' && d.counts && typeof d.counts === 'object'; }); }
+  function beforeAfterEl(d) {
+    var hist = state.hist; if (!histOk(hist) || hist.days.length < 2) { return null; }
+    var keys = ['youtube.subscribers', 'facebook.followers', 'instagram.followers', 'tiktok.followers', 'pinterest.followers'], rows = [];
+    keys.forEach(function (k) {
+      var pts = [];
+      hist.days.forEach(function (dd) { var v = dd.counts[k]; if (typeof v === 'number' && isFinite(v)) { pts.push({ date: dd.date, v: v }); } });
+      if (pts.length < 2 || pts[0].date === pts[pts.length - 1].date) { return; }
+      var pid = k.split('.')[0], mk = k.split('.')[1], p = null;
+      d.platforms.forEach(function (x) { if (x.id === pid) { p = x; } });
+      var m = p ? metricByKey(p, mk) : null;
+      rows.push({ name: p ? p.name : pid, label: m ? m.label : '', first: pts[0], last: pts[pts.length - 1], delta: pts[pts.length - 1].v - pts[0].v });
+    });
+    if (!rows.length) { return null; }
+    var sec = h('section', { class: 'ba' });
+    sec.appendChild(h('h2', { text: 'قبل وبعد' }));
+    sec.appendChild(h('p', { class: 'banote', text: 'التغيّر في المتابعين من قراءات الصفحات العامة اليومية، من أول يوم اتسجّل لحد آخر يوم.' }));
+    var ul = h('ul', { class: 'balist' });
+    rows.forEach(function (r) {
+      var dc = r.delta > 0 ? 'up' : (r.delta < 0 ? 'down' : 'flat');
+      var dtxt = r.delta > 0 ? '+' + fmt(r.delta) : fmt(r.delta);
+      ul.appendChild(h('li', null, [
+        h('span', { class: 'baname', text: r.name }),
+        h('span', { class: 'bavals', dir: 'ltr', text: fmt(r.first.v) + ' → ' + fmt(r.last.v) }),
+        h('span', { class: 'badelta ' + dc, dir: 'ltr', text: dtxt }),
+        h('span', { class: 'badays', text: day(r.first.date + 'T12:00:00+04:00') + ' - ' + day(r.last.date + 'T12:00:00+04:00') })
+      ]));
+    });
+    sec.appendChild(ul);
+    return sec;
+  }
+
   /* ---------- strip ---------- */
   function renderStrip() {
     $strip.textContent = '';
@@ -149,6 +182,7 @@
       grid.appendChild(a);
     });
     frag.appendChild(grid);
+    var ba = beforeAfterEl(d); if (ba) { frag.appendChild(ba); }
     var about = h('section', { class: 'about' });
     about.appendChild(h('h2', { text: 'عن الأرقام' }));
     var li = h('ul');
@@ -232,9 +266,13 @@
     state.data = d; state.from = from; return true;
   }
   function saved() { try { return JSON.parse(localStorage.getItem(LAST_KEY)); } catch (e) { return null; } }
+  function loadHist() {
+    fetch('history.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error('http'); } return r.json(); }).then(function (hj) { state.hist = histOk(hj) ? hj : null; }).catch(function () { state.hist = null; }).then(function () { if (state.data) { route(); } }); /* السباق: لو التاريخ وصل بعد أول رسمة (نت بطيء أو رسمة من المحفوظ) القسم يتساب من غير إعادة رسم */
+  }
   function load() {
     if (state.loading) { return; }
     state.loading = true; $refresh.classList.add('spin');
+    loadHist();
     var url = 'data.json?t=' + Date.now();
     fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error('http'); } return r.json(); }).then(function (d) {
       if (accept(d, 'live')) { state.error = ''; try { localStorage.setItem(LAST_KEY, JSON.stringify(d)); } catch (e) { /* storage full or blocked */ } }
