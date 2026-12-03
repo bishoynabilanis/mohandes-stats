@@ -32,11 +32,11 @@ var srv = http.createServer(function (q, res) {
     body = String(body);
     var beforeCss = body;
     if (bad === '7') { /* Sherif's original bug returns: values may wrap, the name cannot yield its space, the small-screen tightening is gone */
-      body = body.replace('@media (max-width: 400px) { .baspark { width: 40px; height: 15px; } .balist li { gap: 4px 6px; padding: 8px 10px; } .badelta { min-width: 36px; padding: 0 6px; } }', '');
+      body = body.replace('@media (max-width: 400px) { .baspark { width: 40px; height: 15px; } .balist li { gap: 4px 6px; padding: 8px 10px; grid-template-columns: 1fr auto auto; } .badelta { min-width: 36px; padding: 0 6px; } .basparrow { grid-row: 2; grid-column: 3; justify-self: start; align-self: center; } .badays { grid-column: 1 / 3; grid-row: 2; } }', '');
       body = body.replace('.bavals { font-weight: 900; direction: ltr; white-space: nowrap; }', '.bavals { font-weight: 900; direction: ltr; }');
       body = body.replace('.baname { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }', '.baname { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }');
     }
-    if (bad === '8') { body = body.replace('@media (max-width: 400px) { .baspark { width: 40px; height: 15px; } .balist li { gap: 4px 6px; padding: 8px 10px; } .badelta { min-width: 36px; padding: 0 6px; } }', ''); } /* the small-screen tightening is gone */
+    if (bad === '8') { body = body.replace('@media (max-width: 400px) { .baspark { width: 40px; height: 15px; } .balist li { gap: 4px 6px; padding: 8px 10px; grid-template-columns: 1fr auto auto; } .badelta { min-width: 36px; padding: 0 6px; } .basparrow { grid-row: 2; grid-column: 3; justify-self: start; align-self: center; } .badays { grid-column: 1 / 3; grid-row: 2; } }', ''); } /* the small-screen tightening is gone */
     if (body === beforeCss) { res.writeHead(500); res.end('mutation ' + bad + ' did not apply'); return; }
   }
   if (f === 'index.html') { body = body.replace('</body>', PROBE + '</body>'); }
@@ -127,11 +127,12 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
       var w = widths[wi];
       await send3('Emulation.setDeviceMetricsOverride', { width: w, height: 844, deviceScaleFactor: 1, mobile: w < 500 });
       await new Promise(function (r) { setTimeout(r, 400); });
-      var mm = await ev3("(function(){var out={iw:window.innerWidth,rows:0,wrap:0,over:0,nameW:1e9};document.querySelectorAll('.ba .balist li').forEach(function(li){var v=li.querySelector('.bavals');if(!v){return;}out.rows++;var lh=parseFloat(getComputedStyle(v).lineHeight)||20;if(v.offsetHeight>lh*1.6){out.wrap++;}var nm=li.querySelector('.baname');if(nm&&nm.offsetWidth<out.nameW){out.nameW=nm.offsetWidth;}if(li.scrollWidth>li.clientWidth+2){out.over++;}});if(document.documentElement.scrollWidth>window.innerWidth+2){out.over+=100;}return out;})()");
+      var mm = await ev3("(function(){var out={iw:window.innerWidth,rows:0,wrap:0,over:0,nameW:1e9,sparkW:1e9};document.querySelectorAll('.ba .balist li').forEach(function(li){var v=li.querySelector('.bavals');if(!v){return;}out.rows++;var lh=parseFloat(getComputedStyle(v).lineHeight)||20;if(v.offsetHeight>lh*1.6){out.wrap++;}var nm=li.querySelector('.baname');if(nm&&nm.offsetWidth<out.nameW){out.nameW=nm.offsetWidth;}var sp=li.querySelector('.basparrow');if(sp&&sp.offsetWidth<out.sparkW){out.sparkW=sp.offsetWidth;}if(li.scrollWidth>li.clientWidth+2){out.over++;}});if(document.documentElement.scrollWidth>window.innerWidth+2){out.over+=100;}return out;})()");
       chk(mm && mm.iw === w, 'the layout case really renders at ' + w + 'px (window.innerWidth = ' + (mm && mm.iw) + ', no fixed-width iframe)');
       chk(mm && mm.rows >= 3 && mm.wrap === 0, 'at ' + w + 'px with 4-digit values every value stays on one line (wrapped rows: ' + (mm && mm.wrap) + ')');
       chk(mm && mm.over === 0, 'at ' + w + 'px with 4-digit values no row and no page overflows horizontally (overflow count: ' + (mm && mm.over) + ')');
-      chk(mm && mm.rows >= 3 && mm.nameW > 4, 'at ' + w + 'px with 4-digit values the platform name never disappears (narrowest name: ' + (mm && mm.nameW) + 'px)');
+      chk(mm && mm.rows >= 3 && mm.nameW >= 40, 'at ' + w + 'px with 4-digit values the platform name stays readable, not truncated to a letter (narrowest name: ' + (mm && mm.nameW) + 'px)');
+      chk(mm && mm.rows >= 3 && mm.sparkW > 0, 'at ' + w + 'px with 4-digit values the trend line stays visible (narrowest: ' + (mm && mm.sparkW) + 'px)');
     }
     kill3();
   } catch (e4) { kill3(); chk(false, 'the 4-digit layout case ran (' + e4.message + ')'); }
