@@ -87,17 +87,21 @@ a.card:active { background: var(--card2); }
 .ba h2 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
 .banote { margin: 0 0 10px; font-size: 14px; color: var(--mut); line-height: 1.6; }
 .balist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.balist li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px 10px; background: var(--card2); border-radius: 12px; padding: 8px 12px; }
-.baname { font-weight: 700; }
-.bavals { font-weight: 900; direction: ltr; }
+.balist li { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 4px 10px; background: var(--card2); border-radius: 12px; padding: 8px 12px; }
+.baname { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bavals { font-weight: 900; direction: ltr; white-space: nowrap; }
 .badelta { font-weight: 900; min-width: 44px; text-align: center; border-radius: 99px; padding: 0 8px; direction: ltr; }
 .badelta.up { color: var(--ok); } .badelta.down { color: var(--old); } .badelta.flat { color: var(--mut); }
 .badays { grid-column: 1 / -1; font-size: 14px; color: var(--mut); }
+.basparrow { direction: ltr; line-height: 0; }
+.baspark polyline { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.baspark.up polyline { stroke: var(--ok); } .baspark.down polyline { stroke: var(--old); } .baspark.flat polyline { stroke: var(--mut); }
 .about { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-top: 20px; }
 .about h2 { margin: 0 0 6px; font-size: 1rem; } .about ul { margin: 0; padding: 0 20px 0 0; color: var(--mut); font-size: 14px; } .about li { margin: 4px 0; }
 .err { background: var(--card); border: 1px solid rgba(251,146,60,.7); border-radius: 18px; padding: 18px; text-align: center; }
 .nojs { padding: 20px; }
 @media (prefers-reduced-motion: reduce) { .refresh.spin svg { animation: none; } }
+@media (max-width: 400px) { .baspark { width: 40px; height: 15px; } .balist li { gap: 4px 6px; padding: 8px 10px; } .badelta { min-width: 36px; padding: 0 6px; } }
 @media (max-width: 360px) { .met .v { font-size: 1.3rem; } .big { font-size: 2.5rem; } .bars li { grid-template-columns: 72px 1fr 40px; } }
 
 .days { list-style: none; margin: 0; padding: 12px 10px 8px; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; direction: rtl; }

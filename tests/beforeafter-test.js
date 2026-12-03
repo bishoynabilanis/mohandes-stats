@@ -1,4 +1,4 @@
-/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. Run: node tests/beforeafter-test.js   (BA_BAD=1..4 must FAIL)
+/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..8 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening)
    Same real-render approach as render-test.js: the app runs in a 390px iframe in headless Chrome with fixture data.json/history.json; the page HTML is read back after it ran. */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -13,6 +13,8 @@ function readApp(f) {
     if (bad === '2') { s = s.replace('delta: pts[pts.length - 1].v - pts[0].v', 'delta: pts[0].v - pts[pts.length - 1].v'); } /* change sign flipped */
     if (bad === '3') { s = s.replace("dir: 'ltr', text: dtxt", "text: dtxt"); } /* sign flips in RTL again */
     if (bad === '4') { s = s.replace(".then(function () { if (state.data) { route(); } });", ";"); } /* race back: late history never renders */
+    if (bad === '5') { s = s.replace('if (pts.length < 2) { return null; }', 'if (true) { return null; }'); } /* trend lines never render */
+    if (bad === '6') { s = s.replace('H - 3 - (v - mn) / span * (H - 6)', '3 + (v - mn) / span * (H - 6)'); } /* trend line upside down */
   }
   return s;
 }
@@ -26,6 +28,17 @@ var srv = http.createServer(function (q, res) {
   var f = u.slice(1), full = path.join(root, f);
   if (!fs.existsSync(full) || f.indexOf('..') >= 0) { res.writeHead(404); res.end(); return; }
   var body = (f === 'app.js' || f === 'index.html') ? readApp(f) : fs.readFileSync(full);
+  if (f === 'style.css' && (bad === '7' || bad === '8')) {
+    body = String(body);
+    var beforeCss = body;
+    if (bad === '7') { /* Sherif's original bug returns: values may wrap, the name cannot yield its space, the small-screen tightening is gone */
+      body = body.replace('@media (max-width: 400px) { .baspark { width: 40px; height: 15px; } .balist li { gap: 4px 6px; padding: 8px 10px; } .badelta { min-width: 36px; padding: 0 6px; } }', '');
+      body = body.replace('.bavals { font-weight: 900; direction: ltr; white-space: nowrap; }', '.bavals { font-weight: 900; direction: ltr; }');
+      body = body.replace('.baname { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }', '.baname { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }');
+    }
+    if (bad === '8') { body = body.replace('@media (max-width: 400px) { .baspark { width: 40px; height: 15px; } .balist li { gap: 4px 6px; padding: 8px 10px; } .badelta { min-width: 36px; padding: 0 6px; } }', ''); } /* the small-screen tightening is gone */
+    if (body === beforeCss) { res.writeHead(500); res.end('mutation ' + bad + ' did not apply'); return; }
+  }
   if (f === 'index.html') { body = body.replace('</body>', PROBE + '</body>'); }
   res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); res.end(body);
 });
@@ -59,6 +72,14 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   chk(dchips.length >= 3 && dchips.every(function (x) { return x.indexOf('dir="ltr"') >= 0; }), 'every change chip carries dir="ltr" so RTL never flips the sign (got ' + dchips.length + ' chips)');
   chk(dchips.length >= 3 && dchips.every(function (x) { var m = />([^<]*)<\/span>$/.exec(x); return m && (/^[+-]\d/.test(m[1]) || m[1] === '0'); }), 'every change text starts with its sign (+ or -), flat shows a bare 0');
   chk(s.indexOf('إنستجرام') < 0, 'instagram (one reading only) is skipped');
+  var polys = s.match(/<svg class="baspark[^"]*"[^>]*><polyline points="[^"]*"/g) || [];
+  chk(polys.length === 3, 'every shown platform row has its trend line (got ' + polys.length + ')');
+  var upM = /<svg class="baspark up"[^>]*><polyline points="([^"]*)"/.exec(s);
+  chk(!!upM, 'a rising platform has a trend line marked up');
+  if (upM) { var ys = upM[1].split(' ').map(function (p) { return parseFloat(p.split(',')[1]); }); chk(ys.length === 3 && ys[0] > ys[ys.length - 1], 'the rising line goes up on screen (first y ' + ys[0] + ' below last y ' + ys[ys.length - 1] + ')'); }
+  var flatM = /<svg class="baspark flat"[^>]*><polyline points="([^"]*)"/.exec(s);
+  chk(!!flatM, 'a flat platform has a trend line marked flat');
+  if (flatM) { var fy = flatM[1].split(' ').map(function (p) { return parseFloat(p.split(',')[1]); }); chk(fy.every(function (y) { return y === 12; }), 'a flat number draws a level line, not a broken one'); }
   /* the race: history.json 1.5s late in real time - the section must appear once it arrives, not at the next poll */
   var DP2 = 9600 + Math.floor(Math.random() * 300), prof = fs.mkdtempSync('/tmp/bac-');
   var chrome2 = cp.spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--remote-debugging-port=' + DP2, '--user-data-dir=' + prof, 'about:blank'], { stdio: 'ignore', detached: true });
@@ -82,6 +103,38 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
     chk((baRows || 0) >= 3, 'the late-rendered section has its platform rows (got ' + baRows + ')');
   } catch (e) { kill2(); chk(false, 'the delayed-history case ran (' + e.message + ')'); }
   histDelay = 0;
+  /* layout: 4-digit values at 360, 375, 390 and desktop - values stay on one line, nothing overflows (Sherif's wrap FAIL) */
+  hist = JSON.stringify({ version: 1, days: [
+    { date: '2026-11-30', counts: { 'youtube.subscribers': 1234, 'facebook.followers': 33, 'tiktok.followers': 2 } },
+    { date: '2026-12-03', counts: { 'youtube.subscribers': 5678, 'facebook.followers': 33, 'tiktok.followers': 2 } }
+  ] });
+  var DP3 = 9800 + Math.floor(Math.random() * 200), prof3 = fs.mkdtempSync('/tmp/baw-');
+  var chrome3 = cp.spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--remote-debugging-port=' + DP3, '--user-data-dir=' + prof3, 'about:blank'], { stdio: 'ignore', detached: true });
+  function kill3() { try { process.kill(-chrome3.pid, 'SIGKILL'); } catch (e0) { /* gone */ } }
+  try {
+    var tab3 = null; for (var i3 = 0; i3 < 40 && !tab3; i3++) { await new Promise(function (r) { setTimeout(r, 250); }); try { var rr3 = await fetch('http://127.0.0.1:' + DP3 + '/json'); tab3 = (await rr3.json()).filter(function (x) { return x.type === 'page'; })[0]; } catch (e3) { /* not up */ } }
+    var ws3 = new WebSocket(tab3.webSocketDebuggerUrl), mid3 = 0, pend3 = {};
+    await new Promise(function (r) { ws3.onopen = r; });
+    ws3.onmessage = function (m) { var d = JSON.parse(m.data); if (d.id && pend3[d.id]) { pend3[d.id](d); delete pend3[d.id]; } };
+    function send3(method, params) { return new Promise(function (res) { var i = ++mid3; pend3[i] = res; ws3.send(JSON.stringify({ id: i, method: method, params: params || {} })); }); }
+    async function ev3(expr) { var r = await send3('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); return r.result && r.result.result ? r.result.result.value : undefined; }
+    await send3('Page.enable');
+    await send3('Page.navigate', { url: 'http://127.0.0.1:' + port + '/index.html' });
+    var rowsUp = 0; for (var i4 = 0; i4 < 24 && rowsUp < 3; i4++) { await new Promise(function (r) { setTimeout(r, 250); }); rowsUp = (await ev3("document.querySelectorAll('.ba .balist li').length")) || 0; }
+    chk(rowsUp >= 3, 'the 4-digit layout case rendered its rows (got ' + rowsUp + ')');
+    var widths = [360, 375, 390, 1280];
+    for (var wi = 0; wi < widths.length; wi++) {
+      var w = widths[wi];
+      await send3('Emulation.setDeviceMetricsOverride', { width: w, height: 844, deviceScaleFactor: 1, mobile: w < 500 });
+      await new Promise(function (r) { setTimeout(r, 400); });
+      var mm = await ev3("(function(){var out={iw:window.innerWidth,rows:0,wrap:0,over:0,nameW:1e9};document.querySelectorAll('.ba .balist li').forEach(function(li){var v=li.querySelector('.bavals');if(!v){return;}out.rows++;var lh=parseFloat(getComputedStyle(v).lineHeight)||20;if(v.offsetHeight>lh*1.6){out.wrap++;}var nm=li.querySelector('.baname');if(nm&&nm.offsetWidth<out.nameW){out.nameW=nm.offsetWidth;}if(li.scrollWidth>li.clientWidth+2){out.over++;}});if(document.documentElement.scrollWidth>window.innerWidth+2){out.over+=100;}return out;})()");
+      chk(mm && mm.iw === w, 'the layout case really renders at ' + w + 'px (window.innerWidth = ' + (mm && mm.iw) + ', no fixed-width iframe)');
+      chk(mm && mm.rows >= 3 && mm.wrap === 0, 'at ' + w + 'px with 4-digit values every value stays on one line (wrapped rows: ' + (mm && mm.wrap) + ')');
+      chk(mm && mm.over === 0, 'at ' + w + 'px with 4-digit values no row and no page overflows horizontally (overflow count: ' + (mm && mm.over) + ')');
+      chk(mm && mm.rows >= 3 && mm.nameW > 4, 'at ' + w + 'px with 4-digit values the platform name never disappears (narrowest name: ' + (mm && mm.nameW) + 'px)');
+    }
+    kill3();
+  } catch (e4) { kill3(); chk(false, 'the 4-digit layout case ran (' + e4.message + ')'); }
   hist = null; /* no history.json at all: the section hides, the app still renders */
   var dom2 = await dump(U), s2 = sec(dom2);
   chk(dom2.indexOf('مجموع المتابعين') >= 0, 'the app still renders without history.json');
