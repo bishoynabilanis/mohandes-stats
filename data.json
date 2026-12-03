@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-03T10:27:17.297Z",
+ "updated_at": "2026-12-03T10:47:19.548Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T10:27:17.297Z"
+     "read_at": "2026-12-03T10:47:19.548Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 740,
+     "value": 622,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T10:27:17.297Z",
+     "read_at": "2026-12-03T10:47:19.548Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -68,6 +68,22 @@
    ],
    "items": [
     {
+     "title": "لمبة الليد بترعش؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/RR8LrMcVm6c",
+     "date": "2026-12-03T10:30:10+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      }
+     ]
+    },
+    {
      "title": "الغسالة بتهز وهي بتعصر؟ ممكن تكون الأسباب دي #Shorts",
      "url": "https://www.youtube.com/shorts/t949QH4FCg4",
      "date": "2026-12-03T08:30:05+00:00",
@@ -75,7 +91,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 3
       },
       {
        "label": "إعجابات",
@@ -91,7 +107,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 7
+       "value": 8
       },
       {
        "label": "إعجابات",
@@ -123,7 +139,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 18
+       "value": 22
       },
       {
        "label": "إعجابات",
@@ -171,7 +187,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 187
+       "value": 188
       },
       {
        "label": "إعجابات",
@@ -219,7 +235,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 43
+       "value": 44
       },
       {
        "label": "إعجابات",
@@ -290,25 +306,9 @@
        "value": 5
       }
      ]
-    },
-    {
-     "title": "محضّر الطعام مش بيشتغل؟ ممكن تكون الأسباب دي #Shorts",
-     "url": "https://www.youtube.com/shorts/OPl_mDeV8RA",
-     "date": "2026-11-30T06:15:08+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 145
-      },
-      {
-       "label": "إعجابات",
-       "value": 3
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-03T10:27:17.297Z",
+   "read_at": "2026-12-03T10:47:19.548Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T10:27:17.297Z"
+     "read_at": "2026-12-03T10:47:19.548Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T10:27:17.297Z",
+   "read_at": "2026-12-03T10:47:19.548Z",
    "state": "ok"
   },
   {
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T10:27:17.297Z"
+     "read_at": "2026-12-03T10:47:19.548Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 8,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T10:27:17.297Z"
+     "read_at": "2026-12-03T10:47:19.548Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T10:27:17.297Z"
+     "read_at": "2026-12-03T10:47:19.548Z"
     }
    ],
-   "read_at": "2026-12-03T10:27:17.297Z",
+   "read_at": "2026-12-03T10:47:19.548Z",
    "state": "ok"
   },
   {
@@ -618,7 +618,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T10:27:17.297Z"
+     "read_at": "2026-12-03T10:47:19.548Z"
     },
     {
      "key": "following",
@@ -750,7 +750,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T10:27:17.297Z",
+   "read_at": "2026-12-03T10:47:19.548Z",
    "state": "partial"
   },
   {
@@ -763,7 +763,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T10:27:17.297Z"
+     "read_at": "2026-12-03T10:47:19.548Z"
     },
     {
      "key": "views_today",
@@ -1030,7 +1030,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T10:27:17.297Z",
+   "read_at": "2026-12-03T10:47:19.548Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1092,7 +1092,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T10:27:17.297Z"
+     "read_at": "2026-12-03T10:47:19.548Z"
     },
     {
      "key": "videos",
@@ -1130,14 +1130,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 998,
+     "value": 960,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T10:27:17.297Z",
+     "read_at": "2026-12-03T10:47:19.548Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Gaza Storm Kills 5-Year-Old, Floods Thousands of Tents #Shorts",
+     "url": "https://www.youtube.com/shorts/g0-HDYoMP5E",
+     "date": "2026-12-03T10:30:00+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Nvidia Lawyer Contradicts CEO Huang, Lawmakers Say #Shorts",
      "url": "https://www.youtube.com/shorts/Xp_4nagxoEY",
@@ -1158,7 +1170,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 0
       }
      ]
     },
@@ -1170,7 +1182,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 18
+       "value": 2
       }
      ]
     },
@@ -1266,7 +1278,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 89
+       "value": 87
       }
      ]
     },
@@ -1305,21 +1317,9 @@
        "value": 111
       }
      ]
-    },
-    {
-     "title": "US Military Strike on Suspected Drug Boat in Caribbean Kills Six, Says SOUTHCOM | December 1, 2026",
-     "url": "https://www.youtube.com/shorts/v98E4Du12bU",
-     "date": "2026-12-01T06:42:05+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 19
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-03T10:27:17.297Z",
+   "read_at": "2026-12-03T10:47:19.548Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
