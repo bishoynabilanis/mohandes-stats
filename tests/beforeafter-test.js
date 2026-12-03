@@ -1,4 +1,4 @@
-/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..9 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence)
+/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..9 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values)
    Same real-render approach as render-test.js: the app runs in a 390px iframe in headless Chrome with fixture data.json/history.json; the page HTML is read back after it ran. */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -17,6 +17,9 @@ function readApp(f) {
     if (bad === '6') { s = s.replace('H - 3 - (v - mn) / span * (H - 6)', '3 + (v - mn) / span * (H - 6)'); } /* trend line upside down */
     if (bad === '9') { s = s.replace("waits.push({ name: name0, date: pts[0].date }); return;", 'return;'); } /* one-day platforms vanish again */
     if (bad === '10') { s = s.replace('لسه بنجمّع القراءات اليومية - أول قراءة اتسجّلت ', 'لسه بنجمع القراءات - '); } /* the still-collecting sentence is reworded */
+    if (bad === '11') { s = s.replace('a2 + r.delta', 'a2 - r.delta'); } /* the total-change sum is wrong */
+    if (bad === '12') { s = s.replace('if (rows.length) {', 'if (rows.length && rows.some(function (r2) { return r2.delta !== 0; })) {'); } /* the total line hides when every platform is flat */
+    if (bad === '13') { s = s.replace('a2 + r.delta', 'a2 + Math.abs(r.delta)'); } /* losses count as gains in the total */
   }
   return s;
 }
@@ -73,6 +76,12 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   var dchips = s.match(/<span class="badelta[^"]*"[^>]*>[^<]*<\/span>/g) || [];
   chk(dchips.length >= 3 && dchips.every(function (x) { return x.indexOf('dir="ltr"') >= 0; }), 'every change chip carries dir="ltr" so RTL never flips the sign (got ' + dchips.length + ' chips)');
   chk(dchips.length >= 3 && dchips.every(function (x) { var m = />([^<]*)<\/span>$/.exec(x); return m && (/^[+-]\d/.test(m[1]) || m[1] === '0'); }), 'every change text starts with its sign (+ or -), flat shows a bare 0');
+  var tM = /<p class="batotal">[\s\S]*?<\/p>/.exec(s);
+  chk(!!tM, 'the section opens with a total-change line');
+  chk(!!tM && tM[0].indexOf('إجمالي التغيير من أول التسجيل') >= 0, 'the total-change line says what it sums and over what window');
+  chk(!!tM && />إجمالي التغيير من أول التسجيل: <\/span><span class="badelta (up|down|flat)" dir="ltr">[+-]?[0-9,]+<\/span>/.test(tM[0]), 'the total-change line keeps its exact words and ltr signed chip structure');
+  chk(!!tM && tM[0].indexOf('badelta up') >= 0 && tM[0].indexOf('>+7<') >= 0, 'the total is the sum of the platform changes (+6 youtube +1 tiktok +0 facebook = +7), marked up');
+  chk(!!tM && /<span class="badelta[^"]*" dir="ltr">/.test(tM[0]), 'the total chip carries dir="ltr" so RTL never flips its sign');
   var wM = /<li class="bawait">[\s\S]*?<\/li>/.exec(s);
   chk(!!wM, 'a platform with one day of readings gets a still-collecting row instead of vanishing');
   chk(!!wM && wM[0].indexOf('إنستجرام') >= 0, 'the still-collecting row names the platform (instagram in the fixture)');
@@ -105,9 +114,8 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
     await send2('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     histDelay = 1500;
     await send2('Page.navigate', { url: 'http://127.0.0.1:' + port + '/index.html' });
-    await new Promise(function (r) { setTimeout(r, 4000); }); /* real time: data renders first, history lands ~1.5s in */
-    var baThere = await ev2("!!document.querySelector('.ba')");
-    var baRows = await ev2("document.querySelectorAll('.ba .balist li').length");
+    var baThere = false, baRows = 0;
+    for (var i5 = 0; i5 < 18 && !(baThere && baRows >= 3); i5++) { await new Promise(function (r) { setTimeout(r, 500); }); baThere = (await ev2("!!document.querySelector('.ba')")) === true; baRows = (await ev2("document.querySelectorAll('.ba .balist li').length")) || 0; } /* real time: data renders first, history lands ~1.5s in */
     kill2();
     chk(baThere === true, 'with history.json 1.5s late the before/after section appears after it arrives (no waiting for the next poll)');
     chk((baRows || 0) >= 3, 'the late-rendered section has its platform rows (got ' + baRows + ')');
@@ -146,6 +154,36 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
     }
     kill3();
   } catch (e4) { kill3(); chk(false, 'the 4-digit layout case ran (' + e4.message + ')'); }
+  /* mixed movers: one platform up, one down - the total nets them and a falling row shows a real minus */
+  hist = JSON.stringify({ version: 1, days: [
+    { date: '2026-11-30', counts: { 'youtube.subscribers': 100, 'facebook.followers': 50, 'tiktok.followers': 2 } },
+    { date: '2026-12-03', counts: { 'youtube.subscribers': 110, 'facebook.followers': 46, 'tiktok.followers': 2 } }
+  ] });
+  var dom4 = await dump(U), s4 = sec(dom4);
+  var tX = /<p class="batotal">[\s\S]*?<\/p>/.exec(s4);
+  chk(!!tX && tX[0].indexOf('badelta up') >= 0 && tX[0].indexOf('>+6<') >= 0, 'with +10 and -4 the total nets to +6 marked up (got: ' + (tX && tX[0].replace(/<[^>]*>/g, '|')) + ')');
+  var fM = /<span class="badelta down" dir="ltr">([^<]*)<\/span>/.exec(s4);
+  chk(!!fM && fM[1] === '-4', 'a falling platform shows its loss as -4 with class down and dir="ltr" (got: ' + (fM && fM[1]) + ')');
+  chk(!!fM && /^-\d/.test(fM[1] || ''), 'the loss chip starts with its minus sign, same as the gain chips start with + (Saif: sign stays put in RTL)');
+  /* everything down: the total is negative, marked down */
+  hist = JSON.stringify({ version: 1, days: [
+    { date: '2026-11-30', counts: { 'youtube.subscribers': 110, 'facebook.followers': 46, 'tiktok.followers': 2 } },
+    { date: '2026-12-03', counts: { 'youtube.subscribers': 100, 'facebook.followers': 44, 'tiktok.followers': 2 } }
+  ] });
+  var dom5 = await dump(U), s5 = sec(dom5);
+  var tD = /<p class="batotal">[\s\S]*?<\/p>/.exec(s5);
+  chk(!!tD && tD[0].indexOf('badelta down') >= 0 && tD[0].indexOf('>-12<') >= 0, 'with -10 and -2 the total is -12 marked down (got: ' + (tD && tD[0].replace(/<[^>]*>/g, '|')) + ')');
+  chk(!!tD && /<span class="badelta down" dir="ltr">-\d/.test(tD[0]), 'the negative total chip is dir="ltr" and starts with its minus');
+  /* every platform flat: the total line still renders, with a muted 0 (honest "nothing moved"), not hidden */
+  hist = JSON.stringify({ version: 1, days: [
+    { date: '2026-11-30', counts: { 'youtube.subscribers': 45, 'facebook.followers': 33, 'tiktok.followers': 2 } },
+    { date: '2026-12-03', counts: { 'youtube.subscribers': 45, 'facebook.followers': 33, 'tiktok.followers': 2 } }
+  ] });
+  var dom3 = await dump(U), s3 = sec(dom3);
+  var tF = /<p class="batotal">[\s\S]*?<\/p>/.exec(s3);
+  chk(!!tF, 'with every platform flat the total-change line still renders');
+  chk(!!tF && tF[0].indexOf('badelta flat') >= 0 && tF[0].indexOf('>0<') >= 0, 'the flat total shows a muted 0, not a hidden line');
+  chk(!!tF && /<span class="badelta[^"]*" dir="ltr">/.test(tF[0]), 'the flat total chip keeps dir="ltr"');
   hist = null; /* no history.json at all: the section hides, the app still renders */
   var dom2 = await dump(U), s2 = sec(dom2);
   chk(dom2.indexOf('مجموع المتابعين') >= 0, 'the app still renders without history.json');
