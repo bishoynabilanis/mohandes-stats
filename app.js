@@ -93,6 +93,17 @@
 
   /* قبل وبعد: the daily public reads in history.json, first against latest, per platform. A platform needs readings on two different days to say anything; with no usable history the section hides completely. The numbers come only from history.json (public reads), never from the owner-side data.json. */
   function histOk(hj) { return hj && hj.version === 1 && Array.isArray(hj.days) && hj.days.every(function (d) { return d && typeof d.date === 'string' && d.counts && typeof d.counts === 'object'; }); }
+  /* خط الترند: صورة مصغّرة من نفس نقط التاريخ (أقدم نقطة شمال، أحدث نقطة يمين). خط مستوي معناه الرقم ثابت بجد، مش إن الرسمة مكسورة. */
+  function sparkEl(pts, dc) {
+    if (pts.length < 2) { return null; }
+    var W = 64, H = 24, mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), span = mx - mn, xy = [];
+    pts.forEach(function (v, i) {
+      var x = Math.round((1 + i / (pts.length - 1) * (W - 2)) * 10) / 10;
+      var y = span === 0 ? H / 2 : Math.round((H - 3 - (v - mn) / span * (H - 6)) * 10) / 10;
+      xy.push(x + ',' + y);
+    });
+    return '<svg class="baspark ' + dc + '" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true"><polyline points="' + xy.join(' ') + '"/></svg>';
+  }
   function beforeAfterEl(d) {
     var hist = state.hist; if (!histOk(hist) || hist.days.length < 2) { return null; }
     var keys = ['youtube.subscribers', 'facebook.followers', 'instagram.followers', 'tiktok.followers', 'pinterest.followers'], rows = [];
@@ -103,7 +114,7 @@
       var pid = k.split('.')[0], mk = k.split('.')[1], p = null;
       d.platforms.forEach(function (x) { if (x.id === pid) { p = x; } });
       var m = p ? metricByKey(p, mk) : null;
-      rows.push({ name: p ? p.name : pid, label: m ? m.label : '', first: pts[0], last: pts[pts.length - 1], delta: pts[pts.length - 1].v - pts[0].v });
+      rows.push({ name: p ? p.name : pid, label: m ? m.label : '', pts: pts.map(function (x) { return x.v; }), first: pts[0], last: pts[pts.length - 1], delta: pts[pts.length - 1].v - pts[0].v });
     });
     if (!rows.length) { return null; }
     var sec = h('section', { class: 'ba' });
@@ -117,6 +128,7 @@
         h('span', { class: 'baname', text: r.name }),
         h('span', { class: 'bavals', dir: 'ltr', text: fmt(r.first.v) + ' → ' + fmt(r.last.v) }),
         h('span', { class: 'badelta ' + dc, dir: 'ltr', text: dtxt }),
+        h('span', { class: 'basparrow', html: sparkEl(r.pts, dc) || '' }),
         h('span', { class: 'badays', text: day(r.first.date + 'T12:00:00+04:00') + ' - ' + day(r.last.date + 'T12:00:00+04:00') })
       ]));
     });
