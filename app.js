@@ -122,6 +122,14 @@
     var sec = h('section', { class: 'ba' });
     sec.appendChild(h('h2', { text: 'قبل وبعد' }));
     sec.appendChild(h('p', { class: 'banote', text: 'التغيّر في المتابعين من قراءات الصفحات العامة اليومية، من أول يوم اتسجّل لحد آخر يوم.' }));
+    if (rows.length) {
+      var total = rows.reduce(function (a2, r) { return a2 + r.delta; }, 0);
+      var tc = total > 0 ? 'up' : (total < 0 ? 'down' : 'flat'), ttxt = total > 0 ? '+' + fmt(total) : fmt(total);
+      sec.appendChild(h('p', { class: 'batotal' }, [
+        h('span', { text: 'إجمالي التغيير من أول التسجيل: ' }),
+        h('span', { class: 'badelta ' + tc, dir: 'ltr', text: ttxt })
+      ]));
+    }
     var ul = h('ul', { class: 'balist' });
     rows.forEach(function (r) {
       var dc = r.delta > 0 ? 'up' : (r.delta < 0 ? 'down' : 'flat');
