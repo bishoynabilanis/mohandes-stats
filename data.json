@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-03T17:47:16.619Z",
+ "updated_at": "2026-12-03T18:07:17.181Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T17:47:16.619Z"
+     "read_at": "2026-12-03T18:07:17.181Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 655,
+     "value": 664,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T17:47:16.619Z",
+     "read_at": "2026-12-03T18:07:17.181Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -171,7 +171,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 64
+       "value": 67
       },
       {
        "label": "إعجابات",
@@ -187,7 +187,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 196
+       "value": 201
       },
       {
        "label": "إعجابات",
@@ -267,7 +267,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 44
+       "value": 45
       },
       {
        "label": "إعجابات",
@@ -299,7 +299,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 186
+       "value": 188
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T17:47:16.619Z",
+   "read_at": "2026-12-03T18:07:17.181Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T17:47:16.619Z"
+     "read_at": "2026-12-03T18:07:17.181Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T17:47:16.619Z",
+   "read_at": "2026-12-03T18:07:17.181Z",
    "state": "ok"
   },
   {
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T17:47:16.619Z"
+     "read_at": "2026-12-03T18:07:17.181Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 8,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T17:47:16.619Z"
+     "read_at": "2026-12-03T18:07:17.181Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T17:47:16.619Z"
+     "read_at": "2026-12-03T18:07:17.181Z"
     }
    ],
-   "read_at": "2026-12-03T17:47:16.619Z",
+   "read_at": "2026-12-03T18:07:17.181Z",
    "state": "ok"
   },
   {
@@ -618,7 +618,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T17:47:16.619Z"
+     "read_at": "2026-12-03T18:07:17.181Z"
     },
     {
      "key": "following",
@@ -750,7 +750,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T17:47:16.619Z",
+   "read_at": "2026-12-03T18:07:17.181Z",
    "state": "partial"
   },
   {
@@ -763,7 +763,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T17:47:16.619Z"
+     "read_at": "2026-12-03T18:07:17.181Z"
     },
     {
      "key": "views_today",
@@ -1030,7 +1030,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T17:47:16.619Z",
+   "read_at": "2026-12-03T18:07:17.181Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1092,7 +1092,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T17:47:16.619Z"
+     "read_at": "2026-12-03T18:07:17.181Z"
     },
     {
      "key": "videos",
@@ -1130,14 +1130,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 629,
+     "value": 539,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T17:47:16.619Z",
+     "read_at": "2026-12-03T18:07:17.181Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Trump Denies Report He Plans to Replace Defense Secretary Hegseth #Shorts",
+     "url": "https://www.youtube.com/shorts/Zf10AduZ-7A",
+     "date": "2026-12-03T18:00:05+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Nepal Declares 3,915 Missing People Dead After August Floods #Shorts",
      "url": "https://www.youtube.com/shorts/hJrOYKz4yzQ",
@@ -1305,21 +1317,9 @@
        "value": 6
       }
      ]
-    },
-    {
-     "title": "Italy Win Fourth Straight Davis Cup, Beating Alcaraz's Spain in Bologna | December 1, 2026",
-     "url": "https://www.youtube.com/shorts/RC8TwQgi2dA",
-     "date": "2026-12-01T08:56:58+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 90
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-03T17:47:16.619Z",
+   "read_at": "2026-12-03T18:07:17.181Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
