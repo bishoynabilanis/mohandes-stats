@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-03T13:27:16.609Z",
+ "updated_at": "2026-12-03T13:47:16.185Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T13:27:16.609Z"
+     "read_at": "2026-12-03T13:47:16.185Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 633,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T13:27:16.609Z",
+     "read_at": "2026-12-03T13:47:16.185Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T13:27:16.609Z",
+   "read_at": "2026-12-03T13:47:16.185Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T13:27:16.609Z"
+     "read_at": "2026-12-03T13:47:16.185Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T13:27:16.609Z",
+   "read_at": "2026-12-03T13:47:16.185Z",
    "state": "ok"
   },
   {
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T13:27:16.609Z"
+     "read_at": "2026-12-03T13:47:16.185Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 8,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T13:27:16.609Z"
+     "read_at": "2026-12-03T13:47:16.185Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T13:27:16.609Z"
+     "read_at": "2026-12-03T13:47:16.185Z"
     }
    ],
-   "read_at": "2026-12-03T13:27:16.609Z",
+   "read_at": "2026-12-03T13:47:16.185Z",
    "state": "ok"
   },
   {
@@ -618,7 +618,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T13:27:16.609Z"
+     "read_at": "2026-12-03T13:47:16.185Z"
     },
     {
      "key": "following",
@@ -750,7 +750,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T13:27:16.609Z",
+   "read_at": "2026-12-03T13:47:16.185Z",
    "state": "partial"
   },
   {
@@ -763,7 +763,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T13:27:16.609Z"
+     "read_at": "2026-12-03T13:47:16.185Z"
     },
     {
      "key": "views_today",
@@ -1030,7 +1030,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-03T13:27:16.609Z",
+   "read_at": "2026-12-03T13:47:16.185Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1092,7 +1092,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T13:27:16.609Z"
+     "read_at": "2026-12-03T13:47:16.185Z"
     },
     {
      "key": "videos",
@@ -1130,14 +1130,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 885,
+     "value": 668,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-03T13:27:16.609Z",
+     "read_at": "2026-12-03T13:47:16.185Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 65 #Shorts",
+     "url": "https://www.youtube.com/shorts/UCr7S8cknGA",
+     "date": "2026-12-03T13:30:03+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "UAE Quits US-Led Sudan Peace Group #Shorts",
      "url": "https://www.youtube.com/shorts/pZ6AI2auOYU",
@@ -1170,7 +1182,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 1
       }
      ]
     },
@@ -1266,7 +1278,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 18
+       "value": 19
       }
      ]
     },
@@ -1290,7 +1302,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 89
+       "value": 90
       }
      ]
     },
@@ -1305,21 +1317,9 @@
        "value": 51
       }
      ]
-    },
-    {
-     "title": "Southern California Braces for 'Life-Threatening' Flash Flooding as Storm Hits LA | Dec 1, 2026",
-     "url": "https://www.youtube.com/shorts/pV21w_2i5as",
-     "date": "2026-12-01T07:58:11+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 220
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-03T13:27:16.609Z",
+   "read_at": "2026-12-03T13:47:16.185Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
