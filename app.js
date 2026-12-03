@@ -135,7 +135,10 @@
       var mets = h('div', { class: 'mets' });
       (HEAD[p.id] || []).forEach(function (k) {
         var m = metricByKey(p, k); if (!m) { return; }
-        mets.appendChild(h('div', { class: 'met' }, [valEl(m), h('div', { class: 'l', text: m.label })]));
+        var mel = h('div', { class: 'met' }, [valEl(m), h('div', { class: 'l', text: m.label })]);
+        /* الكارت بيقول "رقم قديم" من غير ما يوضّح أنهي رقم: كل رقم على وش الكارت أقدم من يوم بياخد سنه تحته بنفس لون الحدود (أصفر لحد يومين، برتقالي بعدها). الرقم الطازج مبياخدش حاجة عشان الوش يفضل نضيف. */
+        if (m.state === 'ok' && m.read_at) { var age = now - Date.parse(m.read_at); if (age > OK_MS) { mel.appendChild(h('div', { class: 'a ' + tier(age), text: ago(m.read_at, now) })); } }
+        mets.appendChild(mel);
       });
       a.appendChild(mets);
       var gl = goalEl(p); if (gl) { a.appendChild(gl); }
