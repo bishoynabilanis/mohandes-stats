@@ -127,6 +127,11 @@
     sec.appendChild(h('p', { class: 'banote', text: 'التغيّر في المتابعين من قراءات الصفحات العامة اليومية، من أول يوم اتسجّل لحد آخر يوم.' }));
     /* عدّاد القراءات: بيطلع كل يوم مع القراءة الجديدة، وآخر قراءة بتفضح لو التحديث اليومي وقف. */
     sec.appendChild(h('p', { class: 'bameta' }, [h('span', { class: 'bamcount', text: 'القراءات اليومية المتسجّلة: ' + fmt(hist.days.length) + ' ' }), h('span', { class: 'bamlast' }, [h('span', { class: 'bamdot', text: '· ' }), h('span', { text: 'آخرها ' + dayNb(hist.days[hist.days.length - 1].date + 'T12:00:00+04:00') })])])); /* النص التاني بياخد سطر لوحده تحت 420px، والنقطة بتتخبّى معاه (Saif) */
+    /* العمر ملزوق (من 4 أيام): الوحدة ماتنزلش لوحدها في سطر تاني. تنبيه التحديث اليومي: لو آخر قراءة في history.json أقدم من يومين، بيظهر سطر كهرماني. لو طازجة مفيش حاجة تتضاف. */
+    var lastDay = hist.days[hist.days.length - 1].date, todayDubai = '';
+    try { todayDubai = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Dubai' }).format(new Date()); } catch (e) { todayDubai = ''; }
+    var lateDays = todayDubai ? Math.round((Date.parse(todayDubai) - Date.parse(lastDay)) / 86400000) : 0;
+    if (lateDays > 2) { sec.appendChild(h('p', { class: 'bastale', role: 'status', text: 'التحديث اليومي متأخر: آخر قراءة ' + ('من ' + plural(lateDays, 'يوم', 'يومين', 'أيام', 'يوم')).replace(/ /g, '\u00A0') })); }
     if (rows.length) {
       var total = rows.reduce(function (a2, r) { return a2 + r.delta; }, 0);
       var tc = total > 0 ? 'up' : (total < 0 ? 'down' : 'flat'), ttxt = total > 0 ? '+' + fmt(total) : fmt(total);

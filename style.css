@@ -91,6 +91,7 @@ a.card:active { background: var(--card2); }
 .batotal { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
 .bajump { margin: 0 0 10px; font-size: 14px; color: var(--mut); }
 .bameta { margin: 0 0 10px; font-size: 14px; color: var(--mut); }
+.bastale { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--wait); }
 .bajday { white-space: nowrap; }
 .barange { color: var(--mut); }
 .basep { color: var(--mut); font-weight: 700; }

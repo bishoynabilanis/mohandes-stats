@@ -1,4 +1,4 @@
-/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..25 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign, 20 shows the low/high on flat rows too, 21 takes the high from the last reading, 22 takes the low from the last reading, 23 counts rows instead of days in the readings counter, 24 lets the day number and its month split across lines again, 25 drops the separator dot before the low/high, 26 brings back the stranded trailing dot (the dot shows and the low/high wraps off line one under 430px), 27 removes the counter's own-line rule so line two starts with a bare middot, 28 puts the counter breakpoint back at 385px so a full 45-day counter wraps with a leading dot at 386-395px, 29 moves it to 400px, 30 moves it to 440px, 31 ends the narrow-row tightening at 400px again)
+/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..25 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign, 20 shows the low/high on flat rows too, 21 takes the high from the last reading, 22 takes the low from the last reading, 23 counts rows instead of days in the readings counter, 24 lets the day number and its month split across lines again, 25 drops the separator dot before the low/high, 26 brings back the stranded trailing dot (the dot shows and the low/high wraps off line one under 430px), 27 removes the counter's own-line rule so line two starts with a bare middot, 28 puts the counter breakpoint back at 385px so a full 45-day counter wraps with a leading dot at 386-395px, 29 moves it to 400px, 30 moves it to 440px, 31 ends the narrow-row tightening at 400px again, 32 warns one day early, 33 never warns, 35 lets the age unit split from its number, 34 measures the lateness from the first day instead of the last)
    Same real-render approach as render-test.js: the app runs in a 390px iframe in headless Chrome with fixture data.json/history.json; the page HTML is read back after it ran. */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -27,6 +27,10 @@ function readApp(f) {
     if (bad === '20') { s = s.replace('(mn2 !== mx2)', 'true'); } /* flat rows get a redundant low/high */
     if (bad === '21') { s = s.replace('mx2 = Math.max.apply(null, r.pts)', 'mx2 = r.last.v'); } /* the high comes from the last reading, the mid-period peak vanishes (Sherif's survivor) */
     if (bad === '22') { s = s.replace('mn2 = Math.min.apply(null, r.pts)', 'mn2 = r.last.v'); } /* the low comes from the last reading, the mid-period dip vanishes */
+    if (bad === '32') { s = s.replace('lateDays > 2', 'lateDays > 1'); } /* the stale warning fires a day early */
+    if (bad === '33') { s = s.replace('lateDays > 2', 'lateDays > 1e9'); } /* the stale warning never shows */
+    if (bad === '34') { s = s.replace('Date.parse(lastDay)', 'Date.parse(hist.days[0].date)'); } /* lateness measured from the first reading instead of the newest */
+    if (bad === '35') { s = s.replace("replace(/ /g, '\\u00A0')", "replace(/ /g, ' ')"); } /* the age unit can split from its number again (360px: the unit alone on line two) */
     if (bad === '23') { s = s.replace('fmt(hist.days.length)', 'fmt(rows.length)'); } /* the readings counter counts platform rows instead of days */
     if (bad === '24') { s = s.replace("return day(iso).replace(' ', '\\u00A0');", 'return day(iso);'); } /* the day number and its month split across lines again: the month drops alone on line two (Saif/Yasser's 360/375 wrap) */
     if (bad === '25') { s = s.replace("h('span', { class: 'basep', text: '·' })", 'null'); } /* the low/high sits on the dates' line with only a space again */
@@ -65,10 +69,11 @@ var srv = http.createServer(function (q, res) {
   if (f === 'index.html') { body = body.replace('</body>', PROBE + '</body>'); }
   res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); res.end(body);
 });
+var RAWNB = false;
 function dump(url) {
   return new Promise(function (ok) {
     cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=500,1800', '--virtual-time-budget=6000', '--user-data-dir=' + require('./tmpdirs').mk('/tmp/ba-'), '--dump-dom', url], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) {
-      var m = /<textarea id="o">([\s\S]*?)<\/textarea>/.exec(out || ''); ok(m ? m[1].replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>') : ''); /* &amp; first: the textarea re-escapes the page's entities, so a real non-breaking space arrives as &amp;nbsp; */
+      var m = /<textarea id="o">([\s\S]*?)<\/textarea>/.exec(out || ''); ok(m ? m[1].replace(/&amp;/g, '&').replace(/&nbsp;/g, RAWNB ? '\u00A0' : ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>') : ''); /* &amp; first: the textarea re-escapes the page's entities, so a real non-breaking space arrives as &amp;nbsp; */
     });
   });
 }
@@ -249,6 +254,23 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
     }
     kill5();
   } catch (e5) { kill5(); chk(false, 'the 45-day counter case ran (' + e5.message + ')'); }
+  /* stale-update warning: shown only when the newest history day is more than 2 days before today (Dubai). Fixtures are built relative to now so the test never ages out. */
+  var dubaiToday = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Dubai' }).format(new Date());
+  function daysAgo(n) { return new Date(Date.parse(dubaiToday) - n * 86400000).toISOString().slice(0, 10); }
+  function staleHist(first, last) { return JSON.stringify({ version: 1, days: [ { date: daysAgo(first), counts: { 'youtube.subscribers': 39, 'facebook.followers': 33, 'tiktok.followers': 2 } }, { date: daysAgo(last), counts: { 'youtube.subscribers': 45, 'facebook.followers': 33, 'tiktok.followers': 3 } } ] }); }
+  hist = staleHist(10, 3);
+  var sSt = sec(await dump(U)), mSt = /<p class="bastale"[^>]*>[\s\S]*?<\/p>/.exec(sSt);
+  chk(!!mSt && mSt[0].indexOf('التحديث اليومي متأخر: آخر قراءة من 3 أيام') >= 0, 'a newest reading 3 days old shows the late-update warning with its age (got: ' + (mSt && mSt[0].replace(/<[^>]*>/g, '|')) + ')');
+  chk(!!mSt && mSt[0].indexOf('role="status"') >= 0, 'the warning is a status line so a screen reader hears it');
+  RAWNB = true; var rawSt = /<p class="bastale"[^>]*>[\s\S]*?<\/p>/.exec(sec(await dump(U))); RAWNB = false;
+  chk(!!rawSt && rawSt[0].indexOf('من\u00A03\u00A0أيام') >= 0, 'the age is glued with non-breaking spaces (من 3 أيام) so at 360px the unit never drops alone to line two');
+  hist = staleHist(10, 2);
+  chk(sec(await dump(U)).indexOf('bastale') < 0, 'a newest reading 2 days old is still on time, no warning');
+  hist = staleHist(20, 0);
+  chk(sec(await dump(U)).indexOf('bastale') < 0, 'a newest reading from today with an old first reading shows no warning (lateness is measured from the newest day)');
+  hist = staleHist(30, 12);
+  var mSt2 = /<p class="bastale"[^>]*>[\s\S]*?<\/p>/.exec(sec(await dump(U)));
+  chk(!!mSt2 && mSt2[0].indexOf('آخر قراءة من 12 يوم<') >= 0, 'a 12-day-old newest reading says 12 يوم (plural form for 11+)');
   /* mixed movers: one platform up, one down - the total nets them and a falling row shows a real minus */
   hist = JSON.stringify({ version: 1, days: [
     { date: '2026-11-30', counts: { 'youtube.subscribers': 100, 'facebook.followers': 50, 'tiktok.followers': 2 } },
