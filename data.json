@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-04T15:47:16.767Z",
+ "updated_at": "2026-12-04T16:07:18.411Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T15:47:16.767Z"
+     "read_at": "2026-12-04T16:07:18.411Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 741,
+     "value": 742,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T15:47:16.767Z",
+     "read_at": "2026-12-04T16:07:18.411Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -91,7 +91,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 2
+       "value": 3
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T15:47:16.767Z",
+   "read_at": "2026-12-04T16:07:18.411Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T15:47:16.767Z"
+     "read_at": "2026-12-04T16:07:18.411Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T15:47:16.767Z",
+   "read_at": "2026-12-04T16:07:18.411Z",
    "state": "ok"
   },
   {
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T15:47:16.767Z"
+     "read_at": "2026-12-04T16:07:18.411Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 9,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T15:47:16.767Z"
+     "read_at": "2026-12-04T16:07:18.411Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T15:47:16.767Z"
+     "read_at": "2026-12-04T16:07:18.411Z"
     }
    ],
-   "read_at": "2026-12-04T15:47:16.767Z",
+   "read_at": "2026-12-04T16:07:18.411Z",
    "state": "ok"
   },
   {
@@ -618,7 +618,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T15:47:16.767Z"
+     "read_at": "2026-12-04T16:07:18.411Z"
     },
     {
      "key": "following",
@@ -750,7 +750,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T15:47:16.767Z",
+   "read_at": "2026-12-04T16:07:18.411Z",
    "state": "partial"
   },
   {
@@ -763,7 +763,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T15:47:16.767Z"
+     "read_at": "2026-12-04T16:07:18.411Z"
     },
     {
      "key": "views_today",
@@ -1030,7 +1030,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T15:47:16.767Z",
+   "read_at": "2026-12-04T16:07:18.411Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1092,7 +1092,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T15:47:16.767Z"
+     "read_at": "2026-12-04T16:07:18.411Z"
     },
     {
      "key": "videos",
@@ -1130,14 +1130,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 292,
+     "value": 256,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T15:47:16.767Z",
+     "read_at": "2026-12-04T16:07:18.411Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Nvidia Reportedly Expected to Delay Its SEC Quarterly Report #Shorts",
+     "url": "https://www.youtube.com/shorts/v2n9egzfYAw",
+     "date": "2026-12-04T15:47:24+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 3
+      }
+     ]
+    },
     {
      "title": "King Charles and AI Leaders: Dumfries House Principles for AI #Shorts",
      "url": "https://www.youtube.com/shorts/J9A0h48N0lE",
@@ -1146,7 +1158,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 1
       }
      ]
     },
@@ -1182,7 +1194,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 2
       }
      ]
     },
@@ -1218,7 +1230,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 53
+       "value": 52
       }
      ]
     },
@@ -1278,7 +1290,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 11
+       "value": 10
       }
      ]
     },
@@ -1305,21 +1317,9 @@
        "value": 9
       }
      ]
-    },
-    {
-     "title": "Russian Strikes Kill at Least 25 Across Ukraine, Hit German Embassy #Shorts",
-     "url": "https://www.youtube.com/shorts/R2R0mBelN68",
-     "date": "2026-12-03T08:16:07+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 39
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-04T15:47:16.767Z",
+   "read_at": "2026-12-04T16:07:18.411Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
