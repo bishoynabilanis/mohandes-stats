@@ -1,4 +1,4 @@
-/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..16 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain)
+/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..16 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign)
    Same real-render approach as render-test.js: the app runs in a 390px iframe in headless Chrome with fixture data.json/history.json; the page HTML is read back after it ran. */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -23,6 +23,7 @@ function readApp(f) {
     if (bad === '14') { s = s.replace('r.delta === maxDelta', 'r.delta !== maxDelta'); } /* the top-mover badge lands on the wrong rows */
     if (bad === '16') { s = s.replace('(!best || jump > best.jump)', '(!best || jump < best.jump)'); } /* the smallest daily gain wins the daily-jump line */
     if (bad === '18') { s = s.replace('jump > 0', 'jump !== 0'); } /* a back-to-back fall renders as a "+-5" gain (Sherif's mutant) */
+    if (bad === '19') { s = s.replace('var cd = cpts[cpts.length - 1] - cpts[0];', 'var cd = cpts[0] - cpts[cpts.length - 1];'); } /* the card-delta sign flips */
   }
   return s;
 }
@@ -60,6 +61,7 @@ function dump(url) {
   });
 }
 function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; } var j = dom.indexOf('</section>', i); return dom.slice(i, j); }
+function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 0) { return ''; } var j = dom.indexOf('</a>', i); return dom.slice(i, j); }
 (async function () {
   await new Promise(function (r) { srv.listen(0, '127.0.0.1', r); }); var port = srv.address().port, U = 'http://127.0.0.1:' + port + '/__w';
   var d = JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8')), now = new Date().toISOString();
@@ -110,6 +112,20 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   chk(!!wM && wM[0].indexOf('badelta') < 0 && wM[0].indexOf('baspark') < 0, 'the still-collecting row shows no change chip and no trend line (nothing to compare yet)');
   chk(s.indexOf('بنترست') < 0, 'a platform with no readings at all stays out (its card already says the number is waiting)');
   chk(wM && s.indexOf('bawait') > s.lastIndexOf('basparrow'), 'still-collecting rows come after the platforms that have a change');
+  var cYt = cardH(dom, 'youtube');
+  chk(cYt.indexOf('class="cdelta"') >= 0 && cYt.indexOf('badelta up') >= 0 && cYt.indexOf('>+6<') >= 0 && cYt.indexOf('من أول التسجيل') >= 0, 'the youtube card shows its +6 since the first reading');
+  chk(/<span class="badelta up" dir="ltr">\+6<\/span><span> من أول التسجيل<\/span>/.test(cYt), 'the card delta keeps the ltr signed chip before the words');
+  var cFb = cardH(dom, 'facebook');
+  chk(cFb.indexOf('class="cdelta"') >= 0 && cFb.indexOf('ثابت من أول التسجيل') >= 0 && cFb.indexOf('badelta') < 0, 'a flat card says ثابت من أول التسجيل with no signed chip');
+  chk(cardH(dom, 'tiktok').indexOf('>+1<') >= 0, 'the tiktok card shows its +1');
+  chk(cardH(dom, 'instagram').indexOf('cdelta') < 0, 'a platform with one day of readings gets no card delta');
+  chk(cardH(dom, 'pinterest').indexOf('cdelta') < 0, 'a platform with no readings at all gets no card delta');
+  /* guard: a waiting follower number gets no card delta even when history has readings (nothing to relate the change to) */
+  var dW = JSON.parse(fixture); dW.platforms.forEach(function (p) { if (p.id === 'tiktok') { p.metrics.forEach(function (m) { if (m.key === 'followers') { m.state = 'waiting'; m.value = null; delete m.read_at; } }); } });
+  fixture = JSON.stringify(dW);
+  var domW = await dump(U);
+  chk(cardH(domW, 'tiktok').indexOf('cdelta') < 0 && cardH(domW, 'youtube').indexOf('cdelta') >= 0, 'a waiting follower number gets no card delta, a healthy one keeps it');
+  var dR = JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8')); dR.updated_at = now; dR.platforms.forEach(function (p) { if (p.read_at) { p.read_at = now; } p.metrics.forEach(function (m) { if (m.read_at) { m.read_at = now; } }); }); fixture = JSON.stringify(dR);
   var polys = s.match(/<svg class="baspark[^"]*"[^>]*><polyline points="[^"]*"/g) || [];
   chk(polys.length === 3, 'every shown platform row has its trend line (got ' + polys.length + ')');
   var upM = /<svg class="baspark up"[^>]*><polyline points="([^"]*)"/.exec(s);
@@ -190,6 +206,8 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   var bMix = s4.match(/class="babest"/g) || [];
   var liMix = (s4.match(/<li[ >][\s\S]*?<\/li>/g) || []).filter(function (x) { return x.indexOf('يوتيوب') >= 0; })[0] || '';
   chk(bMix.length === 1 && liMix.indexOf('babest') >= 0, 'with +10 and -4 only the rising platform wears the badge');
+  var cFbX = cardH(dom4, 'facebook');
+  chk(cFbX.indexOf('cdelta') >= 0 && cFbX.indexOf('badelta down') >= 0 && cFbX.indexOf('>-4<') >= 0, 'a falling card shows -4 with a down chip (symmetric with the gains)');
   chk(s4.indexOf('bajump') < 0, 'a gain spread over a 3-day gap is not a daily jump, so the daily-jump line stays out (the wording would lie)');
   /* everything down: the total is negative, marked down */
   hist = JSON.stringify({ version: 1, days: [
@@ -226,6 +244,7 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   hist = null; /* no history.json at all: the section hides, the app still renders */
   var dom2 = await dump(U), s2 = sec(dom2);
   chk(dom2.indexOf('مجموع المتابعين') >= 0, 'the app still renders without history.json');
+  chk(dom2.indexOf('cdelta') < 0, 'no history: the cards show no delta chips');
   chk(s2.length === 0, 'no before/after section without history.json');
   srv.close();
   console.log(fails ? 'beforeafter-test FAIL ' + fails : 'beforeafter-test PASS ' + n + ' checks');

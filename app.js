@@ -209,6 +209,17 @@
         mets.appendChild(mel);
       });
       a.appendChild(mets);
+      /* دلتا الكارت من قراءات history.json العامة اليومية (نفس أرقام قبل وبعد): التطور يظهر على أول الشاشة. رقم المتابعين المستني مياخدش دلتا - مفيش رقم يربطها بيه. */
+      var fk = FOLLOW[p.id], fm0 = fk ? metricByKey(p, fk) : null;
+      if (fm0 && fm0.state === 'ok' && histOk(state.hist)) {
+        var hk = p.id + '.' + fk, cpts = [];
+        state.hist.days.forEach(function (dd) { var v = dd.counts[hk]; if (typeof v === 'number' && isFinite(v)) { cpts.push(v); } });
+        if (cpts.length >= 2) {
+          var cd = cpts[cpts.length - 1] - cpts[0];
+          if (cd === 0) { a.appendChild(h('p', { class: 'cdelta', text: 'ثابت من أول التسجيل' })); }
+          else { a.appendChild(h('p', { class: 'cdelta' }, [h('span', { class: 'badelta ' + (cd > 0 ? 'up' : 'down'), dir: 'ltr', text: (cd > 0 ? '+' : '') + fmt(cd) }), h('span', { text: ' من أول التسجيل' })])); }
+        }
+      }
       /* الكارت بيقول "ناقص، في أرقام مستنية" من غير ما يسمّي الناقص لما الرقم المستني مش ظاهر على وش الكارت: سمّيه. منصة كلها مستنية ماتسمّيش (كل خلية بتقول مستني الرقم). */
       var waitH = p.metrics.filter(function (m) { return m.state === 'waiting' && (HEAD[p.id] || []).indexOf(m.key) < 0; });
       var offH = p.metrics.filter(function (m) { return m.state === 'unavailable' && (HEAD[p.id] || []).indexOf(m.key) < 0; });

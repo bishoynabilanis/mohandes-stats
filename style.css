@@ -67,6 +67,7 @@ a.card:active { background: var(--card2); }
 .card .go svg { width: 16px; height: 16px; transform: scaleX(-1); }
 .when { color: var(--mut); font-size: 14px; margin: 8px 0 0; }
 .cwait { color: var(--mut); font-size: 14px; margin: 8px 0 0; }
+.cdelta { color: var(--mut); font-size: 14px; margin: 8px 0 0; }
 .stuck { color: var(--wait); font-size: 14px; margin: 6px 0 0; display: flex; align-items: center; gap: 6px; }
 .stuck svg { width: 15px; height: 15px; flex: none; }
 .bestweek { color: var(--ok); font-size: 14px; margin: 6px 0 0; display: flex; align-items: center; gap: 6px; }
