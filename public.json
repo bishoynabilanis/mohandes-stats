@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-04T09:47:17.517Z",
+ "updated_at": "2026-12-04T10:07:17.375Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,19 +12,51 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T09:47:17.517Z"
+     "read_at": "2026-12-04T10:07:17.375Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 897,
+     "value": 725,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T09:47:17.517Z",
+     "read_at": "2026-12-04T10:07:17.375Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
    "items": [
+    {
+     "title": "محضّر الطعام بيفصل في نص الشغل؟ ممكن تكون الأسباب دي #Shorts",
+     "url": "https://www.youtube.com/shorts/HbmZJJcy1d8",
+     "date": "2026-12-04T10:00:37+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "لمبة الليد بترعش؟ نصائح من فيليبس هيو #Shorts",
+     "url": "https://www.youtube.com/shorts/K1aSONNzxeQ",
+     "date": "2026-12-04T09:58:24+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "الغسالة بتهز وهي بتعصر؟ ممكن تكون الأسباب دي #Shorts",
      "url": "https://www.youtube.com/shorts/t949QH4FCg4",
@@ -49,7 +81,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 18
+       "value": 19
       },
       {
        "label": "إعجابات",
@@ -232,41 +264,9 @@
        "value": 3
       }
      ]
-    },
-    {
-     "title": "حلة الضغط بتسرّب بخار؟ ممكن تكون الأسباب دي #Shorts",
-     "url": "https://www.youtube.com/shorts/dyGnLZbhflw",
-     "date": "2026-11-30T10:05:27+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 192
-      },
-      {
-       "label": "إعجابات",
-       "value": 6
-      }
-     ]
-    },
-    {
-     "title": "محضّر الطعام مش بيشتغل؟ ممكن تكون الأسباب دي #Shorts",
-     "url": "https://www.youtube.com/shorts/OPl_mDeV8RA",
-     "date": "2026-11-30T06:15:08+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 148
-      },
-      {
-       "label": "إعجابات",
-       "value": 3
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-04T09:47:17.517Z",
+   "read_at": "2026-12-04T10:07:17.375Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T09:47:17.517Z"
+     "read_at": "2026-12-04T10:07:17.375Z"
     }
    ],
-   "read_at": "2026-12-04T09:47:17.517Z",
+   "read_at": "2026-12-04T10:07:17.375Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T09:47:17.517Z"
+     "read_at": "2026-12-04T10:07:17.375Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 9,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T09:47:17.517Z"
+     "read_at": "2026-12-04T10:07:17.375Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T09:47:17.517Z"
+     "read_at": "2026-12-04T10:07:17.375Z"
     }
    ],
-   "read_at": "2026-12-04T09:47:17.517Z",
+   "read_at": "2026-12-04T10:07:17.375Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T09:47:17.517Z"
+     "read_at": "2026-12-04T10:07:17.375Z"
     }
    ],
-   "read_at": "2026-12-04T09:47:17.517Z",
+   "read_at": "2026-12-04T10:07:17.375Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T09:47:17.517Z"
+     "read_at": "2026-12-04T10:07:17.375Z"
     }
    ],
-   "read_at": "2026-12-04T09:47:17.517Z",
+   "read_at": "2026-12-04T10:07:17.375Z",
    "state": "ok"
   },
   {
@@ -371,15 +371,15 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T09:47:17.517Z"
+     "read_at": "2026-12-04T10:07:17.375Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 578,
+     "value": 579,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T09:47:17.517Z",
+     "read_at": "2026-12-04T10:07:17.375Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
@@ -428,7 +428,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 19
+       "value": 20
       }
      ]
     },
@@ -565,7 +565,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T09:47:17.517Z",
+   "read_at": "2026-12-04T10:07:17.375Z",
    "state": "ok"
   }
  ]
