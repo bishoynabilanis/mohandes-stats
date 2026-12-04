@@ -106,13 +106,15 @@
   }
   function beforeAfterEl(d) {
     var hist = state.hist; if (!histOk(hist) || hist.days.length < 2) { return null; }
-    var keys = ['youtube.subscribers', 'facebook.followers', 'instagram.followers', 'tiktok.followers', 'pinterest.followers'], rows = [], waits = [];
+    var keys = ['youtube.subscribers', 'facebook.followers', 'instagram.followers', 'tiktok.followers', 'pinterest.followers'], rows = [], waits = [], best = null;
     keys.forEach(function (k) {
       var pts = [];
       hist.days.forEach(function (dd) { var v = dd.counts[k]; if (typeof v === 'number' && isFinite(v)) { pts.push({ date: dd.date, v: v }); } });
       var pid = k.split('.')[0], mk = k.split('.')[1], p = null;
       d.platforms.forEach(function (x) { if (x.id === pid) { p = x; } });
       var name0 = p ? p.name : pid;
+      /* أكبر قفزة يومية: a gain counts only between readings on back-to-back days - the same gain spread over a gap is not "يومية", so it never qualifies. */
+      for (var bi = 1; bi < pts.length; bi++) { var gap = Date.parse(pts[bi].date) - Date.parse(pts[bi - 1].date), jump = pts[bi].v - pts[bi - 1].v; if (gap === 86400000 && jump > 0 && (!best || jump > best.jump)) { best = { name: name0, jump: jump, date: pts[bi].date }; } }
       if (!pts.length) { return; } /* no public reading ever: the main card already says the number is waiting */
       if (pts.length < 2 || pts[0].date === pts[pts.length - 1].date) { waits.push({ name: name0, date: pts[0].date }); return; } /* one day only: say so instead of vanishing */
       var m = p ? metricByKey(p, mk) : null;
@@ -130,6 +132,7 @@
         h('span', { class: 'badelta ' + tc, dir: 'ltr', text: ttxt })
       ]));
     }
+    if (best) { sec.appendChild(h('p', { class: 'bajump' }, [h('span', { text: 'أكبر قفزة يومية: ' + best.name + ' ' }), h('span', { class: 'badelta up', dir: 'ltr', text: '+' + fmt(best.jump) }), h('span', { class: 'bajday', text: ' يوم ' + day(best.date + 'T12:00:00+04:00') })])); }
     var ul = h('ul', { class: 'balist' });
     var maxDelta = rows.reduce(function (m2, r) { return Math.max(m2, r.delta); }, 0);
     rows.forEach(function (r) {
