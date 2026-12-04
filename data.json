@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-04T12:47:22.768Z",
+ "updated_at": "2026-12-04T13:07:18.552Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T12:47:22.768Z"
+     "read_at": "2026-12-04T13:07:18.552Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 733,
+     "value": 736,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T12:47:22.768Z",
+     "read_at": "2026-12-04T13:07:18.552Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -75,7 +75,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 2
+       "value": 3
       },
       {
        "label": "إعجابات",
@@ -91,7 +91,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 2
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T12:47:22.768Z",
+   "read_at": "2026-12-04T13:07:18.552Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T12:47:22.768Z"
+     "read_at": "2026-12-04T13:07:18.552Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T12:47:22.768Z",
+   "read_at": "2026-12-04T13:07:18.552Z",
    "state": "ok"
   },
   {
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T12:47:22.768Z"
+     "read_at": "2026-12-04T13:07:18.552Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 9,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T12:47:22.768Z"
+     "read_at": "2026-12-04T13:07:18.552Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T12:47:22.768Z"
+     "read_at": "2026-12-04T13:07:18.552Z"
     }
    ],
-   "read_at": "2026-12-04T12:47:22.768Z",
+   "read_at": "2026-12-04T13:07:18.552Z",
    "state": "ok"
   },
   {
@@ -618,7 +618,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T12:47:22.768Z"
+     "read_at": "2026-12-04T13:07:18.552Z"
     },
     {
      "key": "following",
@@ -750,7 +750,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T12:47:22.768Z",
+   "read_at": "2026-12-04T13:07:18.552Z",
    "state": "partial"
   },
   {
@@ -763,7 +763,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T12:47:22.768Z"
+     "read_at": "2026-12-04T13:07:18.552Z"
     },
     {
      "key": "views_today",
@@ -1030,7 +1030,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T12:47:22.768Z",
+   "read_at": "2026-12-04T13:07:18.552Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1092,7 +1092,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T12:47:22.768Z"
+     "read_at": "2026-12-04T13:07:18.552Z"
     },
     {
      "key": "videos",
@@ -1130,14 +1130,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 692,
+     "value": 423,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T12:47:22.768Z",
+     "read_at": "2026-12-04T13:07:18.552Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "MiniMax Shares Surge as Much as 48% on M4 Launch, Close Up 17% #Shorts",
+     "url": "https://www.youtube.com/shorts/FLKngcERKaA",
+     "date": "2026-12-04T13:00:04+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Tech Futures Fall on Report OpenAI Is Missing Growth Targets #Shorts",
      "url": "https://www.youtube.com/shorts/8Oja_uCTn2U",
@@ -1158,7 +1170,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 1
       }
      ]
     },
@@ -1305,21 +1317,9 @@
        "value": 147
       }
      ]
-    },
-    {
-     "title": "Sir Michael Caine, Two-Time Oscar Winner, Dies at 93 | December 2, 2026",
-     "url": "https://www.youtube.com/shorts/PwQE8W0IfF8",
-     "date": "2026-12-02T11:38:48+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 270
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-04T12:47:22.768Z",
+   "read_at": "2026-12-04T13:07:18.552Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
