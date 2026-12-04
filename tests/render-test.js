@@ -46,7 +46,7 @@ var srv = http.createServer(function (q, res) {
 function dump(url) {
   var hi = url.indexOf('#'), w = url.slice(0, url.indexOf('/', 8) + 1) + '__w?h=' + encodeURIComponent(hi < 0 ? '' : url.slice(hi));
   return new Promise(function (ok) {
-    cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=500,1800', '--virtual-time-budget=6000', '--user-data-dir=' + fs.mkdtempSync('/tmp/rt-'), '--dump-dom', w], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) {
+    cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=500,1800', '--virtual-time-budget=6000', '--user-data-dir=' + require('./tmpdirs').mk('/tmp/rt-'), '--dump-dom', w], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) {
       var m = /<textarea id="o">([\s\S]*?)<\/textarea>/.exec(out || ''); ok(m ? m[1].replace(/&nbsp;/g, '\u00a0').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') : '');
     });
   });

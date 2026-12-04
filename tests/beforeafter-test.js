@@ -67,7 +67,7 @@ var srv = http.createServer(function (q, res) {
 });
 function dump(url) {
   return new Promise(function (ok) {
-    cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=500,1800', '--virtual-time-budget=6000', '--user-data-dir=' + fs.mkdtempSync('/tmp/ba-'), '--dump-dom', url], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) {
+    cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=500,1800', '--virtual-time-budget=6000', '--user-data-dir=' + require('./tmpdirs').mk('/tmp/ba-'), '--dump-dom', url], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) {
       var m = /<textarea id="o">([\s\S]*?)<\/textarea>/.exec(out || ''); ok(m ? m[1].replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>') : ''); /* &amp; first: the textarea re-escapes the page's entities, so a real non-breaking space arrives as &amp;nbsp; */
     });
   });
@@ -160,7 +160,7 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
   chk(!!flatM, 'a flat platform has a trend line marked flat');
   if (flatM) { var fy = flatM[1].split(' ').map(function (p) { return parseFloat(p.split(',')[1]); }); chk(fy.every(function (y) { return y === 12; }), 'a flat number draws a level line, not a broken one'); }
   /* the race: history.json 1.5s late in real time - the section must appear once it arrives, not at the next poll */
-  var DP2 = 9600 + Math.floor(Math.random() * 300), prof = fs.mkdtempSync('/tmp/bac-');
+  var DP2 = 9600 + Math.floor(Math.random() * 300), prof = require('./tmpdirs').mk('/tmp/bac-');
   var chrome2 = cp.spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--remote-debugging-port=' + DP2, '--user-data-dir=' + prof, 'about:blank'], { stdio: 'ignore', detached: true });
   function kill2() { try { process.kill(-chrome2.pid, 'SIGKILL'); } catch (e0) { /* gone */ } }
   try {
@@ -187,7 +187,7 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
     { date: '2026-12-01', counts: { 'youtube.subscribers': 2400, 'facebook.followers': 33, 'tiktok.followers': 2 } },
     { date: '2026-12-03', counts: { 'youtube.subscribers': 5678, 'facebook.followers': 33, 'tiktok.followers': 2 } }
   ] });
-  var DP3 = 9800 + Math.floor(Math.random() * 200), prof3 = fs.mkdtempSync('/tmp/baw-');
+  var DP3 = 9800 + Math.floor(Math.random() * 200), prof3 = require('./tmpdirs').mk('/tmp/baw-');
   var chrome3 = cp.spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--remote-debugging-port=' + DP3, '--user-data-dir=' + prof3, 'about:blank'], { stdio: 'ignore', detached: true });
   function kill3() { try { process.kill(-chrome3.pid, 'SIGKILL'); } catch (e0) { /* gone */ } }
   try {
@@ -224,7 +224,7 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
   /* worst case for the counter: 45 days (the history cap) ending on a two-digit day. At every width the counter is either one line or its tail sits on its own line with the dot hidden - never a wrapped line led by a bare dot (Saif: 386-395px). */
   var wdays = []; for (var wi2 = 0; wi2 < 45; wi2++) { wdays.push({ date: new Date(Date.UTC(2026, 10, 16 + wi2)).toISOString().slice(0, 10), counts: { 'youtube.subscribers': 39 + wi2, 'facebook.followers': 33, 'tiktok.followers': 2 + (wi2 >> 2) } }); }
   hist = JSON.stringify({ version: 1, days: wdays });
-  var DP5 = 9800 + Math.floor(Math.random() * 200), prof5 = fs.mkdtempSync('/tmp/baw-');
+  var DP5 = 9800 + Math.floor(Math.random() * 200), prof5 = require('./tmpdirs').mk('/tmp/baw-');
   var chrome5 = cp.spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--remote-debugging-port=' + DP5, '--user-data-dir=' + prof5, 'about:blank'], { stdio: 'ignore', detached: true });
   function kill5() { try { process.kill(-chrome5.pid, 'SIGKILL'); } catch (e0) { /* gone */ } }
   try {

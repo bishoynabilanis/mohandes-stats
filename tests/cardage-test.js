@@ -28,7 +28,7 @@ var srv = http.createServer(function (q, res) {
 });
 function dump(url) {
   return new Promise(function (ok) {
-    cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=500,1800', '--virtual-time-budget=6000', '--user-data-dir=' + fs.mkdtempSync('/tmp/ca-'), '--dump-dom', url], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) {
+    cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=500,1800', '--virtual-time-budget=6000', '--user-data-dir=' + require('./tmpdirs').mk('/tmp/ca-'), '--dump-dom', url], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) {
       var m = /<textarea id="o">([\s\S]*?)<\/textarea>/.exec(out || ''); ok(m ? m[1].replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') : '');
     });
   });
