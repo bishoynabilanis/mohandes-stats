@@ -1,4 +1,4 @@
-/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..25 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign, 20 shows the low/high on flat rows too, 21 takes the high from the last reading, 22 takes the low from the last reading, 23 counts rows instead of days in the readings counter, 24 lets the day number and its month split across lines again, 25 drops the separator dot before the low/high, 26 brings back the stranded trailing dot (the dot shows and the low/high wraps off line one under 430px), 27 removes the counter's own-line rule so line two starts with a bare middot, 28 puts the counter breakpoint back at 385px so a full 45-day counter wraps with a leading dot at 386-395px, 29 moves it to 400px, 30 moves it to 440px, 31 ends the narrow-row tightening at 400px again, 32 warns one day early, 33 never warns, 35 lets the age unit split from its number, 34 measures the lateness from the first day instead of the last, 36 takes today in Los Angeles instead of Dubai, 37 takes the absolute day count so a future-dated newest day warns, 38 takes today in a zone far ahead of Dubai, 39 starts the weekly window at the first readings, 40 uses 6 readings, 41 uses 8 readings, 42 uses every reading, 43 sums absolute weekly changes, 44 chips flat rows too, 45 chips the all-time change instead of the weekly one, 46 shows the weekly line from 6 readings, 47 counts duplicate dates as separate days)
+/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..25 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign, 20 shows the low/high on flat rows too, 21 takes the high from the last reading, 22 takes the low from the last reading, 23 counts rows instead of days in the readings counter, 24 lets the day number and its month split across lines again, 25 drops the separator dot before the low/high, 26 brings back the stranded trailing dot (the dot shows and the low/high wraps off line one under 430px), 27 removes the counter's own-line rule so line two starts with a bare middot, 28 puts the counter breakpoint back at 385px so a full 45-day counter wraps with a leading dot at 386-395px, 29 moves it to 400px, 30 moves it to 440px, 31 ends the narrow-row tightening at 400px again, 32 warns one day early, 33 never warns, 35 lets the age unit split from its number, 34 measures the lateness from the first day instead of the last, 36 takes today in Los Angeles instead of Dubai, 37 takes the absolute day count so a future-dated newest day warns, 38 takes today in a zone far ahead of Dubai, 39 starts the weekly window at the first readings, 40 uses 6 readings, 41 uses 8 readings, 42 uses every reading, 43 sums absolute weekly changes, 44 chips flat rows too, 45 chips the all-time change instead of the weekly one, 46 shows the weekly line from 6 readings, 47 counts duplicate dates as separate days, 48 drops the separator dot before the weekly chip, 49 rewords the row chip as a calendar week, 50 demands 7 distinct dates inside the window so a duplicate reading hides the line, 51 removes the under-701px chip own-line rule so a wrapped chip line starts with a bare middot, 52 counts a lone in-window reading as a change, 53 shows the weekly line with nothing measured)
    Same real-render approach as render-test.js: the app runs in a 390px iframe in headless Chrome with fixture data.json/history.json; the page HTML is read back after it ran. */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -43,6 +43,11 @@ function readApp(f) {
     if (bad === '45') { s = s.replace('wp[wp.length - 1].v - wp[0].v : null', 'r3.delta : null'); } /* the weekly chip shows the all-time change */
     if (bad === '46') { s = s.replace('wn0 >= 7', 'wn0 >= 6'); } /* the weekly line shows from 6 readings */
     if (bad === '47') { s = s.replace('wn0 >= 7', 'hist.days.length >= 7'); } /* duplicate dates count as separate days */
+    if (bad === '48') { s = s.replace("h('span', { class: 'basep wsep', text: '·' })", 'null'); } /* the weekly chip loses its separator dot */
+    if (bad === '49') { s = s.replace("h('span', { text: 'آخر 7 قراءات: ' }), h('span', { class: 'badelta ' + (r.wdelta > 0 ? 'up' : 'down')", "h('span', { text: 'الأسبوع: ' }), h('span', { class: 'badelta ' + (r.wdelta > 0 ? 'up' : 'down')"); } /* the row chip claims a calendar week */
+    if (bad === '50') { s = s.replace('var wwin = wn0 >= 7 ? hist.days.slice(-7) : null', 'var wwin = wn0 >= 7 && new Set(hist.days.slice(-7).map(function (q7) { return q7.date; })).size >= 7 ? hist.days.slice(-7) : null'); } /* a duplicate date inside the last 7 readings hides the line */
+    if (bad === '52') { s = s.replace('wp.length >= 2', 'wp.length >= 1'); } /* a single reading inside the window counts as a weekly change */
+    if (bad === '53') { s = s.replace('if (wmeasured > 0)', 'if (true)'); } /* the weekly line shows even when no platform was measured */
     if (bad === '23') { s = s.replace('fmt(hist.days.length)', 'fmt(rows.length)'); } /* the readings counter counts platform rows instead of days */
     if (bad === '24') { s = s.replace("return day(iso).replace(' ', '\\u00A0');", 'return day(iso);'); } /* the day number and its month split across lines again: the month drops alone on line two (Saif/Yasser's 360/375 wrap) */
     if (bad === '25') { s = s.replace("h('span', { class: 'basep', text: '·' })", 'null'); } /* the low/high sits on the dates' line with only a space again */
@@ -59,7 +64,7 @@ var srv = http.createServer(function (q, res) {
   var f = u.slice(1), full = path.join(root, f);
   if (!fs.existsSync(full) || f.indexOf('..') >= 0) { res.writeHead(404); res.end(); return; }
   var body = (f === 'app.js' || f === 'index.html') ? readApp(f) : fs.readFileSync(full);
-  if (f === 'style.css' && (bad === '7' || bad === '8' || bad === '15' || bad === '17' || bad === '26' || bad === '27' || bad === '28' || bad === '29' || bad === '30' || bad === '31')) {
+  if (f === 'style.css' && (bad === '7' || bad === '8' || bad === '15' || bad === '17' || bad === '26' || bad === '27' || bad === '28' || bad === '29' || bad === '30' || bad === '31' || bad === '51')) {
     body = String(body);
     var beforeCss = body;
     if (bad === '7') { /* Sherif's original bug returns: values may wrap, the name cannot yield its space, the small-screen tightening is gone */
@@ -76,6 +81,7 @@ var srv = http.createServer(function (q, res) {
     if (bad === '30') { body = body.replace('@media (max-width: 420px) { .bamdot', '@media (max-width: 440px) { .bamdot'); } /* the counter breakpoint is 440px: 421-440px splits the counter early */
     if (bad === '31') { body = body.replace('@media (max-width: 430px) { .baspark', '@media (max-width: 400px) { .baspark'); } /* the narrow-row tightening stops at 400px again: 401-430px squeezes the platform name to a sliver with 4-digit values */
     if (bad === '26') { body = body.replace('@media (max-width: 430px) { .basep { display: none; } .barange { flex-basis: 100%; } }', ''); } /* the stranded trailing dot returns: the dot shows and the low/high wraps off line one (Yasser/Saif) */
+    if (bad === '51') { body = body.replace('@media (max-width: 700px) { .baweekrow { flex-basis: 100%; } .wsep { display: none; } }', ''); } /* at 431-700px a wrapped weekly chip line starts with a bare middot */
     if (body === beforeCss) { res.writeHead(500); res.end('mutation ' + bad + ' did not apply'); return; }
   }
   if (f === 'index.html') { body = body.replace('</body>', PROBE + '</body>'); }
@@ -319,21 +325,69 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
   chk(!!mW && />\+39<\/span>/.test(mW[0]) && mW[0].indexOf('badelta up') >= 0, 'the weekly total is the sum of each platform over its last-7 window (+36 youtube, -2 tiktok, +5 facebook, 0 pinterest = +39), marked up (got: ' + (mW && mW[0].replace(/<[^>]*>/g, '|')) + ')');
   chk(!!mW && /<span class="badelta up" dir="ltr">\+39<\/span>/.test(mW[0]), 'the weekly chip is dir="ltr" so RTL never flips its sign');
   chk(!!mW && mW[0].indexOf('23 نوفمبر - 29 نوفمبر') >= 0, 'the weekly line names the real span of its 7 readings (23 to 29 نوفمبر)');
-  chk(/class="baweekrow"[^>]*><span>الأسبوع: <\/span><span class="badelta up" dir="ltr">\+36</.test(liY), 'youtube wears its weekly +36 (not the all-time +40)');
-  chk(/class="baweekrow"[^>]*><span>الأسبوع: <\/span><span class="badelta up" dir="ltr">\+5</.test(liF), 'facebook, which only has readings from day 4, wears +5 measured inside the window');
-  chk(/class="baweekrow"[^>]*><span>الأسبوع: <\/span><span class="badelta down" dir="ltr">-2</.test(liT), 'a falling platform wears a weekly -2 with class down and a real minus');
+  chk(/class="baweekrow"[^>]*><span>آخر 7 قراءات: <\/span><span class="badelta up" dir="ltr">\+36</.test(liY), 'youtube wears its weekly +36 named آخر 7 قراءات, the readings it really covers (not the all-time +40)');
+  chk(/class="baweekrow"[^>]*><span>آخر 7 قراءات: <\/span><span class="badelta up" dir="ltr">\+5</.test(liF), 'facebook, which only has readings from day 4, wears +5 measured inside the window');
+  chk(/class="baweekrow"[^>]*><span>آخر 7 قراءات: <\/span><span class="badelta down" dir="ltr">-2</.test(liT), 'a falling platform wears a weekly -2 with class down and a real minus');
   chk(liP.indexOf('baweekrow') < 0, 'a platform flat all week wears no weekly chip');
+  chk(/<span class="badates">[^<]*<\/span><span class="basep wsep">·<\/span><span class="baweekrow">/.test(liY), 'a separator dot leads the weekly chip, like the low/high dot');
   /* six days, or seven readings on only six distinct dates: no weekly line at all */
   hist = JSON.stringify({ version: 1, days: wd9.slice(0, 6) });
   chk(sec(await dump(U)).indexOf('baweek') < 0, 'six readings show no weekly line');
   var wdup = wd9.slice(0, 6); wdup.splice(3, 0, JSON.parse(JSON.stringify(wd9[2])));
   hist = JSON.stringify({ version: 1, days: wdup });
   chk(sec(await dump(U)).indexOf('baweek') < 0, 'seven readings on only six distinct dates show no weekly line');
+  /* eight readings on seven distinct dates: the gate counts distinct days over the whole history, and the window keeps its 7 readings even with a repeated date inside (Saif) */
+  var wdup2 = wd9.slice(0, 7); wdup2.splice(3, 0, JSON.parse(JSON.stringify(wd9[2])));
+  hist = JSON.stringify({ version: 1, days: wdup2 });
+  var mD = /<p class="baweek">[\s\S]*?<\/p>/.exec(sec(await dump(U)));
+  chk(!!mD && mD[0].indexOf('>+16<') >= 0 && mD[0].indexOf('22 نوفمبر - 27 نوفمبر') >= 0, 'eight readings on seven distinct dates still show the weekly line, windowed by readings (+16 over 22 to 27 نوفمبر) (got: ' + (mD && mD[0].replace(/<[^>]*>/g, '|')) + ')');
   /* a gap: 7 readings spread over 13 days: the label states the real span, and every reading is inside the window */
   var wgap = ['01', '02', '03', '10', '11', '12', '13'].map(function (dd, gi) { return { date: '2026-11-' + dd, counts: { 'youtube.subscribers': 100 + gi * 5, 'facebook.followers': 33, 'tiktok.followers': 2 } }; });
   hist = JSON.stringify({ version: 1, days: wgap });
   var mG = /<p class="baweek">[\s\S]*?<\/p>/.exec(sec(await dump(U)));
   chk(!!mG && mG[0].indexOf('1 نوفمبر - 13 نوفمبر') >= 0 && mG[0].indexOf('>+30<') >= 0, 'seven readings over a 13-day gap are labelled with their real span and all count (+30) (got: ' + (mG && mG[0].replace(/<[^>]*>/g, '|')) + ')');
+  /* every platform short inside the window: 9 days, the real history sits on the first 2 days, the last 7 entries hand each platform at most one reading (two collector runs land nothing) - the weekly line stays silent while the section renders (Sherif) */
+  hist = JSON.stringify({ version: 1, days: [
+    { date: '2026-11-21', counts: { 'youtube.subscribers': 100, 'facebook.followers': 30, 'instagram.followers': 10, 'tiktok.followers': 5, 'pinterest.followers': 1 } },
+    { date: '2026-11-22', counts: { 'youtube.subscribers': 104, 'facebook.followers': 31, 'instagram.followers': 10, 'tiktok.followers': 5, 'pinterest.followers': 1 } },
+    { date: '2026-11-23', counts: { 'youtube.subscribers': 109 } },
+    { date: '2026-11-24', counts: { 'facebook.followers': 33 } },
+    { date: '2026-11-25', counts: { 'tiktok.followers': 6 } },
+    { date: '2026-11-26', counts: { 'instagram.followers': 12 } },
+    { date: '2026-11-27', counts: { 'pinterest.followers': 3 } },
+    { date: '2026-11-28', counts: {} },
+    { date: '2026-11-29', counts: {} }
+  ] });
+  var sS = sec(await dump(U));
+  chk(sS.indexOf('baweek') < 0 && sS.indexOf('balist') >= 0, 'with every platform under 2 readings inside the last-7 window the weekly line stays silent while the section still renders its rows');
+  /* weekly chip layout: at 700px and under the chip owns a line with its dot hidden; above 700px it sits on the dates' line, led by its dot like the low/high (Yasser: no bare middot at a line start) */
+  hist = JSON.stringify({ version: 1, days: wd9 });
+  var DP7 = 9800 + Math.floor(Math.random() * 200), prof7 = require('./tmpdirs').mk('/tmp/baw-');
+  var chrome7 = cp.spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--remote-debugging-port=' + DP7, '--user-data-dir=' + prof7, 'about:blank'], { stdio: 'ignore', detached: true });
+  function kill7() { try { process.kill(-chrome7.pid, 'SIGKILL'); } catch (e0) { /* gone */ } }
+  try {
+    var tab7 = null; for (var i8 = 0; i8 < 40 && !tab7; i8++) { await new Promise(function (r) { setTimeout(r, 250); }); try { var rr7 = await fetch('http://127.0.0.1:' + DP7 + '/json'); tab7 = (await rr7.json()).filter(function (x) { return x.type === 'page'; })[0]; } catch (e8) { /* not up */ } }
+    var ws7 = new WebSocket(tab7.webSocketDebuggerUrl), mid7 = 0, pend7 = {};
+    await new Promise(function (r) { ws7.onopen = r; });
+    ws7.onmessage = function (m) { var d = JSON.parse(m.data); if (d.id && pend7[d.id]) { pend7[d.id](d); delete pend7[d.id]; } };
+    function send7(method, params) { return new Promise(function (res) { var i = ++mid7; pend7[i] = res; ws7.send(JSON.stringify({ id: i, method: method, params: params || {} })); }); }
+    async function ev7(expr) { var r = await send7('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); return r.result && r.result.result ? r.result.result.value : undefined; }
+    await send7('Page.enable');
+    await send7('Page.navigate', { url: 'http://127.0.0.1:' + port + '/index.html' });
+    var up7 = 0; for (var i9 = 0; i9 < 24 && !up7; i9++) { await new Promise(function (r) { setTimeout(r, 250); }); up7 = (await ev7("document.querySelector('.ba .baweekrow') ? 1 : 0")) || 0; }
+    chk(up7 === 1, 'the weekly-chip layout case rendered its chips');
+    var ws8 = [360, 700, 701, 1280];
+    for (var wq = 0; wq < ws8.length; wq++) {
+      var w7 = ws8[wq];
+      await send7('Emulation.setDeviceMetricsOverride', { width: w7, height: 844, deviceScaleFactor: 1, mobile: w7 < 500 });
+      await new Promise(function (r) { setTimeout(r, 400); });
+      var m7 = await ev7("(function(){var li=[].slice.call(document.querySelectorAll('.ba .balist li')).filter(function(x){return x.querySelector('.baweekrow');})[0];if(!li){return {chip:0};}var dt=li.querySelector('.badates').getBoundingClientRect(),ws9=li.querySelector('.wsep'),ch=li.querySelector('.baweekrow').getBoundingClientRect(),wr=ws9?ws9.getBoundingClientRect():null;return {chip:1,iw:window.innerWidth,disp:ws9?getComputedStyle(ws9).display:'missing',sameLine:Math.abs(ch.top-dt.top)<3,orderOk:wr?(dt.left>wr.left&&wr.left>ch.left):false};})()");
+      chk(m7 && m7.chip === 1 && m7.iw === w7, 'the weekly-chip layout case really renders at ' + w7 + 'px (innerWidth: ' + (m7 && m7.iw) + ')');
+      if (w7 <= 700) { chk(m7 && m7.disp === 'none' && !m7.sameLine, 'at ' + w7 + 'px the weekly chip owns a line with its dot hidden, so no line starts with a bare middot (dot: ' + (m7 && m7.disp) + ', same line as dates: ' + (m7 && m7.sameLine) + ')'); }
+      else { chk(m7 && m7.disp !== 'none' && m7.sameLine && m7.orderOk, 'at ' + w7 + 'px the weekly chip sits on the dates line, led by its dot (dot: ' + (m7 && m7.disp) + ', same line: ' + (m7 && m7.sameLine) + ', ordered dates-dot-chip: ' + (m7 && m7.orderOk) + ')'); }
+    }
+    kill7();
+  } catch (e9) { kill7(); chk(false, 'the weekly-chip layout case ran (' + e9.message + ')'); }
   /* mixed movers: one platform up, one down - the total nets them and a falling row shows a real minus */
   hist = JSON.stringify({ version: 1, days: [
     { date: '2026-11-30', counts: { 'youtube.subscribers': 100, 'facebook.followers': 50, 'tiktok.followers': 2 } },
