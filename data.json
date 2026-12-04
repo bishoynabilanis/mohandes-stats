@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-04T07:27:16.606Z",
+ "updated_at": "2026-12-04T07:47:16.478Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T07:27:16.606Z"
+     "read_at": "2026-12-04T07:47:16.478Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 771,
+     "value": 775,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T07:27:16.606Z",
+     "read_at": "2026-12-04T07:47:16.478Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -187,7 +187,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 223
+       "value": 227
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T07:27:16.606Z",
+   "read_at": "2026-12-04T07:47:16.478Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T07:27:16.606Z"
+     "read_at": "2026-12-04T07:47:16.478Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T07:27:16.606Z",
+   "read_at": "2026-12-04T07:47:16.478Z",
    "state": "ok"
   },
   {
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T07:27:16.606Z"
+     "read_at": "2026-12-04T07:47:16.478Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 9,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T07:27:16.606Z"
+     "read_at": "2026-12-04T07:47:16.478Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T07:27:16.606Z"
+     "read_at": "2026-12-04T07:47:16.478Z"
     }
    ],
-   "read_at": "2026-12-04T07:27:16.606Z",
+   "read_at": "2026-12-04T07:47:16.478Z",
    "state": "ok"
   },
   {
@@ -618,7 +618,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T07:27:16.606Z"
+     "read_at": "2026-12-04T07:47:16.478Z"
     },
     {
      "key": "following",
@@ -750,7 +750,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T07:27:16.606Z",
+   "read_at": "2026-12-04T07:47:16.478Z",
    "state": "partial"
   },
   {
@@ -763,7 +763,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T07:27:16.606Z"
+     "read_at": "2026-12-04T07:47:16.478Z"
     },
     {
      "key": "views_today",
@@ -1030,7 +1030,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T07:27:16.606Z",
+   "read_at": "2026-12-04T07:47:16.478Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1092,7 +1092,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T07:27:16.606Z"
+     "read_at": "2026-12-04T07:47:16.478Z"
     },
     {
      "key": "videos",
@@ -1130,14 +1130,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 600,
+     "value": 583,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T07:27:16.606Z",
+     "read_at": "2026-12-04T07:47:16.478Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Trump Signs 63 Pardons and Commutations in One Day #Shorts",
+     "url": "https://www.youtube.com/shorts/Twh65iNEY08",
+     "date": "2026-12-04T07:30:01+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Iran Says More Tankers Hit Sea Mines in Hormuz as US Blockade Continues #Shorts",
      "url": "https://www.youtube.com/shorts/NxKwqw8Js_E",
@@ -1146,7 +1158,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 20
+       "value": 27
       }
      ]
     },
@@ -1305,21 +1317,9 @@
        "value": 12
       }
      ]
-    },
-    {
-     "title": "Euro Zone Inflation Eases to 3.7% as ECB Rate Hike Looms | December 2, 2026",
-     "url": "https://www.youtube.com/shorts/pYss7F1qAIo",
-     "date": "2026-12-02T06:33:33+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 24
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-04T07:27:16.606Z",
+   "read_at": "2026-12-04T07:47:16.478Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
