@@ -1,4 +1,4 @@
-/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..16 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign, 20 shows the low/high on flat rows too, 21 takes the high from the last reading, 22 takes the low from the last reading, 23 counts rows instead of days in the readings counter)
+/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..25 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign, 20 shows the low/high on flat rows too, 21 takes the high from the last reading, 22 takes the low from the last reading, 23 counts rows instead of days in the readings counter, 24 lets the day number and its month split across lines again, 25 drops the separator dot before the low/high, 26 brings back the stranded trailing dot (the dot shows and the low/high wraps off line one under 430px), 27 lets the counter's second line start with a bare middot under 385px)
    Same real-render approach as render-test.js: the app runs in a 390px iframe in headless Chrome with fixture data.json/history.json; the page HTML is read back after it ran. */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -28,6 +28,8 @@ function readApp(f) {
     if (bad === '21') { s = s.replace('mx2 = Math.max.apply(null, r.pts)', 'mx2 = r.last.v'); } /* the high comes from the last reading, the mid-period peak vanishes (Sherif's survivor) */
     if (bad === '22') { s = s.replace('mn2 = Math.min.apply(null, r.pts)', 'mn2 = r.last.v'); } /* the low comes from the last reading, the mid-period dip vanishes */
     if (bad === '23') { s = s.replace('fmt(hist.days.length)', 'fmt(rows.length)'); } /* the readings counter counts platform rows instead of days */
+    if (bad === '24') { s = s.replace("return day(iso).replace(' ', '\\u00A0');", 'return day(iso);'); } /* the day number and its month split across lines again: the month drops alone on line two (Saif/Yasser's 360/375 wrap) */
+    if (bad === '25') { s = s.replace("h('span', { class: 'basep', text: '·' })", 'null'); } /* the low/high sits on the dates' line with only a space again */
   }
   return s;
 }
@@ -41,7 +43,7 @@ var srv = http.createServer(function (q, res) {
   var f = u.slice(1), full = path.join(root, f);
   if (!fs.existsSync(full) || f.indexOf('..') >= 0) { res.writeHead(404); res.end(); return; }
   var body = (f === 'app.js' || f === 'index.html') ? readApp(f) : fs.readFileSync(full);
-  if (f === 'style.css' && (bad === '7' || bad === '8' || bad === '15' || bad === '17')) {
+  if (f === 'style.css' && (bad === '7' || bad === '8' || bad === '15' || bad === '17' || bad === '26' || bad === '27')) {
     body = String(body);
     var beforeCss = body;
     if (bad === '7') { /* Sherif's original bug returns: values may wrap, the name cannot yield its space, the small-screen tightening is gone */
@@ -52,6 +54,8 @@ var srv = http.createServer(function (q, res) {
     if (bad === '15') { body = body.replace('.badays { grid-column: 1 / -1; font-size: 14px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }', '.badays { grid-column: 1 / -1; font-size: 14px; color: var(--mut); }'); } /* the days line overflows into the trend line again */
     if (bad === '8') { body = body.replace('@media (max-width: 400px) { .baspark { width: 40px; height: 15px; } .balist li { gap: 4px 6px; padding: 8px 10px; grid-template-columns: 1fr auto auto; } .badelta { min-width: 36px; padding: 0 6px; } .basparrow { grid-row: 2; grid-column: 3; justify-self: start; align-self: center; } .badays { grid-column: 1 / 3; grid-row: 2; } }', ''); } /* the small-screen tightening is gone */
     if (bad === '17') { body = body.replace('.bajday { white-space: nowrap; }', ''); } /* the daily-jump date splits across lines again */
+    if (bad === '27') { body = body.replace('@media (max-width: 385px) { .bamdot { display: none; } .bamlast { display: block; } }', ''); } /* the counter's tail keeps its leading middot at the line break (Saif) */
+    if (bad === '26') { body = body.replace('@media (max-width: 430px) { .basep { display: none; } .barange { flex-basis: 100%; } }', ''); } /* the stranded trailing dot returns: the dot shows and the low/high wraps off line one (Yasser/Saif) */
     if (body === beforeCss) { res.writeHead(500); res.end('mutation ' + bad + ' did not apply'); return; }
   }
   if (f === 'index.html') { body = body.replace('</body>', PROBE + '</body>'); }
@@ -60,7 +64,7 @@ var srv = http.createServer(function (q, res) {
 function dump(url) {
   return new Promise(function (ok) {
     cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=500,1800', '--virtual-time-budget=6000', '--user-data-dir=' + fs.mkdtempSync('/tmp/ba-'), '--dump-dom', url], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) {
-      var m = /<textarea id="o">([\s\S]*?)<\/textarea>/.exec(out || ''); ok(m ? m[1].replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') : '');
+      var m = /<textarea id="o">([\s\S]*?)<\/textarea>/.exec(out || ''); ok(m ? m[1].replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>') : ''); /* &amp; first: the textarea re-escapes the page's entities, so a real non-breaking space arrives as &amp;nbsp; */
     });
   });
 }
@@ -85,6 +89,9 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
   chk(!!mM, 'the section says how many daily readings it holds');
   chk(!!mM && mM[0].indexOf('القراءات اليومية المتسجّلة: 4') >= 0, 'the readings count is the number of days in history (4 in the fixture), not the platform rows (3)');
   chk(!!mM && mM[0].indexOf('آخرها 3 ديسمبر') >= 0, 'the meta line names the latest reading day');
+  var seps = s.match(/class="basep"/g) || [], rngs = s.match(/class="barange"/g) || [];
+  chk(rngs.length === 2 && seps.length === rngs.length, 'every low/high line is led by a separator dot (ranges: ' + rngs.length + ', separators: ' + seps.length + ')');
+  chk(s.indexOf('<span class="basep">·</span><span class="barange">') >= 0, 'the separator dot sits right before the low/high, not somewhere else');
   chk(s.indexOf('39 → 45') >= 0 && s.indexOf('+6') >= 0, 'youtube row shows 39 → 45 with +6');
   chk(s.indexOf('badelta up') >= 0, 'a gain is marked up (green)');
   chk(s.indexOf('2 → 3') >= 0 && s.indexOf('+1') >= 0, 'tiktok row shows 2 → 3 with +1');
@@ -195,7 +202,7 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
       var w = widths[wi];
       await send3('Emulation.setDeviceMetricsOverride', { width: w, height: 844, deviceScaleFactor: 1, mobile: w < 500 });
       await new Promise(function (r) { setTimeout(r, 400); });
-      var mm = await ev3("(function(){var out={iw:window.innerWidth,rows:0,wrap:0,over:0,nameW:1e9,sparkW:1e9,ov:0,hasJump:0,wrappedJump:0};document.querySelectorAll('.ba .balist li').forEach(function(li){var v=li.querySelector('.bavals');if(!v){return;}out.rows++;var lh=parseFloat(getComputedStyle(v).lineHeight)||20;if(v.offsetHeight>lh*1.6){out.wrap++;}var nm=li.querySelector('.baname');if(nm&&nm.offsetWidth<out.nameW){out.nameW=nm.offsetWidth;}var sp=li.querySelector('.basparrow');if(sp&&sp.offsetWidth<out.sparkW){out.sparkW=sp.offsetWidth;}if(li.scrollWidth>li.clientWidth+2){out.over++;}var sp2=li.querySelector('.basparrow svg')||li.querySelector('.basparrow');var dt=li.querySelector('.badates');if(sp2&&dt){var r1=sp2.getBoundingClientRect(),r2=dt.getBoundingClientRect();if(r1.left<r2.right&&r2.left<r1.right&&r1.top<r2.bottom&&r2.top<r1.bottom){out.ov++;}}});var bj=document.querySelector('.ba .bajday');if(bj){out.hasJump=1;var bl=parseFloat(getComputedStyle(bj).lineHeight)||20;if(bj.offsetHeight>bl*1.6){out.wrappedJump=1;}}if(document.documentElement.scrollWidth>window.innerWidth+2){out.over+=100;}return out;})()");
+      var mm = await ev3("(function(){var out={iw:window.innerWidth,rows:0,wrap:0,over:0,nameW:1e9,sparkW:1e9,ov:0,hasJump:0,wrappedJump:0};document.querySelectorAll('.ba .balist li').forEach(function(li){var v=li.querySelector('.bavals');if(!v){return;}out.rows++;var lh=parseFloat(getComputedStyle(v).lineHeight)||20;if(v.offsetHeight>lh*1.6){out.wrap++;}var nm=li.querySelector('.baname');if(nm&&nm.offsetWidth<out.nameW){out.nameW=nm.offsetWidth;}var sp=li.querySelector('.basparrow');if(sp&&sp.offsetWidth<out.sparkW){out.sparkW=sp.offsetWidth;}if(li.scrollWidth>li.clientWidth+2){out.over++;}var sp2=li.querySelector('.basparrow svg')||li.querySelector('.basparrow');var dt=li.querySelector('.badates');if(sp2&&dt){var r1=sp2.getBoundingClientRect(),r2=dt.getBoundingClientRect();if(r1.left<r2.right&&r2.left<r1.right&&r1.top<r2.bottom&&r2.top<r1.bottom){out.ov++;}}});var bj=document.querySelector('.ba .bajday');if(bj){out.hasJump=1;var bl=parseFloat(getComputedStyle(bj).lineHeight)||20;if(bj.offsetHeight>bl*1.6){out.wrappedJump=1;}}if(document.documentElement.scrollWidth>window.innerWidth+2){out.over+=100;}var bm=document.querySelector('.ba .bameta');out.metaNb=0;out.metaDot='';out.metaGap=-1;if(bm){if(bm.textContent.indexOf('\\u00A0')>=0){out.metaNb=1;}var bc=bm.querySelector('.bamcount'),bl2=bm.querySelector('.bamlast'),bd2=bm.querySelector('.bamdot');if(bc&&bl2&&bd2){out.metaDot=getComputedStyle(bd2).display;out.metaGap=Math.round(bl2.getBoundingClientRect().top-bc.getBoundingClientRect().top);}}out.sepOk=-1;var br=document.querySelector('.ba .barange');if(br){var bp=br.parentElement.querySelector('.basep'),bd=br.parentElement.querySelector('.badates');if(bp&&bd){var rr3=bd.getBoundingClientRect(),rr4=bp.getBoundingClientRect(),rr5=br.getBoundingClientRect();out.sepOk=(Math.abs(rr3.top-rr4.top)<3&&Math.abs(rr4.top-rr5.top)<3&&rr3.left>rr4.left&&rr4.left>rr5.left)?1:0;out.sepDisplay=getComputedStyle(bp).display;out.rangeTop=Math.round(rr5.top);out.datesTop=Math.round(rr3.top);}}return out;})()");
       chk(mm && mm.iw === w, 'the layout case really renders at ' + w + 'px (window.innerWidth = ' + (mm && mm.iw) + ', no fixed-width iframe)');
       chk(mm && mm.rows >= 3 && mm.wrap === 0, 'at ' + w + 'px with 4-digit values every value stays on one line (wrapped rows: ' + (mm && mm.wrap) + ')');
       chk(mm && mm.over === 0, 'at ' + w + 'px with 4-digit values no row and no page overflows horizontally (overflow count: ' + (mm && mm.over) + ')');
@@ -203,6 +210,10 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
       chk(mm && mm.rows >= 3 && mm.sparkW > 0, 'at ' + w + 'px with 4-digit values the trend line stays visible (narrowest: ' + (mm && mm.sparkW) + 'px)');
       chk(mm && mm.ov === 0, 'at ' + w + 'px the days line (badge + dates) never overlaps the trend line (overlapping rows: ' + (mm && mm.ov) + ')');
       chk(mm && mm.hasJump === 1 && mm.wrappedJump === 0, 'at ' + w + 'px the daily-jump line renders and its date never splits across lines (wrapped: ' + (mm && mm.wrappedJump) + ')');
+      chk(mm && mm.metaNb === 1, 'at ' + w + 'px the readings counter glues its day number to its month (non-breaking space present)');
+      chk(mm && (w < 385 ? (mm.metaDot === 'none' && mm.metaGap > 10) : (mm.metaDot !== 'none' && mm.metaGap < 10)), 'at ' + w + 'px the counter ' + (w < 385 ? 'puts آخرها and its date on their own line with the dot hidden, so line two never starts with a bare middot' : 'stays on one line with its dot') + ' (dot display: ' + (mm && mm.metaDot) + ', line gap: ' + (mm && mm.metaGap) + ')');
+      if (w === 1280) { chk(mm && mm.sepOk === 1, 'at 1280px the separator dot sits on one line between the dates and the low/high (sepOk: ' + (mm && mm.sepOk) + ')'); }
+      if (w < 430) { chk(mm && mm.sepDisplay === 'none' && mm.rangeTop > mm.datesTop, 'at ' + w + 'px the separator dot hides and the low/high gets its own line, so no line ends with a stranded dot (display: ' + (mm && mm.sepDisplay) + ', range top: ' + (mm && mm.rangeTop) + ' vs dates top: ' + (mm && mm.datesTop) + ')'); }
     }
     kill3();
   } catch (e4) { kill3(); chk(false, 'the 4-digit layout case ran (' + e4.message + ')'); }
