@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-04T10:37:19.735Z",
+ "updated_at": "2026-12-04T10:47:15.601Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:37:19.735Z"
+     "read_at": "2026-12-04T10:47:15.601Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 723,
+     "value": 725,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:37:19.735Z",
+     "read_at": "2026-12-04T10:47:15.601Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -171,7 +171,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 68
+       "value": 71
       },
       {
        "label": "إعجابات",
@@ -203,7 +203,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 228
+       "value": 227
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T10:37:19.735Z",
+   "read_at": "2026-12-04T10:47:15.601Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:37:19.735Z"
+     "read_at": "2026-12-04T10:47:15.601Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T10:37:19.735Z",
+   "read_at": "2026-12-04T10:47:15.601Z",
    "state": "ok"
   },
   {
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:37:19.735Z"
+     "read_at": "2026-12-04T10:47:15.601Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 9,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:37:19.735Z"
+     "read_at": "2026-12-04T10:47:15.601Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:37:19.735Z"
+     "read_at": "2026-12-04T10:47:15.601Z"
     }
    ],
-   "read_at": "2026-12-04T10:37:19.735Z",
+   "read_at": "2026-12-04T10:47:15.601Z",
    "state": "ok"
   },
   {
@@ -618,7 +618,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:37:19.735Z"
+     "read_at": "2026-12-04T10:47:15.601Z"
     },
     {
      "key": "following",
@@ -750,7 +750,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T10:37:19.735Z",
+   "read_at": "2026-12-04T10:47:15.601Z",
    "state": "partial"
   },
   {
@@ -763,7 +763,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:37:19.735Z"
+     "read_at": "2026-12-04T10:47:15.601Z"
     },
     {
      "key": "views_today",
@@ -1030,7 +1030,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T10:37:19.735Z",
+   "read_at": "2026-12-04T10:47:15.601Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1092,7 +1092,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:37:19.735Z"
+     "read_at": "2026-12-04T10:47:15.601Z"
     },
     {
      "key": "videos",
@@ -1130,14 +1130,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 580,
+     "value": 548,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:37:19.735Z",
+     "read_at": "2026-12-04T10:47:15.601Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Oil Slips Again as Ship Attacks Continue Around Hormuz #Shorts",
+     "url": "https://www.youtube.com/shorts/h6JQwMrAQmk",
+     "date": "2026-12-04T10:30:01+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Venezuela's Edmundo González Returns From Exile After 2 Years #Shorts",
      "url": "https://www.youtube.com/shorts/QgIDFAJDh9g",
@@ -1305,21 +1317,9 @@
        "value": 4
       }
      ]
-    },
-    {
-     "title": "Warren Buffett, 'Oracle of Omaha', Dies at 96; $1.1T Berkshire Legacy | December 2, 2026",
-     "url": "https://www.youtube.com/shorts/ucI3XlqC4PM",
-     "date": "2026-12-02T09:10:33+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 32
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-04T10:37:19.735Z",
+   "read_at": "2026-12-04T10:47:15.601Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
