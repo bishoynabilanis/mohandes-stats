@@ -84,6 +84,10 @@ a.card:active { background: var(--card2); }
 .item .row { display: flex; flex-wrap: wrap; gap: 8px; }
 .item .row span { background: var(--card2); border-radius: 12px; padding: 4px 12px; font-size: 14px; display: inline-flex; align-items: baseline; gap: 8px; }
 .item .row b { font-weight: 900; direction: ltr; display: inline-block; }
+.item .row span.vchip { font-weight: 700; }
+.item .row span.vchip.up { color: var(--ok); }
+.item .row span.vchip.dn { color: var(--mut); }
+.vnote { margin: 0 0 8px; }
 .item a.open { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--cyan); font-weight: 700; font-size: 14px; text-decoration: underline; }
 .drow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; }
 .drow .l { font-weight: 700; } .drow .n { font-size: 14px; color: var(--mut); display: block; font-weight: 400; }
