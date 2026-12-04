@@ -138,6 +138,8 @@
     rows.forEach(function (r) {
       var dc = r.delta > 0 ? 'up' : (r.delta < 0 ? 'down' : 'flat');
       var dtxt = r.delta > 0 ? '+' + fmt(r.delta) : fmt(r.delta);
+      /* أقل/أعلى قراءة: أول وآخر قراءة لوحدهم بيخبّوا هبوط أو قمة في النص (Sherif) - ومنصة ثابتة ماتقولش حاجة. */
+      var mn2 = Math.min.apply(null, r.pts), mx2 = Math.max.apply(null, r.pts);
       ul.appendChild(h('li', null, [
         h('span', { class: 'baname', text: r.name }),
         h('span', { class: 'bavals', dir: 'ltr', text: fmt(r.first.v) + ' → ' + fmt(r.last.v) }),
@@ -145,7 +147,8 @@
         h('span', { class: 'basparrow', html: sparkEl(r.pts, dc) || '' }),
         h('span', { class: 'badays' }, [
           r.delta === maxDelta && maxDelta > 0 ? h('span', { class: 'babest', text: 'الأعلى نموًا' }) : null,
-          h('span', { class: 'badates', text: day(r.first.date + 'T12:00:00+04:00') + ' - ' + day(r.last.date + 'T12:00:00+04:00') })
+          h('span', { class: 'badates', text: day(r.first.date + 'T12:00:00+04:00') + ' - ' + day(r.last.date + 'T12:00:00+04:00') }),
+          (mn2 !== mx2) ? h('span', { class: 'barange', text: 'أقل ' + fmt(mn2) + ' · أعلى ' + fmt(mx2) }) : null
         ])
       ]));
     });

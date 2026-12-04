@@ -1,4 +1,4 @@
-/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..16 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign)
+/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..16 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign, 20 shows the low/high on flat rows too, 21 takes the high from the last reading, 22 takes the low from the last reading)
    Same real-render approach as render-test.js: the app runs in a 390px iframe in headless Chrome with fixture data.json/history.json; the page HTML is read back after it ran. */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -24,6 +24,9 @@ function readApp(f) {
     if (bad === '16') { s = s.replace('(!best || jump > best.jump)', '(!best || jump < best.jump)'); } /* the smallest daily gain wins the daily-jump line */
     if (bad === '18') { s = s.replace('jump > 0', 'jump !== 0'); } /* a back-to-back fall renders as a "+-5" gain (Sherif's mutant) */
     if (bad === '19') { s = s.replace('var cd = cpts[cpts.length - 1] - cpts[0];', 'var cd = cpts[0] - cpts[cpts.length - 1];'); } /* the card-delta sign flips */
+    if (bad === '20') { s = s.replace('(mn2 !== mx2)', 'true'); } /* flat rows get a redundant low/high */
+    if (bad === '21') { s = s.replace('mx2 = Math.max.apply(null, r.pts)', 'mx2 = r.last.v'); } /* the high comes from the last reading, the mid-period peak vanishes (Sherif's survivor) */
+    if (bad === '22') { s = s.replace('mn2 = Math.min.apply(null, r.pts)', 'mn2 = r.last.v'); } /* the low comes from the last reading, the mid-period dip vanishes */
   }
   return s;
 }
@@ -97,6 +100,12 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
   chk(yRow.indexOf('babest') >= 0 && yRow.indexOf('الأعلى نموًا') >= 0, 'the top mover (youtube +6, biggest gain) wears the الأعلى نموًا badge');
   var tRow = liAll.filter(function (x) { return x.indexOf('تيك توك') >= 0; })[0] || '';
   chk(tRow !== '' && tRow.indexOf('babest') < 0, 'a smaller gain (tiktok +1) gets no badge');
+  var rng = s.match(/class="barange"/g) || [];
+  chk(rng.length === 2, 'rows with real movement show their low/high: youtube and tiktok, not flat facebook (got ' + rng.length + ')');
+  chk(yRow.indexOf('barange') >= 0 && yRow.indexOf('أقل 39 · أعلى 45') >= 0, 'the youtube row shows أقل 39 · أعلى 45');
+  chk(tRow.indexOf('barange') >= 0 && tRow.indexOf('أقل 2 · أعلى 3') >= 0, 'the tiktok row shows أقل 2 · أعلى 3');
+  var fRow = liAll.filter(function (x) { return x.indexOf('فيسبوك') >= 0; })[0] || '';
+  chk(fRow !== '' && fRow.indexOf('barange') < 0, 'a flat row shows no low/high (its endpoints already say everything)');
   var jM = /<p class="bajump">[\s\S]*?<\/p>/.exec(s);
   chk(!!jM, 'the section names the biggest single-day gain');
   chk(!!jM && jM[0].indexOf('أكبر قفزة يومية: يوتيوب') >= 0, 'the daily-jump line names the platform with the biggest one-day gain (youtube +6, not tiktok\'s smaller +1)');
@@ -241,6 +250,26 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
   chk(!!tF && /<span class="badelta[^"]*" dir="ltr">/.test(tF[0]), 'the flat total chip keeps dir="ltr"');
   chk(s3.indexOf('babest') < 0, 'when every platform is flat there is no top mover and no badge');
   chk(s3.indexOf('bajump') < 0, 'when nothing moves there is no daily-jump line');
+  /* mid-period dip: first and last match, but the platform fell and recovered - the delta chip alone would hide it (Sherif's gap) */
+  hist = JSON.stringify({ version: 1, days: [
+    { date: '2026-11-30', counts: { 'youtube.subscribers': 45, 'facebook.followers': 33, 'tiktok.followers': 2 } },
+    { date: '2026-12-01', counts: { 'youtube.subscribers': 39, 'facebook.followers': 33, 'tiktok.followers': 2 } },
+    { date: '2026-12-02', counts: { 'youtube.subscribers': 45, 'facebook.followers': 33, 'tiktok.followers': 2 } }
+  ] });
+  var dom7 = await dump(U), s7 = sec(dom7);
+  var yRow7 = (s7.match(/<li[ >][\s\S]*?<\/li>/g) || []).filter(function (x) { return x.indexOf('يوتيوب') >= 0; })[0] || '';
+  chk(yRow7.indexOf('badelta flat') >= 0 && yRow7.indexOf('>0<') >= 0, 'the dip row delta honestly says 0 (first and last really match)');
+  chk(yRow7.indexOf('barange') >= 0 && yRow7.indexOf('أقل 39 · أعلى 45') >= 0, 'the low/high reveals the dip to 39 that the 0 delta hides');
+  /* mid-period peak: 39 to 45 to 41 - the high is not the last reading */
+  hist = JSON.stringify({ version: 1, days: [
+    { date: '2026-11-30', counts: { 'youtube.subscribers': 39, 'facebook.followers': 33, 'tiktok.followers': 2 } },
+    { date: '2026-12-01', counts: { 'youtube.subscribers': 45, 'facebook.followers': 33, 'tiktok.followers': 2 } },
+    { date: '2026-12-02', counts: { 'youtube.subscribers': 41, 'facebook.followers': 33, 'tiktok.followers': 2 } }
+  ] });
+  var dom8 = await dump(U), s8 = sec(dom8);
+  var yRow8 = (s8.match(/<li[ >][\s\S]*?<\/li>/g) || []).filter(function (x) { return x.indexOf('يوتيوب') >= 0; })[0] || '';
+  chk(yRow8.indexOf('badelta up') >= 0 && yRow8.indexOf('>+2<') >= 0, 'the peak row delta honestly says +2 (39 to 41)');
+  chk(yRow8.indexOf('barange') >= 0 && yRow8.indexOf('أقل 39 · أعلى 45') >= 0, 'the low/high keeps the mid-period peak of 45 even though the last reading is 41');
   hist = null; /* no history.json at all: the section hides, the app still renders */
   var dom2 = await dump(U), s2 = sec(dom2);
   chk(dom2.indexOf('مجموع المتابعين') >= 0, 'the app still renders without history.json');
