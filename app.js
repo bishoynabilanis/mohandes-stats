@@ -119,7 +119,7 @@
       if (!pts.length) { return; } /* no public reading ever: the main card already says the number is waiting */
       if (pts.length < 2 || pts[0].date === pts[pts.length - 1].date) { waits.push({ name: name0, date: pts[0].date }); return; } /* one day only: say so instead of vanishing */
       var m = p ? metricByKey(p, mk) : null;
-      rows.push({ name: name0, label: m ? m.label : '', pts: pts.map(function (x) { return x.v; }), first: pts[0], last: pts[pts.length - 1], delta: pts[pts.length - 1].v - pts[0].v });
+      rows.push({ name: name0, label: m ? m.label : '', pts: pts.map(function (x) { return x.v; }), dpts: pts, first: pts[0], last: pts[pts.length - 1], delta: pts[pts.length - 1].v - pts[0].v });
     });
     if (!rows.length && !waits.length) { return null; }
     var sec = h('section', { class: 'ba' });
@@ -140,6 +140,25 @@
         h('span', { class: 'badelta ' + tc, dir: 'ltr', text: ttxt })
       ]));
     }
+    /* آخر أسبوع: آخر 7 قراءات يومية (مش 7 أيام تقويم - لو فيه فجوة التسمية بتقول المدى الحقيقي). بيظهر من 7 أيام مسجّلة وطالع، وكل منصة محسوبة من قراءاتها جوه النافذة بس. */
+    var wdates = {}, wn0 = 0; hist.days.forEach(function (dd2) { if (!wdates[dd2.date]) { wdates[dd2.date] = 1; wn0++; } });
+    var wwin = wn0 >= 7 ? hist.days.slice(-7) : null, wsum = 0, wmeasured = 0;
+    if (wwin) {
+      var wstart = wwin[0].date;
+      rows.forEach(function (r3) {
+        var wp = r3.dpts.filter(function (x3) { return x3.date >= wstart; });
+        r3.wdelta = wp.length >= 2 ? wp[wp.length - 1].v - wp[0].v : null;
+        if (r3.wdelta !== null) { wsum += r3.wdelta; wmeasured++; }
+      });
+      if (wmeasured > 0) {
+        var wc = wsum > 0 ? 'up' : (wsum < 0 ? 'down' : 'flat'), wtxt = wsum > 0 ? '+' + fmt(wsum) : fmt(wsum);
+        sec.appendChild(h('p', { class: 'baweek' }, [
+          h('span', { text: 'آخر 7 قراءات: ' }),
+          h('span', { class: 'badelta ' + wc, dir: 'ltr', text: wtxt }),
+          h('span', { class: 'baweekdates', text: ' ' + dayNb(wwin[0].date + 'T12:00:00+04:00') + ' - ' + dayNb(wwin[wwin.length - 1].date + 'T12:00:00+04:00') })
+        ]));
+      }
+    }
     if (best) { sec.appendChild(h('p', { class: 'bajump' }, [h('span', { text: 'أكبر قفزة يومية: ' + best.name + ' ' }), h('span', { class: 'badelta up', dir: 'ltr', text: '+' + fmt(best.jump) }), h('span', { class: 'bajday', text: ' يوم ' + dayNb(best.date + 'T12:00:00+04:00') })])); }
     var ul = h('ul', { class: 'balist' });
     var maxDelta = rows.reduce(function (m2, r) { return Math.max(m2, r.delta); }, 0);
@@ -156,6 +175,7 @@
         h('span', { class: 'badays' }, [
           r.delta === maxDelta && maxDelta > 0 ? h('span', { class: 'babest', text: 'الأعلى نموًا' }) : null,
           h('span', { class: 'badates', text: dayNb(r.first.date + 'T12:00:00+04:00') + ' - ' + dayNb(r.last.date + 'T12:00:00+04:00') }),
+          (typeof r.wdelta === 'number' && r.wdelta !== 0) ? h('span', { class: 'baweekrow' }, [h('span', { text: 'الأسبوع: ' }), h('span', { class: 'badelta ' + (r.wdelta > 0 ? 'up' : 'down'), dir: 'ltr', text: r.wdelta > 0 ? '+' + fmt(r.wdelta) : fmt(r.wdelta) })]) : null,
           (mn2 !== mx2) ? h('span', { class: 'basep', text: '·' }) : null,
           (mn2 !== mx2) ? h('span', { class: 'barange', text: 'أقل ' + fmt(mn2) + ' · أعلى ' + fmt(mx2) }) : null
         ])

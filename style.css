@@ -89,6 +89,9 @@ a.card:active { background: var(--card2); }
 .ba h2 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
 .banote { margin: 0 0 10px; font-size: 14px; color: var(--mut); line-height: 1.6; }
 .batotal { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
+.baweek { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
+.baweekdates { font-weight: 400; color: var(--mut); white-space: nowrap; }
+.baweekrow { white-space: nowrap; font-weight: 700; }
 .bajump { margin: 0 0 10px; font-size: 14px; color: var(--mut); }
 .bameta { margin: 0 0 10px; font-size: 14px; color: var(--mut); }
 .bastale { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--wait); }
