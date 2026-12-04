@@ -71,6 +71,11 @@ a.card:active { background: var(--card2); }
 .stuck { color: var(--wait); font-size: 14px; margin: 6px 0 0; display: flex; align-items: center; gap: 6px; }
 .stuck svg { width: 15px; height: 15px; flex: none; }
 .bestweek { color: var(--ok); font-size: 14px; margin: 6px 0 0; display: flex; align-items: center; gap: 6px; }
+.bestday { font-size: 14px; margin: 8px 0 0; color: var(--ok); }
+.bestday b { font-weight: 700; }
+.bdnote { color: var(--mut); display: block; }
+.bdl { display: block; }
+.bdwait, .bdwait b { color: var(--mut); }
 .bestweek svg { width: 15px; height: 15px; flex: none; }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }

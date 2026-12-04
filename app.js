@@ -289,6 +289,7 @@
     if (p.stuck) { frag.appendChild(h('p', { class: 'stuck', html: ICON.wait }, [h('span', { text: 'الرقم ده واقف من ' + plural(p.stuck.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }
     if (p.best_week) { var bw = p.best_week, uw = UNIT_WORDS[bw.key] || UNIT_WORDS.followers; frag.appendChild(h('p', { class: 'bestweek', html: ICON.ok }, [h('span', { text: 'أحسن قناة ' + (bw.days >= 7 ? 'الأسبوع ده' : 'الفترة دي') + ': كسبت +' + (bw.delta === 1 ? '1 ' + uw[0] : plural(bw.delta, uw[0], uw[1], uw[2], uw[3])) + ' في ' + plural(bw.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }
     var gd = goalEl(p); if (gd) { frag.appendChild(gd); }
+    var bd = bestDayEl(p); if (bd) { frag.appendChild(bd); }
     frag.appendChild(h('h3', { class: 'sec', text: 'الأرقام' }));
     var seenSrc = {};
     p.metrics.forEach(function (m) {
@@ -327,6 +328,25 @@
     return frag;
   }
 
+  /* أحسن يوم للنشر (يوتيوب بس): اليوم اللي أعلى وسيط مشاهدات لفيديوهاته، باليوم بتوقيت دبي. بيقارن بس لما كل يوم فيه فيديوهين على الأقل ومعاه يوم تاني على الأقل، غير كده "لسه بدري". الوسيط مش المتوسط: فيديو واحد كبير ميغيّرش النتيجة. */
+  var BD_NAMES = { Sun: 'الأحد', Mon: 'الاتنين', Tue: 'التلات', Wed: 'الأربع', Thu: 'الخميس', Fri: 'الجمعة', Sat: 'السبت' };
+  function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
+  function bestDayEl(p) {
+    if (p.id !== 'youtube' || !p.items) { return null; }
+    var by = {}, total = 0, fm = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Asia/Dubai' });
+    p.items.forEach(function (it) {
+      var t = it.date ? Date.parse(it.date) : NaN, mv = null;
+      (it.metrics || []).forEach(function (m) { if (m.label === 'مشاهدات' && typeof m.value === 'number' && isFinite(m.value)) { mv = m.value; } });
+      if (!isFinite(t) || mv === null) { return; }
+      var wd = fm.format(new Date(t)); (by[wd] = by[wd] || []).push(mv); total++;
+    });
+    var days = Object.keys(by); if (!days.length) { return null; }
+    var ready = days.length >= 2 && days.every(function (k) { return by[k].length >= 2; });
+    if (!ready) { return h('p', { class: 'bestday bdwait' }, [h('b', { text: 'أحسن يوم للنشر: ' }), h('span', { text: 'لسه بدري. محتاجين فيديوهين على الأقل في كل يوم عشان نقارن.' })]); }
+    var top = -1, win = [];
+    days.forEach(function (k) { var md = median(by[k]); if (md > top) { top = md; win = [k]; } else if (md === top) { win.push(k); } });
+    return h('p', { class: 'bestday' }, [h('b', { text: 'أحسن يوم للنشر: ' }), h('span', { class: 'bdname', text: win.map(function (k) { return BD_NAMES[k]; }).join(' و ') }), h('span', { class: 'bdnote' }, [h('span', { class: 'bdl', text: 'وسيط ' + fmt(Math.round(top)) + ' مشاهدة للفيديو' }), h('span', { class: 'bdl', text: 'بنقارن ' + total + ' فيديو (اللي ليها تاريخ ومشاهدات)' }), h('span', { class: 'bdl', text: 'الفيديو الأقدم ليه وقت أطول يجمع مشاهدات.' })])]);
+  }
   function route() {
     var hash = location.hash || '#/', m = /^#\/p\/([a-z_]+)$/.exec(hash);
     $main.textContent = '';
