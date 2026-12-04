@@ -126,7 +126,7 @@
     sec.appendChild(h('h2', { text: 'قبل وبعد' }));
     sec.appendChild(h('p', { class: 'banote', text: 'التغيّر في المتابعين من قراءات الصفحات العامة اليومية، من أول يوم اتسجّل لحد آخر يوم.' }));
     /* عدّاد القراءات: بيطلع كل يوم مع القراءة الجديدة، وآخر قراءة بتفضح لو التحديث اليومي وقف. */
-    sec.appendChild(h('p', { class: 'bameta' }, [h('span', { class: 'bamcount', text: 'القراءات اليومية المتسجّلة: ' + fmt(hist.days.length) + ' ' }), h('span', { class: 'bamlast' }, [h('span', { class: 'bamdot', text: '· ' }), h('span', { text: 'آخرها ' + dayNb(hist.days[hist.days.length - 1].date + 'T12:00:00+04:00') })])])); /* النص التاني بياخد سطر لوحده تحت 385px، والنقطة بتتخبّى معاه (Saif) */
+    sec.appendChild(h('p', { class: 'bameta' }, [h('span', { class: 'bamcount', text: 'القراءات اليومية المتسجّلة: ' + fmt(hist.days.length) + ' ' }), h('span', { class: 'bamlast' }, [h('span', { class: 'bamdot', text: '· ' }), h('span', { text: 'آخرها ' + dayNb(hist.days[hist.days.length - 1].date + 'T12:00:00+04:00') })])])); /* النص التاني بياخد سطر لوحده تحت 420px، والنقطة بتتخبّى معاه (Saif) */
     if (rows.length) {
       var total = rows.reduce(function (a2, r) { return a2 + r.delta; }, 0);
       var tc = total > 0 ? 'up' : (total < 0 ? 'down' : 'flat'), ttxt = total > 0 ? '+' + fmt(total) : fmt(total);
