@@ -1,4 +1,4 @@
-/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..25 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign, 20 shows the low/high on flat rows too, 21 takes the high from the last reading, 22 takes the low from the last reading, 23 counts rows instead of days in the readings counter, 24 lets the day number and its month split across lines again, 25 drops the separator dot before the low/high, 26 brings back the stranded trailing dot (the dot shows and the low/high wraps off line one under 430px), 27 lets the counter's second line start with a bare middot under 385px)
+/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..25 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign, 20 shows the low/high on flat rows too, 21 takes the high from the last reading, 22 takes the low from the last reading, 23 counts rows instead of days in the readings counter, 24 lets the day number and its month split across lines again, 25 drops the separator dot before the low/high, 26 brings back the stranded trailing dot (the dot shows and the low/high wraps off line one under 430px), 27 removes the counter's own-line rule so line two starts with a bare middot, 28 puts the counter breakpoint back at 385px so a full 45-day counter wraps with a leading dot at 386-395px)
    Same real-render approach as render-test.js: the app runs in a 390px iframe in headless Chrome with fixture data.json/history.json; the page HTML is read back after it ran. */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -43,7 +43,7 @@ var srv = http.createServer(function (q, res) {
   var f = u.slice(1), full = path.join(root, f);
   if (!fs.existsSync(full) || f.indexOf('..') >= 0) { res.writeHead(404); res.end(); return; }
   var body = (f === 'app.js' || f === 'index.html') ? readApp(f) : fs.readFileSync(full);
-  if (f === 'style.css' && (bad === '7' || bad === '8' || bad === '15' || bad === '17' || bad === '26' || bad === '27')) {
+  if (f === 'style.css' && (bad === '7' || bad === '8' || bad === '15' || bad === '17' || bad === '26' || bad === '27' || bad === '28')) {
     body = String(body);
     var beforeCss = body;
     if (bad === '7') { /* Sherif's original bug returns: values may wrap, the name cannot yield its space, the small-screen tightening is gone */
@@ -54,7 +54,8 @@ var srv = http.createServer(function (q, res) {
     if (bad === '15') { body = body.replace('.badays { grid-column: 1 / -1; font-size: 14px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }', '.badays { grid-column: 1 / -1; font-size: 14px; color: var(--mut); }'); } /* the days line overflows into the trend line again */
     if (bad === '8') { body = body.replace('@media (max-width: 400px) { .baspark { width: 40px; height: 15px; } .balist li { gap: 4px 6px; padding: 8px 10px; grid-template-columns: 1fr auto auto; } .badelta { min-width: 36px; padding: 0 6px; } .basparrow { grid-row: 2; grid-column: 3; justify-self: start; align-self: center; } .badays { grid-column: 1 / 3; grid-row: 2; } }', ''); } /* the small-screen tightening is gone */
     if (bad === '17') { body = body.replace('.bajday { white-space: nowrap; }', ''); } /* the daily-jump date splits across lines again */
-    if (bad === '27') { body = body.replace('@media (max-width: 385px) { .bamdot { display: none; } .bamlast { display: block; } }', ''); } /* the counter's tail keeps its leading middot at the line break (Saif) */
+    if (bad === '27') { body = body.replace('@media (max-width: 420px) { .bamdot { display: none; } .bamlast { display: block; } }', ''); } /* the counter's tail keeps its leading middot at the line break (Saif) */
+    if (bad === '28') { body = body.replace('@media (max-width: 420px) { .bamdot', '@media (max-width: 385px) { .bamdot'); } /* the counter breakpoint drops back to 385px: a 45-day count with a two-digit day wraps with a leading dot at 386-395px (Saif) */
     if (bad === '26') { body = body.replace('@media (max-width: 430px) { .basep { display: none; } .barange { flex-basis: 100%; } }', ''); } /* the stranded trailing dot returns: the dot shows and the low/high wraps off line one (Yasser/Saif) */
     if (body === beforeCss) { res.writeHead(500); res.end('mutation ' + bad + ' did not apply'); return; }
   }
@@ -211,12 +212,40 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
       chk(mm && mm.ov === 0, 'at ' + w + 'px the days line (badge + dates) never overlaps the trend line (overlapping rows: ' + (mm && mm.ov) + ')');
       chk(mm && mm.hasJump === 1 && mm.wrappedJump === 0, 'at ' + w + 'px the daily-jump line renders and its date never splits across lines (wrapped: ' + (mm && mm.wrappedJump) + ')');
       chk(mm && mm.metaNb === 1, 'at ' + w + 'px the readings counter glues its day number to its month (non-breaking space present)');
-      chk(mm && (w < 385 ? (mm.metaDot === 'none' && mm.metaGap > 10) : (mm.metaDot !== 'none' && mm.metaGap < 10)), 'at ' + w + 'px the counter ' + (w < 385 ? 'puts آخرها and its date on their own line with the dot hidden, so line two never starts with a bare middot' : 'stays on one line with its dot') + ' (dot display: ' + (mm && mm.metaDot) + ', line gap: ' + (mm && mm.metaGap) + ')');
+      chk(mm && (w < 420 ? (mm.metaDot === 'none' && mm.metaGap > 10) : (mm.metaDot !== 'none' && mm.metaGap < 10)), 'at ' + w + 'px the counter ' + (w < 420 ? 'puts آخرها and its date on their own line with the dot hidden, so line two never starts with a bare middot' : 'stays on one line with its dot') + ' (dot display: ' + (mm && mm.metaDot) + ', line gap: ' + (mm && mm.metaGap) + ')');
       if (w === 1280) { chk(mm && mm.sepOk === 1, 'at 1280px the separator dot sits on one line between the dates and the low/high (sepOk: ' + (mm && mm.sepOk) + ')'); }
       if (w < 430) { chk(mm && mm.sepDisplay === 'none' && mm.rangeTop > mm.datesTop, 'at ' + w + 'px the separator dot hides and the low/high gets its own line, so no line ends with a stranded dot (display: ' + (mm && mm.sepDisplay) + ', range top: ' + (mm && mm.rangeTop) + ' vs dates top: ' + (mm && mm.datesTop) + ')'); }
     }
     kill3();
   } catch (e4) { kill3(); chk(false, 'the 4-digit layout case ran (' + e4.message + ')'); }
+  /* worst case for the counter: 45 days (the history cap) ending on a two-digit day. At every width the counter is either one line or its tail sits on its own line with the dot hidden - never a wrapped line led by a bare dot (Saif: 386-395px). */
+  var wdays = []; for (var wi2 = 0; wi2 < 45; wi2++) { wdays.push({ date: new Date(Date.UTC(2026, 10, 16 + wi2)).toISOString().slice(0, 10), counts: { 'youtube.subscribers': 39 + wi2, 'facebook.followers': 33, 'tiktok.followers': 2 + (wi2 >> 2) } }); }
+  hist = JSON.stringify({ version: 1, days: wdays });
+  var DP5 = 9800 + Math.floor(Math.random() * 200), prof5 = fs.mkdtempSync('/tmp/baw-');
+  var chrome5 = cp.spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--remote-debugging-port=' + DP5, '--user-data-dir=' + prof5, 'about:blank'], { stdio: 'ignore', detached: true });
+  function kill5() { try { process.kill(-chrome5.pid, 'SIGKILL'); } catch (e0) { /* gone */ } }
+  try {
+    var tab5 = null; for (var i6 = 0; i6 < 40 && !tab5; i6++) { await new Promise(function (r) { setTimeout(r, 250); }); try { var rr5 = await fetch('http://127.0.0.1:' + DP5 + '/json'); tab5 = (await rr5.json()).filter(function (x) { return x.type === 'page'; })[0]; } catch (e3) { /* not up */ } }
+    var ws5 = new WebSocket(tab5.webSocketDebuggerUrl), mid5 = 0, pend5 = {};
+    await new Promise(function (r) { ws5.onopen = r; });
+    ws5.onmessage = function (m) { var d = JSON.parse(m.data); if (d.id && pend5[d.id]) { pend5[d.id](d); delete pend5[d.id]; } };
+    function send5(method, params) { return new Promise(function (res) { var i = ++mid5; pend5[i] = res; ws5.send(JSON.stringify({ id: i, method: method, params: params || {} })); }); }
+    async function ev5(expr) { var r = await send5('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); return r.result && r.result.result ? r.result.result.value : undefined; }
+    await send5('Page.enable');
+    await send5('Page.navigate', { url: 'http://127.0.0.1:' + port + '/index.html' });
+    var up5 = 0; for (var i7 = 0; i7 < 24 && !up5; i7++) { await new Promise(function (r) { setTimeout(r, 250); }); up5 = (await ev5("document.querySelector('.ba .bameta .bamlast') ? 1 : 0")) || 0; }
+    chk(up5 === 1, 'the 45-day counter case rendered');
+    var ws6 = [360, 375, 386, 390, 395, 400, 414, 430, 1280];
+    for (var wj = 0; wj < ws6.length; wj++) {
+      var w6 = ws6[wj];
+      await send5('Emulation.setDeviceMetricsOverride', { width: w6, height: 844, deviceScaleFactor: 1, mobile: w6 < 500 });
+      await new Promise(function (r) { setTimeout(r, 400); });
+      var m6 = await ev5("(function(){var b=document.querySelector('.ba .bameta');var d=getComputedStyle(b.querySelector('.bamdot')).display;var lh=parseFloat(getComputedStyle(b).lineHeight)||20;var c=b.querySelector('.bamcount').getBoundingClientRect(),l=b.querySelector('.bamlast').getBoundingClientRect();return {iw:window.innerWidth,dot:d,h:b.getBoundingClientRect().height,lh:lh,gap:Math.round(l.top-c.top),lastH:l.height};})()");
+      var oneLine = m6 && m6.h < m6.lh * 1.6, ownLine = m6 && m6.dot === 'none' && m6.gap > 10 && m6.lastH < m6.lh * 1.6;
+      chk(m6 && m6.iw === w6 && (oneLine || ownLine), 'at ' + w6 + 'px with 45 days and a two-digit day the counter is one line or its tail owns a line with the dot hidden, never a wrapped line led by a dot (dot: ' + (m6 && m6.dot) + ', height: ' + (m6 && Math.round(m6.h)) + ', gap: ' + (m6 && m6.gap) + ')');
+    }
+    kill5();
+  } catch (e5) { kill5(); chk(false, 'the 45-day counter case ran (' + e5.message + ')'); }
   /* mixed movers: one platform up, one down - the total nets them and a falling row shows a real minus */
   hist = JSON.stringify({ version: 1, days: [
     { date: '2026-11-30', counts: { 'youtube.subscribers': 100, 'facebook.followers': 50, 'tiktok.followers': 2 } },
