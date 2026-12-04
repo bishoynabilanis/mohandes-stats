@@ -175,7 +175,8 @@
         h('span', { class: 'badays' }, [
           r.delta === maxDelta && maxDelta > 0 ? h('span', { class: 'babest', text: 'الأعلى نموًا' }) : null,
           h('span', { class: 'badates', text: dayNb(r.first.date + 'T12:00:00+04:00') + ' - ' + dayNb(r.last.date + 'T12:00:00+04:00') }),
-          (typeof r.wdelta === 'number' && r.wdelta !== 0) ? h('span', { class: 'baweekrow' }, [h('span', { text: 'الأسبوع: ' }), h('span', { class: 'badelta ' + (r.wdelta > 0 ? 'up' : 'down'), dir: 'ltr', text: r.wdelta > 0 ? '+' + fmt(r.wdelta) : fmt(r.wdelta) })]) : null,
+          (typeof r.wdelta === 'number' && r.wdelta !== 0) ? h('span', { class: 'basep wsep', text: '·' }) : null,
+          (typeof r.wdelta === 'number' && r.wdelta !== 0) ? h('span', { class: 'baweekrow' }, [h('span', { text: 'آخر 7 قراءات: ' }), h('span', { class: 'badelta ' + (r.wdelta > 0 ? 'up' : 'down'), dir: 'ltr', text: r.wdelta > 0 ? '+' + fmt(r.wdelta) : fmt(r.wdelta) })]) : null,
           (mn2 !== mx2) ? h('span', { class: 'basep', text: '·' }) : null,
           (mn2 !== mx2) ? h('span', { class: 'barange', text: 'أقل ' + fmt(mn2) + ' · أعلى ' + fmt(mx2) }) : null
         ])
