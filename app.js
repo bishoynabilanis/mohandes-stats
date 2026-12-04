@@ -209,6 +209,11 @@
         mets.appendChild(mel);
       });
       a.appendChild(mets);
+      /* الكارت بيقول "ناقص، في أرقام مستنية" من غير ما يسمّي الناقص لما الرقم المستني مش ظاهر على وش الكارت: سمّيه. منصة كلها مستنية ماتسمّيش (كل خلية بتقول مستني الرقم). */
+      var waitH = p.metrics.filter(function (m) { return m.state === 'waiting' && (HEAD[p.id] || []).indexOf(m.key) < 0; });
+      var offH = p.metrics.filter(function (m) { return m.state === 'unavailable' && (HEAD[p.id] || []).indexOf(m.key) < 0; });
+      if (p.state !== 'waiting' && waitH.length) { a.appendChild(h('p', { class: 'cwait', text: 'مستني: ' + waitH.map(function (m) { return m.label; }).join('، ') })); }
+      if (p.state !== 'waiting' && offH.length) { a.appendChild(h('p', { class: 'cwait', text: 'مش متاح لسه: ' + offH.map(function (m) { return m.label; }).join('، ') })); }
       var gl = goalEl(p); if (gl) { a.appendChild(gl); }
       if (p.read_at) { a.appendChild(h('p', { class: 'when', text: 'اتقرا ' + ago(p.read_at, now) })); }
       if (p.stuck) { a.appendChild(h('p', { class: 'stuck', html: ICON.wait }, [h('span', { text: 'الرقم ده واقف من ' + plural(p.stuck.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }

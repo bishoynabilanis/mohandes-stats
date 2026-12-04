@@ -1,4 +1,4 @@
-/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..14 must FAIL)
+/* Real-render test in headless Chrome at 390px. Run: node tests/render-test.js   (RENDER_BAD=1..8 and 10..16 must FAIL; 9 is unused)
    The app runs inside an iframe of exactly 390px, because headless Chrome never makes a window narrower than 500px; the test asserts the width the page really saw.
    Serves the app from a small local server with a fixture data.json per case, then reads the page after it ran. */
 'use strict';
@@ -22,6 +22,7 @@ function readApp(f) {
     if (bad === '13') { s = s.replace("if (w > STALE_MS)", "if (w > 1e15)").replace("if (w > OK_MS)", "if (w > 1e15)").replace("age <= OK_MS ? 'ok' : (age <= STALE_MS ? 'stale' : 'old')", "'ok'"); }
     if (bad === '14') { s = s.split("if (p.stuck)").join("if (false && p.stuck)"); }
     if (bad === '15') { s = s.split("if (p.best_week)").join("if (false && p.best_week)"); }
+    if (bad === '16') { s = s.replace("if (p.state !== 'waiting' && waitH.length) {", "if (false && waitH.length) {").replace("if (p.state !== 'waiting' && offH.length) {", "if (false && offH.length) {"); } /* the card never names the hidden waiting numbers */
     if (bad === '10') { s = s.replace("if (!m || m.state !== 'ok') { return null; }\n    var g = window.StatsValidate.nextGoal(m.value);", "if (!m) { return null; }\n    var g = window.StatsValidate.nextGoal(Number(m.value));"); }
   }
   if (f === 'style.css') {
@@ -77,6 +78,15 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   chk(/>\s*19\s*</.test(cardHtml(dom, 'youtube')) && !/>\s*15\s*</.test(cardHtml(dom, 'youtube')), 'youtube card shows 19 videos (owner count), not the feed number 15');
   chk(/مش متاح لسه/.test(cardHtml(dom, 'site')) && /مش متاح/.test(cardHtml(dom, 'site')), 'site card says not available');
   chk(/ناقص، في أرقام مستنية/.test(cardHtml(dom, 'pinterest')), 'pinterest card says some numbers are waiting');
+  chk(/class="cwait">مستني: مشاهدات الشهر<\/p>/.test(cardHtml(dom, 'blogger')), 'blogger card names the waiting number its face does not show (views_month)');
+  chk(!/cwait/.test(cardHtml(dom, 'pinterest')), 'pinterest card adds no name line: its waiting number is already on the face');
+  chk(!/cwait/.test(cardHtml(dom, 'site')), 'site card adds no name line: its unavailable number is already on the face');
+  chk((dom.match(/class="cwait"/g) || []).length === 1, 'exactly one card names a hidden waiting number (got ' + ((dom.match(/class="cwait"/g) || []).length) + ')');
+  // 1e. a hidden unavailable number is named too, next to the waiting one
+  d = base(); d.platforms.forEach(function (p) { if (p.id === 'blogger') { p.metrics.forEach(function (m) { if (m.key === 'comments') { m.state = 'unavailable'; m.value = null; delete m.read_at; } }); } });
+  fixture = JSON.stringify(d); dom = await dump(U);
+  chk(/class="cwait">مش متاح لسه: تعليقات<\/p>/.test(cardHtml(dom, 'blogger')), 'a hidden unavailable number is named (blogger comments)');
+  chk(/class="cwait">مستني: مشاهدات الشهر<\/p>/.test(cardHtml(dom, 'blogger')), 'the hidden waiting number stays named alongside');
   // 1b. last-video card: normal state. Item dates are set relative to now, so this case never depends on the real data.json dates.
   d = base(); d.platforms.forEach(function (p) { if (p.id === 'youtube') { var k = 0; (p.items || []).forEach(function (it) { if (it.date) { it.date = new Date(Date.now() - (1 + k++) * 86400000).toISOString(); } }); } });
   fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
@@ -96,6 +106,7 @@ function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i
   chk(/مستني الرقم/.test(yt) && !/class="v( w| u)?">0</.test(yt), 'waiting youtube numbers show the waiting text and no 0');
   chk(!/الرقم الجاي/.test(yt) && !/progressbar/.test(yt), 'waiting youtube has no goal bar (never a bar at 0)');
   chk(/class="v">0</.test(ig) && /class="chip ok"/.test(ig), 'a real 0 from instagram still shows 0');
+  chk(!/cwait/.test(yt), 'a fully waiting platform gets no name line (every cell already says مستني الرقم)');
   // 3. old data
   d = base(); var old = new Date(Date.now() - 3 * 86400000).toISOString(); d.updated_at = old; d.platforms.forEach(function (p) { if (p.read_at) { p.read_at = old; } p.metrics.forEach(function (m) { if (m.read_at) { m.read_at = old; } }); });
   fixture = JSON.stringify(d); dom = await dump(U); t = text(dom);
