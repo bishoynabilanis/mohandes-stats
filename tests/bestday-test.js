@@ -1,4 +1,4 @@
-/* Best weekday to post (أحسن يوم للنشر) on the YouTube detail page: the weekday (Dubai time) whose videos have the highest MEDIAN views, compared only when every day that has videos has at least 2 and there are at least 2 such days; otherwise "لسه بدري". Other platforms never show it. Run: node tests/bestday-test.js   (BD_BAD=1..16 must FAIL; 1 uses the mean, 2 the max, 3 lets one-video days compare, 4 demands 3 videos a day, 5 reads weekdays in UTC, 6 picks the lowest day, 7 drops tied days after the first, 8 compares a single day, 9 rounds the median down, 10 counts days instead of videos, 11 shows it on every platform, 12 never says لسه بدري, 13 takes the upper middle value as the median of an even count, 14 counts every listed item instead of the compared ones, 15 lets undated items in, 16 lets view-less or null-views items in; text views cannot reach the app because validate.js rejects them) */
+/* Best weekday to post (أحسن يوم للنشر) on the YouTube detail page: the weekday (Dubai time) whose videos have the highest MEDIAN views, compared only when every day that has videos has at least 2 and there are at least 2 such days; otherwise "لسه بدري". Other platforms never show it. Run: node tests/bestday-test.js   (BD_BAD=1..17 must FAIL; 1 uses the mean, 2 the max, 3 lets one-video days compare, 4 demands 3 videos a day, 5 reads weekdays in UTC, 6 picks the lowest day, 7 drops tied days after the first, 8 compares a single day, 9 rounds the median down, 10 counts days instead of videos, 11 shows it on every platform, 12 never says لسه بدري, 13 takes the upper middle value as the median of an even count, 14 counts every listed item instead of the compared ones, 15 lets undated items in, 16 lets view-less or null-views items in, 17 takes the middle of the list as listed instead of sorting; text views cannot reach the app because validate.js rejects them) */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
 var root = path.join(__dirname, '..'), bad = process.env.BD_BAD, fails = 0, n = 0, CHROME = process.env.CHROME || 'google-chrome';
@@ -24,6 +24,7 @@ function readApp(f) {
     if (bad === '14') { s = s.replace("' فيديو (اللي", "' فيديو (اللي").replace("'بنقارن ' + total +", "'بنقارن ' + p.items.length +"); }
     if (bad === '15') { s = s.replace('!isFinite(t) || mv === null', 'mv === null'); }
     if (bad === '16') { s = s.replace('!isFinite(t) || mv === null', '!isFinite(t)'); }
+    if (bad === '17') { s = s.replace('var b = a.slice().sort(function (x, y) { return x - y; }), m', 'var b = a.slice(), m'); }
     if (bad === '13') { s = s.replace('(b[m - 1] + b[m]) / 2', 'b[m]'); }
     if (s === before) { throw new Error('mutation ' + bad + ' did not apply'); }
   }
@@ -93,6 +94,14 @@ var MON = '2026-11-30T10:00:00+00:00', TUE = '2026-12-01T10:00:00+00:00', WED = 
   fixture = mk([[MON, 1], [MON, 100], [TUE, 60], [TUE, 60]]);
   t = text(bd(await dump(U + '#/p/youtube')));
   chk(t.indexOf('التلات') >= 0 && t.indexOf('الاتنين') < 0 && t.indexOf('وسيط 60') >= 0, 'an even count averages its two middle videos (Tuesday 60 beats Monday 50.5) (got: ' + t + ')');
+  /* I: videos listed out of order: Monday [300,5,60] has median 60 (the unsorted middle would be 5), Tuesday [50,50] median 50: Monday wins */
+  fixture = mk([[MON, 300], [MON, 5], [MON, 60], [TUE, 50], [TUE, 50]]);
+  t = text(bd(await dump(U + '#/p/youtube')));
+  chk(t.indexOf('الاتنين') >= 0 && t.indexOf('وسيط 60 مشاهدة للفيديو') >= 0, 'the median sorts first: Monday [300,5,60] is 60 and beats Tuesday 50 (got: ' + t + ')');
+  /* J: text views never reach the app: validate.js rejects the data, so no best-day line renders */
+  fixture = mk([[MON, 50], [MON, '60'], [TUE, 5], [TUE, 5]]);
+  dom = await dump(U + '#/p/youtube');
+  chk(bd(dom) === '', 'views given as text are rejected upstream and no best-day line renders');
   /* G: no dated videos at all: no line, and the page still renders */
   fixture = mk([]);
   dom = await dump(U + '#/p/youtube');

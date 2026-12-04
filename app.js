@@ -312,17 +312,20 @@
     }
     if (p.items && p.items.length) {
       frag.appendChild(h('h3', { class: 'sec', text: ITEMS_TITLE[p.id] || 'آخر المنشورات' }));
-      var ul = h('ul', { class: 'list' });
+      var vmed = viewMedian(p), ul = h('ul', { class: 'list' });
       p.items.forEach(function (it) {
         var li = h('li', { class: 'item' });
         li.appendChild(h('h4', { text: it.title, dir: 'auto' }));
         li.appendChild(h('div', { class: 'meta', text: (it.kind || '') + (it.date ? ' · ' + day(it.date) : '') }));
         var row = h('div', { class: 'row' });
         (it.metrics || []).forEach(function (m) { var s = h('span', { text: m.label }); s.appendChild(m.value === null ? h('b', { text: 'مستني' }) : h('b', { text: fmt(m.value) })); row.appendChild(s); });
+        var vv = vmed === null ? null : itemViews(it);
+        if (vv !== null && vv !== vmed) { row.appendChild(h('span', { class: 'vchip ' + (vv > vmed ? 'up' : 'dn'), text: vv > vmed ? 'فوق المتوسط' : 'تحت المتوسط' })); }
         li.appendChild(row);
         if (it.url) { li.appendChild(h('a', { class: 'open', href: it.url, rel: 'noopener', target: '_blank', text: 'افتح على المنصة' })); }
         ul.appendChild(li);
       });
+      if (vmed !== null) { frag.appendChild(h('p', { class: 'note vnote', text: 'المتوسط هنا هو الوسيط: نص الفيديوهات فوقه ونصها تحته. الوسيط ' + fmt(vmed) + ' مشاهدة.' })); }
       frag.appendChild(ul);
     }
     return frag;
@@ -346,6 +349,14 @@
     var top = -1, win = [];
     days.forEach(function (k) { var md = median(by[k]); if (md > top) { top = md; win = [k]; } else if (md === top) { win.push(k); } });
     return h('p', { class: 'bestday' }, [h('b', { text: 'أحسن يوم للنشر: ' }), h('span', { class: 'bdname', text: win.map(function (k) { return BD_NAMES[k]; }).join(' و ') }), h('span', { class: 'bdnote' }, [h('span', { class: 'bdl', text: 'وسيط ' + fmt(Math.round(top)) + ' مشاهدة للفيديو' }), h('span', { class: 'bdl', text: 'بنقارن ' + total + ' فيديو (اللي ليها تاريخ ومشاهدات)' }), h('span', { class: 'bdl', text: 'الفيديو الأقدم ليه وقت أطول يجمع مشاهدات.' })])]);
+  }
+  /* فوق/تحت المتوسط (يوتيوب بس): مشاهدات كل فيديو مقابل وسيط مشاهدات فيديوهات القناة الظاهرة. من 3 فيديوهات بمشاهدات وطالع، ومن غير حكم على الفيديو اللي على الوسيط بالظبط. شريحة أخضر/رمادي، مفيش أحمر. */
+  function itemViews(it) { var v = null; (it.metrics || []).forEach(function (m) { if (m.label === 'مشاهدات' && typeof m.value === 'number' && isFinite(m.value)) { v = m.value; } }); return v; }
+  function viewMedian(p) {
+    if (p.id !== 'youtube' || !p.items) { return null; }
+    var a = []; p.items.forEach(function (it) { var v = itemViews(it); if (v !== null) { a.push(v); } });
+    if (a.length < 3) { return null; }
+    a.sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
   }
   function route() {
     var hash = location.hash || '#/', m = /^#\/p\/([a-z_]+)$/.exec(hash);
