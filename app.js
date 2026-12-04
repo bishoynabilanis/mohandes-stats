@@ -38,6 +38,7 @@
     var d = Math.round(hh / 24); return 'من ' + plural(d, 'يوم', 'يومين', 'أيام', 'يوم');
   }
   function day(iso) { try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', timeZone: 'Asia/Dubai' }).format(new Date(iso)); } catch (e) { return ''; } }
+  function dayNb(iso) { return day(iso).replace(' ', '\u00A0'); } /* رقم اليوم والشهر كلمة واحدة عند الالتفاف: السطر ميخلّيش الشهر لوحده (Saif/Yasser) */
   /* لون الكارت بيتحدد بأقدم رقم ظاهر عليه، مش بأحدث قراءة: رقم اتقري من ساعة ما يخبّيش رقم عنده يومين.
      نفس حدود البناء: الرقم العام بيتقري كل ساعة (أخضر لحد ٢٦ ساعة)، رقم صاحب الحساب طازج لحد ٤٨ ساعة (أصفر)، بعدها أحمر. */
   function worstAge(p, now) {
@@ -125,7 +126,7 @@
     sec.appendChild(h('h2', { text: 'قبل وبعد' }));
     sec.appendChild(h('p', { class: 'banote', text: 'التغيّر في المتابعين من قراءات الصفحات العامة اليومية، من أول يوم اتسجّل لحد آخر يوم.' }));
     /* عدّاد القراءات: بيطلع كل يوم مع القراءة الجديدة، وآخر قراءة بتفضح لو التحديث اليومي وقف. */
-    sec.appendChild(h('p', { class: 'bameta', text: 'القراءات اليومية المتسجّلة: ' + fmt(hist.days.length) + ' · آخرها ' + day(hist.days[hist.days.length - 1].date + 'T12:00:00+04:00') }));
+    sec.appendChild(h('p', { class: 'bameta' }, [h('span', { class: 'bamcount', text: 'القراءات اليومية المتسجّلة: ' + fmt(hist.days.length) + ' ' }), h('span', { class: 'bamlast' }, [h('span', { class: 'bamdot', text: '· ' }), h('span', { text: 'آخرها ' + dayNb(hist.days[hist.days.length - 1].date + 'T12:00:00+04:00') })])])); /* النص التاني بياخد سطر لوحده تحت 385px، والنقطة بتتخبّى معاه (Saif) */
     if (rows.length) {
       var total = rows.reduce(function (a2, r) { return a2 + r.delta; }, 0);
       var tc = total > 0 ? 'up' : (total < 0 ? 'down' : 'flat'), ttxt = total > 0 ? '+' + fmt(total) : fmt(total);
@@ -134,7 +135,7 @@
         h('span', { class: 'badelta ' + tc, dir: 'ltr', text: ttxt })
       ]));
     }
-    if (best) { sec.appendChild(h('p', { class: 'bajump' }, [h('span', { text: 'أكبر قفزة يومية: ' + best.name + ' ' }), h('span', { class: 'badelta up', dir: 'ltr', text: '+' + fmt(best.jump) }), h('span', { class: 'bajday', text: ' يوم ' + day(best.date + 'T12:00:00+04:00') })])); }
+    if (best) { sec.appendChild(h('p', { class: 'bajump' }, [h('span', { text: 'أكبر قفزة يومية: ' + best.name + ' ' }), h('span', { class: 'badelta up', dir: 'ltr', text: '+' + fmt(best.jump) }), h('span', { class: 'bajday', text: ' يوم ' + dayNb(best.date + 'T12:00:00+04:00') })])); }
     var ul = h('ul', { class: 'balist' });
     var maxDelta = rows.reduce(function (m2, r) { return Math.max(m2, r.delta); }, 0);
     rows.forEach(function (r) {
@@ -149,7 +150,8 @@
         h('span', { class: 'basparrow', html: sparkEl(r.pts, dc) || '' }),
         h('span', { class: 'badays' }, [
           r.delta === maxDelta && maxDelta > 0 ? h('span', { class: 'babest', text: 'الأعلى نموًا' }) : null,
-          h('span', { class: 'badates', text: day(r.first.date + 'T12:00:00+04:00') + ' - ' + day(r.last.date + 'T12:00:00+04:00') }),
+          h('span', { class: 'badates', text: dayNb(r.first.date + 'T12:00:00+04:00') + ' - ' + dayNb(r.last.date + 'T12:00:00+04:00') }),
+          (mn2 !== mx2) ? h('span', { class: 'basep', text: '·' }) : null,
           (mn2 !== mx2) ? h('span', { class: 'barange', text: 'أقل ' + fmt(mn2) + ' · أعلى ' + fmt(mx2) }) : null
         ])
       ]));
@@ -157,7 +159,7 @@
     waits.forEach(function (w0) {
       ul.appendChild(h('li', { class: 'bawait' }, [
         h('span', { class: 'baname', text: w0.name }),
-        h('span', { class: 'bawaitmsg', text: 'لسه بنجمّع القراءات اليومية - أول قراءة اتسجّلت ' + day(w0.date + 'T12:00:00+04:00') + '، والتغيير يظهر أول ما يكمل يومين.' })
+        h('span', { class: 'bawaitmsg', text: 'لسه بنجمّع القراءات اليومية - أول قراءة اتسجّلت ' + dayNb(w0.date + 'T12:00:00+04:00') + '، والتغيير يظهر أول ما يكمل يومين.' })
       ]));
     });
     sec.appendChild(ul);
