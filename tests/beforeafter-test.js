@@ -1,4 +1,4 @@
-/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..9 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line)
+/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..16 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain)
    Same real-render approach as render-test.js: the app runs in a 390px iframe in headless Chrome with fixture data.json/history.json; the page HTML is read back after it ran. */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -21,6 +21,8 @@ function readApp(f) {
     if (bad === '12') { s = s.replace('if (rows.length) {', 'if (rows.length && rows.some(function (r2) { return r2.delta !== 0; })) {'); } /* the total line hides when every platform is flat */
     if (bad === '13') { s = s.replace('a2 + r.delta', 'a2 + Math.abs(r.delta)'); } /* losses count as gains in the total */
     if (bad === '14') { s = s.replace('r.delta === maxDelta', 'r.delta !== maxDelta'); } /* the top-mover badge lands on the wrong rows */
+    if (bad === '16') { s = s.replace('(!best || jump > best.jump)', '(!best || jump < best.jump)'); } /* the smallest daily gain wins the daily-jump line */
+    if (bad === '18') { s = s.replace('jump > 0', 'jump !== 0'); } /* a back-to-back fall renders as a "+-5" gain (Sherif's mutant) */
   }
   return s;
 }
@@ -34,7 +36,7 @@ var srv = http.createServer(function (q, res) {
   var f = u.slice(1), full = path.join(root, f);
   if (!fs.existsSync(full) || f.indexOf('..') >= 0) { res.writeHead(404); res.end(); return; }
   var body = (f === 'app.js' || f === 'index.html') ? readApp(f) : fs.readFileSync(full);
-  if (f === 'style.css' && (bad === '7' || bad === '8' || bad === '15')) {
+  if (f === 'style.css' && (bad === '7' || bad === '8' || bad === '15' || bad === '17')) {
     body = String(body);
     var beforeCss = body;
     if (bad === '7') { /* Sherif's original bug returns: values may wrap, the name cannot yield its space, the small-screen tightening is gone */
@@ -44,6 +46,7 @@ var srv = http.createServer(function (q, res) {
     }
     if (bad === '15') { body = body.replace('.badays { grid-column: 1 / -1; font-size: 14px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }', '.badays { grid-column: 1 / -1; font-size: 14px; color: var(--mut); }'); } /* the days line overflows into the trend line again */
     if (bad === '8') { body = body.replace('@media (max-width: 400px) { .baspark { width: 40px; height: 15px; } .balist li { gap: 4px 6px; padding: 8px 10px; grid-template-columns: 1fr auto auto; } .badelta { min-width: 36px; padding: 0 6px; } .basparrow { grid-row: 2; grid-column: 3; justify-self: start; align-self: center; } .badays { grid-column: 1 / 3; grid-row: 2; } }', ''); } /* the small-screen tightening is gone */
+    if (bad === '17') { body = body.replace('.bajday { white-space: nowrap; }', ''); } /* the daily-jump date splits across lines again */
     if (body === beforeCss) { res.writeHead(500); res.end('mutation ' + bad + ' did not apply'); return; }
   }
   if (f === 'index.html') { body = body.replace('</body>', PROBE + '</body>'); }
@@ -62,10 +65,11 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   var d = JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8')), now = new Date().toISOString();
   d.updated_at = now; d.platforms.forEach(function (p) { if (p.read_at) { p.read_at = now; } p.metrics.forEach(function (m) { if (m.read_at) { m.read_at = now; } }); });
   fixture = JSON.stringify(d);
-  /* youtube 39 -> 45 over four days, tiktok 2 -> 3 (a gain of one), instagram on one day only (skipped), facebook flat */
+  /* four back-to-back days: youtube 39 -> 45 (a +6 one-day gain on 1 ديسمبر), tiktok 2 -> 3 (a smaller +1 one-day gain on 2 ديسمبر), instagram on one day only (still collecting), facebook flat */
   hist = JSON.stringify({ version: 1, days: [
     { date: '2026-11-30', counts: { 'youtube.subscribers': 39, 'tiktok.followers': 2, 'facebook.followers': 33 } },
     { date: '2026-12-01', counts: { 'youtube.subscribers': 45, 'facebook.followers': 33, 'instagram.followers': 0, 'tiktok.followers': 2 } },
+    { date: '2026-12-02', counts: { 'youtube.subscribers': 45, 'facebook.followers': 33, 'tiktok.followers': 3 } },
     { date: '2026-12-03', counts: { 'youtube.subscribers': 45, 'facebook.followers': 33, 'tiktok.followers': 3 } }
   ] });
   var dom = await dump(U), s = sec(dom);
@@ -91,6 +95,12 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   chk(yRow.indexOf('babest') >= 0 && yRow.indexOf('الأعلى نموًا') >= 0, 'the top mover (youtube +6, biggest gain) wears the الأعلى نموًا badge');
   var tRow = liAll.filter(function (x) { return x.indexOf('تيك توك') >= 0; })[0] || '';
   chk(tRow !== '' && tRow.indexOf('babest') < 0, 'a smaller gain (tiktok +1) gets no badge');
+  var jM = /<p class="bajump">[\s\S]*?<\/p>/.exec(s);
+  chk(!!jM, 'the section names the biggest single-day gain');
+  chk(!!jM && jM[0].indexOf('أكبر قفزة يومية: يوتيوب') >= 0, 'the daily-jump line names the platform with the biggest one-day gain (youtube +6, not tiktok\'s smaller +1)');
+  chk(!!jM && /<span class="badelta up" dir="ltr">\+6<\/span>/.test(jM[0]), 'the daily-jump amount keeps its ltr signed chip (+6)');
+  chk(!!jM && jM[0].indexOf('يوم 1 ديسمبر') >= 0, 'the daily-jump line says which day the gain landed (30 نوفمبر → 1 ديسمبر)');
+  chk(!!jM && jM[0].indexOf('class="bajday"') >= 0, 'the daily-jump date is wrapped in the no-split guard');
   var wM = /<li class="bawait">[\s\S]*?<\/li>/.exec(s);
   chk(!!wM, 'a platform with one day of readings gets a still-collecting row instead of vanishing');
   chk(!!wM && wM[0].indexOf('إنستجرام') >= 0, 'the still-collecting row names the platform (instagram in the fixture)');
@@ -104,7 +114,7 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   chk(polys.length === 3, 'every shown platform row has its trend line (got ' + polys.length + ')');
   var upM = /<svg class="baspark up"[^>]*><polyline points="([^"]*)"/.exec(s);
   chk(!!upM, 'a rising platform has a trend line marked up');
-  if (upM) { var ys = upM[1].split(' ').map(function (p) { return parseFloat(p.split(',')[1]); }); chk(ys.length === 3 && ys[0] > ys[ys.length - 1], 'the rising line goes up on screen (first y ' + ys[0] + ' below last y ' + ys[ys.length - 1] + ')'); }
+  if (upM) { var ys = upM[1].split(' ').map(function (p) { return parseFloat(p.split(',')[1]); }); chk(ys.length === 4 && ys[0] > ys[ys.length - 1], 'the rising line goes up on screen (first y ' + ys[0] + ' below last y ' + ys[ys.length - 1] + ')'); }
   var flatM = /<svg class="baspark flat"[^>]*><polyline points="([^"]*)"/.exec(s);
   chk(!!flatM, 'a flat platform has a trend line marked flat');
   if (flatM) { var fy = flatM[1].split(' ').map(function (p) { return parseFloat(p.split(',')[1]); }); chk(fy.every(function (y) { return y === 12; }), 'a flat number draws a level line, not a broken one'); }
@@ -133,6 +143,7 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   /* layout: 4-digit values at 360, 375, 390 and desktop - values stay on one line, nothing overflows (Sherif's wrap FAIL) */
   hist = JSON.stringify({ version: 1, days: [
     { date: '2026-11-30', counts: { 'youtube.subscribers': 1234, 'facebook.followers': 33, 'tiktok.followers': 2 } },
+    { date: '2026-12-01', counts: { 'youtube.subscribers': 2400, 'facebook.followers': 33, 'tiktok.followers': 2 } },
     { date: '2026-12-03', counts: { 'youtube.subscribers': 5678, 'facebook.followers': 33, 'tiktok.followers': 2 } }
   ] });
   var DP3 = 9800 + Math.floor(Math.random() * 200), prof3 = fs.mkdtempSync('/tmp/baw-');
@@ -154,13 +165,14 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
       var w = widths[wi];
       await send3('Emulation.setDeviceMetricsOverride', { width: w, height: 844, deviceScaleFactor: 1, mobile: w < 500 });
       await new Promise(function (r) { setTimeout(r, 400); });
-      var mm = await ev3("(function(){var out={iw:window.innerWidth,rows:0,wrap:0,over:0,nameW:1e9,sparkW:1e9,ov:0};document.querySelectorAll('.ba .balist li').forEach(function(li){var v=li.querySelector('.bavals');if(!v){return;}out.rows++;var lh=parseFloat(getComputedStyle(v).lineHeight)||20;if(v.offsetHeight>lh*1.6){out.wrap++;}var nm=li.querySelector('.baname');if(nm&&nm.offsetWidth<out.nameW){out.nameW=nm.offsetWidth;}var sp=li.querySelector('.basparrow');if(sp&&sp.offsetWidth<out.sparkW){out.sparkW=sp.offsetWidth;}if(li.scrollWidth>li.clientWidth+2){out.over++;}var sp2=li.querySelector('.basparrow svg')||li.querySelector('.basparrow');var dt=li.querySelector('.badates');if(sp2&&dt){var r1=sp2.getBoundingClientRect(),r2=dt.getBoundingClientRect();if(r1.left<r2.right&&r2.left<r1.right&&r1.top<r2.bottom&&r2.top<r1.bottom){out.ov++;}}});if(document.documentElement.scrollWidth>window.innerWidth+2){out.over+=100;}return out;})()");
+      var mm = await ev3("(function(){var out={iw:window.innerWidth,rows:0,wrap:0,over:0,nameW:1e9,sparkW:1e9,ov:0,hasJump:0,wrappedJump:0};document.querySelectorAll('.ba .balist li').forEach(function(li){var v=li.querySelector('.bavals');if(!v){return;}out.rows++;var lh=parseFloat(getComputedStyle(v).lineHeight)||20;if(v.offsetHeight>lh*1.6){out.wrap++;}var nm=li.querySelector('.baname');if(nm&&nm.offsetWidth<out.nameW){out.nameW=nm.offsetWidth;}var sp=li.querySelector('.basparrow');if(sp&&sp.offsetWidth<out.sparkW){out.sparkW=sp.offsetWidth;}if(li.scrollWidth>li.clientWidth+2){out.over++;}var sp2=li.querySelector('.basparrow svg')||li.querySelector('.basparrow');var dt=li.querySelector('.badates');if(sp2&&dt){var r1=sp2.getBoundingClientRect(),r2=dt.getBoundingClientRect();if(r1.left<r2.right&&r2.left<r1.right&&r1.top<r2.bottom&&r2.top<r1.bottom){out.ov++;}}});var bj=document.querySelector('.ba .bajday');if(bj){out.hasJump=1;var bl=parseFloat(getComputedStyle(bj).lineHeight)||20;if(bj.offsetHeight>bl*1.6){out.wrappedJump=1;}}if(document.documentElement.scrollWidth>window.innerWidth+2){out.over+=100;}return out;})()");
       chk(mm && mm.iw === w, 'the layout case really renders at ' + w + 'px (window.innerWidth = ' + (mm && mm.iw) + ', no fixed-width iframe)');
       chk(mm && mm.rows >= 3 && mm.wrap === 0, 'at ' + w + 'px with 4-digit values every value stays on one line (wrapped rows: ' + (mm && mm.wrap) + ')');
       chk(mm && mm.over === 0, 'at ' + w + 'px with 4-digit values no row and no page overflows horizontally (overflow count: ' + (mm && mm.over) + ')');
       chk(mm && mm.rows >= 3 && mm.nameW >= 40, 'at ' + w + 'px with 4-digit values the platform name stays readable, not truncated to a letter (narrowest name: ' + (mm && mm.nameW) + 'px)');
       chk(mm && mm.rows >= 3 && mm.sparkW > 0, 'at ' + w + 'px with 4-digit values the trend line stays visible (narrowest: ' + (mm && mm.sparkW) + 'px)');
       chk(mm && mm.ov === 0, 'at ' + w + 'px the days line (badge + dates) never overlaps the trend line (overlapping rows: ' + (mm && mm.ov) + ')');
+      chk(mm && mm.hasJump === 1 && mm.wrappedJump === 0, 'at ' + w + 'px the daily-jump line renders and its date never splits across lines (wrapped: ' + (mm && mm.wrappedJump) + ')');
     }
     kill3();
   } catch (e4) { kill3(); chk(false, 'the 4-digit layout case ran (' + e4.message + ')'); }
@@ -178,6 +190,7 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   var bMix = s4.match(/class="babest"/g) || [];
   var liMix = (s4.match(/<li[ >][\s\S]*?<\/li>/g) || []).filter(function (x) { return x.indexOf('يوتيوب') >= 0; })[0] || '';
   chk(bMix.length === 1 && liMix.indexOf('babest') >= 0, 'with +10 and -4 only the rising platform wears the badge');
+  chk(s4.indexOf('bajump') < 0, 'a gain spread over a 3-day gap is not a daily jump, so the daily-jump line stays out (the wording would lie)');
   /* everything down: the total is negative, marked down */
   hist = JSON.stringify({ version: 1, days: [
     { date: '2026-11-30', counts: { 'youtube.subscribers': 110, 'facebook.followers': 46, 'tiktok.followers': 2 } },
@@ -188,6 +201,16 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   chk(!!tD && tD[0].indexOf('badelta down') >= 0 && tD[0].indexOf('>-12<') >= 0, 'with -10 and -2 the total is -12 marked down (got: ' + (tD && tD[0].replace(/<[^>]*>/g, '|')) + ')');
   chk(!!tD && /<span class="badelta down" dir="ltr">-\d/.test(tD[0]), 'the negative total chip is dir="ltr" and starts with its minus');
   chk(s5.indexOf('babest') < 0, 'when every platform falls there is no top mover and no badge');
+  chk(s5.indexOf('bajump') < 0, 'when every platform falls there is no daily-jump line');
+  /* back-to-back falling days, no gain anywhere: no daily-jump line (a fall is never a قفزة) */
+  hist = JSON.stringify({ version: 1, days: [
+    { date: '2026-11-30', counts: { 'youtube.subscribers': 50, 'facebook.followers': 33, 'tiktok.followers': 2 } },
+    { date: '2026-12-01', counts: { 'youtube.subscribers': 45, 'facebook.followers': 33, 'tiktok.followers': 2 } }
+  ] });
+  var dom6 = await dump(U), s6 = sec(dom6);
+  var tB = /<p class="batotal">[\s\S]*?<\/p>/.exec(s6);
+  chk(!!tB && tB[0].indexOf('badelta down') >= 0 && tB[0].indexOf('>-5<') >= 0, 'a back-to-back fall nets into the total as -5 marked down');
+  chk(s6.indexOf('bajump') < 0, 'a back-to-back fall with no gain anywhere shows no daily-jump line (never "+-5")');
   /* every platform flat: the total line still renders, with a muted 0 (honest "nothing moved"), not hidden */
   hist = JSON.stringify({ version: 1, days: [
     { date: '2026-11-30', counts: { 'youtube.subscribers': 45, 'facebook.followers': 33, 'tiktok.followers': 2 } },
@@ -199,6 +222,7 @@ function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; }
   chk(!!tF && tF[0].indexOf('badelta flat') >= 0 && tF[0].indexOf('>0<') >= 0, 'the flat total shows a muted 0, not a hidden line');
   chk(!!tF && /<span class="badelta[^"]*" dir="ltr">/.test(tF[0]), 'the flat total chip keeps dir="ltr"');
   chk(s3.indexOf('babest') < 0, 'when every platform is flat there is no top mover and no badge');
+  chk(s3.indexOf('bajump') < 0, 'when nothing moves there is no daily-jump line');
   hist = null; /* no history.json at all: the section hides, the app still renders */
   var dom2 = await dump(U), s2 = sec(dom2);
   chk(dom2.indexOf('مجموع المتابعين') >= 0, 'the app still renders without history.json');
