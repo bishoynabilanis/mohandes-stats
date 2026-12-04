@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-04T10:47:15.601Z",
+ "updated_at": "2026-12-04T11:07:15.696Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:47:15.601Z"
+     "read_at": "2026-12-04T11:07:15.696Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 725,
+     "value": 726,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:47:15.601Z",
+     "read_at": "2026-12-04T11:07:15.696Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -203,7 +203,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 227
+       "value": 228
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T10:47:15.601Z",
+   "read_at": "2026-12-04T11:07:15.696Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:47:15.601Z"
+     "read_at": "2026-12-04T11:07:15.696Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T10:47:15.601Z",
+   "read_at": "2026-12-04T11:07:15.696Z",
    "state": "ok"
   },
   {
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:47:15.601Z"
+     "read_at": "2026-12-04T11:07:15.696Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 9,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:47:15.601Z"
+     "read_at": "2026-12-04T11:07:15.696Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:47:15.601Z"
+     "read_at": "2026-12-04T11:07:15.696Z"
     }
    ],
-   "read_at": "2026-12-04T10:47:15.601Z",
+   "read_at": "2026-12-04T11:07:15.696Z",
    "state": "ok"
   },
   {
@@ -618,7 +618,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:47:15.601Z"
+     "read_at": "2026-12-04T11:07:15.696Z"
     },
     {
      "key": "following",
@@ -750,7 +750,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T10:47:15.601Z",
+   "read_at": "2026-12-04T11:07:15.696Z",
    "state": "partial"
   },
   {
@@ -763,7 +763,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:47:15.601Z"
+     "read_at": "2026-12-04T11:07:15.696Z"
     },
     {
      "key": "views_today",
@@ -1030,7 +1030,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-04T10:47:15.601Z",
+   "read_at": "2026-12-04T11:07:15.696Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1092,7 +1092,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:47:15.601Z"
+     "read_at": "2026-12-04T11:07:15.696Z"
     },
     {
      "key": "videos",
@@ -1130,14 +1130,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 548,
+     "value": 550,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-04T10:47:15.601Z",
+     "read_at": "2026-12-04T11:07:15.696Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Tech Futures Fall on Report OpenAI Is Missing Growth Targets #Shorts",
+     "url": "https://www.youtube.com/shorts/8Oja_uCTn2U",
+     "date": "2026-12-04T10:50:02+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 6
+      }
+     ]
+    },
     {
      "title": "Oil Slips Again as Ship Attacks Continue Around Hormuz #Shorts",
      "url": "https://www.youtube.com/shorts/h6JQwMrAQmk",
@@ -1305,21 +1317,9 @@
        "value": 270
       }
      ]
-    },
-    {
-     "title": "Trump Says Turkey Will Get F-35s After Giving Up Russian S-400s | December 2, 2026",
-     "url": "https://www.youtube.com/shorts/LquiGYhf5qY",
-     "date": "2026-12-02T10:33:41+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 4
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-04T10:47:15.601Z",
+   "read_at": "2026-12-04T11:07:15.696Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
