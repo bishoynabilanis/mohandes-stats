@@ -1,4 +1,4 @@
-/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..16 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign, 20 shows the low/high on flat rows too, 21 takes the high from the last reading, 22 takes the low from the last reading)
+/* Before/after (قبل وبعد) home section from history.json: per-platform first-vs-latest public follower reading with the signed change; a platform with readings on one day only is skipped; with no history.json the section hides and the app still renders. The 360/375/390/1280 layout case drives the page directly (no fixed-width iframe) and proves each width via window.innerWidth. Run: node tests/beforeafter-test.js   (BA_BAD=1..16 must FAIL; 7 removes both wrap guards, 8 removes the under-400px tightening, 9 hides the still-collecting rows, 10 rewords the still-collecting sentence, 11 flips the total-change sum, 12 hides the total line when every platform is flat, 13 sums absolute values, 14 badges the wrong rows, 15 lets the days line overflow into the trend line, 16 picks the smallest daily gain for the daily-jump line, 17 lets the daily-jump date split across lines, 18 lets a back-to-back fall render as a "+-5" gain, 19 flips the card-delta sign, 20 shows the low/high on flat rows too, 21 takes the high from the last reading, 22 takes the low from the last reading, 23 counts rows instead of days in the readings counter)
    Same real-render approach as render-test.js: the app runs in a 390px iframe in headless Chrome with fixture data.json/history.json; the page HTML is read back after it ran. */
 'use strict';
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -27,6 +27,7 @@ function readApp(f) {
     if (bad === '20') { s = s.replace('(mn2 !== mx2)', 'true'); } /* flat rows get a redundant low/high */
     if (bad === '21') { s = s.replace('mx2 = Math.max.apply(null, r.pts)', 'mx2 = r.last.v'); } /* the high comes from the last reading, the mid-period peak vanishes (Sherif's survivor) */
     if (bad === '22') { s = s.replace('mn2 = Math.min.apply(null, r.pts)', 'mn2 = r.last.v'); } /* the low comes from the last reading, the mid-period dip vanishes */
+    if (bad === '23') { s = s.replace('fmt(hist.days.length)', 'fmt(rows.length)'); } /* the readings counter counts platform rows instead of days */
   }
   return s;
 }
@@ -80,6 +81,10 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
   var dom = await dump(U), s = sec(dom);
   chk(s.length > 100, 'the before/after section renders');
   chk(s.indexOf('قبل وبعد') >= 0, 'the section is titled قبل وبعد');
+  var mM = /<p class="bameta">[\s\S]*?<\/p>/.exec(s);
+  chk(!!mM, 'the section says how many daily readings it holds');
+  chk(!!mM && mM[0].indexOf('القراءات اليومية المتسجّلة: 4') >= 0, 'the readings count is the number of days in history (4 in the fixture), not the platform rows (3)');
+  chk(!!mM && mM[0].indexOf('آخرها 3 ديسمبر') >= 0, 'the meta line names the latest reading day');
   chk(s.indexOf('39 → 45') >= 0 && s.indexOf('+6') >= 0, 'youtube row shows 39 → 45 with +6');
   chk(s.indexOf('badelta up') >= 0, 'a gain is marked up (green)');
   chk(s.indexOf('2 → 3') >= 0 && s.indexOf('+1') >= 0, 'tiktok row shows 2 → 3 with +1');
@@ -209,6 +214,7 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
   var dom4 = await dump(U), s4 = sec(dom4);
   var tX = /<p class="batotal">[\s\S]*?<\/p>/.exec(s4);
   chk(!!tX && tX[0].indexOf('badelta up') >= 0 && tX[0].indexOf('>+6<') >= 0, 'with +10 and -4 the total nets to +6 marked up (got: ' + (tX && tX[0].replace(/<[^>]*>/g, '|')) + ')');
+  chk(s4.indexOf('المتسجّلة: 2') >= 0 && s4.indexOf('آخرها 3 ديسمبر') >= 0, 'the readings counter follows the fixture window (2 days, last 3 ديسمبر)');
   var fM = /<span class="badelta down" dir="ltr">([^<]*)<\/span>/.exec(s4);
   chk(!!fM && fM[1] === '-4', 'a falling platform shows its loss as -4 with class down and dir="ltr" (got: ' + (fM && fM[1]) + ')');
   chk(!!fM && /^-\d/.test(fM[1] || ''), 'the loss chip starts with its minus sign, same as the gain chips start with + (Saif: sign stays put in RTL)');
