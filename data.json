@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-05T05:47:15.324Z",
+ "updated_at": "2026-12-05T06:07:14.477Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T05:47:15.324Z"
+     "read_at": "2026-12-05T06:07:14.477Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 872,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T05:47:15.324Z",
+     "read_at": "2026-12-05T06:07:14.477Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-05T05:47:15.324Z",
+   "read_at": "2026-12-05T06:07:14.477Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T05:47:15.324Z"
+     "read_at": "2026-12-05T06:07:14.477Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-05T05:47:15.324Z",
+   "read_at": "2026-12-05T06:07:14.477Z",
    "state": "ok"
   },
   {
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T05:47:15.324Z"
+     "read_at": "2026-12-05T06:07:14.477Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 9,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T05:47:15.324Z"
+     "read_at": "2026-12-05T06:07:14.477Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T05:47:15.324Z"
+     "read_at": "2026-12-05T06:07:14.477Z"
     }
    ],
-   "read_at": "2026-12-05T05:47:15.324Z",
+   "read_at": "2026-12-05T06:07:14.477Z",
    "state": "ok"
   },
   {
@@ -618,7 +618,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T05:47:15.324Z"
+     "read_at": "2026-12-05T06:07:14.477Z"
     },
     {
      "key": "following",
@@ -750,7 +750,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-05T05:47:15.324Z",
+   "read_at": "2026-12-05T06:07:14.477Z",
    "state": "partial"
   },
   {
@@ -763,7 +763,7 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T05:47:15.324Z"
+     "read_at": "2026-12-05T06:07:14.477Z"
     },
     {
      "key": "views_today",
@@ -1030,7 +1030,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-05T05:47:15.324Z",
+   "read_at": "2026-12-05T06:07:14.477Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1092,7 +1092,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T05:47:15.324Z"
+     "read_at": "2026-12-05T06:07:14.477Z"
     },
     {
      "key": "videos",
@@ -1130,14 +1130,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 284,
+     "value": 279,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T05:47:15.324Z",
+     "read_at": "2026-12-05T06:07:14.477Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Nvidia Confirms It Will Miss Its 10-Q Deadline #Shorts",
+     "url": "https://www.youtube.com/shorts/_2BnxIMpNN0",
+     "date": "2026-12-05T06:00:01+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Bill Gates Tells Congress: Make AI Your Highest Priority #Shorts",
      "url": "https://www.youtube.com/shorts/ZbEEigJFWQg",
@@ -1305,21 +1317,9 @@
        "value": 13
       }
      ]
-    },
-    {
-     "title": "Nvidia Lawyer Contradicts CEO Huang, Lawmakers Say #Shorts",
-     "url": "https://www.youtube.com/shorts/Xp_4nagxoEY",
-     "date": "2026-12-03T09:00:02+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 5
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-05T05:47:15.324Z",
+   "read_at": "2026-12-05T06:07:14.477Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
