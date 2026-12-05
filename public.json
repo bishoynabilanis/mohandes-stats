@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-05T10:47:13.885Z",
+ "updated_at": "2026-12-05T11:07:15.532Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T10:47:13.885Z"
+     "read_at": "2026-12-05T11:07:15.532Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 803,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T10:47:13.885Z",
+     "read_at": "2026-12-05T11:07:15.532Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-05T10:47:13.885Z",
+   "read_at": "2026-12-05T11:07:15.532Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T10:47:13.885Z"
+     "read_at": "2026-12-05T11:07:15.532Z"
     }
    ],
-   "read_at": "2026-12-05T10:47:13.885Z",
+   "read_at": "2026-12-05T11:07:15.532Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T10:47:13.885Z"
+     "read_at": "2026-12-05T11:07:15.532Z"
     },
     {
      "key": "videos",
@@ -309,18 +309,18 @@
      "value": 10,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T10:47:13.885Z"
+     "read_at": "2026-12-05T11:07:15.532Z"
     },
     {
      "key": "likes_total",
      "label": "إعجابات",
-     "value": 2,
+     "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T10:47:13.885Z"
+     "read_at": "2026-12-05T11:07:15.532Z"
     }
    ],
-   "read_at": "2026-12-05T10:47:13.885Z",
+   "read_at": "2026-12-05T11:07:15.532Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T10:47:13.885Z"
+     "read_at": "2026-12-05T11:07:15.532Z"
     }
    ],
-   "read_at": "2026-12-05T10:47:13.885Z",
+   "read_at": "2026-12-05T11:07:15.532Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T10:47:13.885Z"
+     "read_at": "2026-12-05T11:07:15.532Z"
     }
    ],
-   "read_at": "2026-12-05T10:47:13.885Z",
+   "read_at": "2026-12-05T11:07:15.532Z",
    "state": "ok"
   },
   {
@@ -371,7 +371,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T10:47:13.885Z"
+     "read_at": "2026-12-05T11:07:15.532Z"
     },
     {
      "key": "views_last_15_videos",
@@ -379,11 +379,23 @@
      "value": 275,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T10:47:13.885Z",
+     "read_at": "2026-12-05T11:07:15.532Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Trend Radar AI Weekly: This Week's Top Stories",
+     "url": "https://www.youtube.com/watch?v=gxXciCCJl0g",
+     "date": "2026-12-05T11:00:02+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
     {
      "title": "TSMC Says Arizona Investment Is Still $265B, Not $365B #Shorts",
      "url": "https://www.youtube.com/shorts/2XlBHLpc7t4",
@@ -551,21 +563,9 @@
        "value": 5
       }
      ]
-    },
-    {
-     "title": "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 65 #Shorts",
-     "url": "https://www.youtube.com/shorts/UCr7S8cknGA",
-     "date": "2026-12-03T13:30:03+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 1
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-05T10:47:13.885Z",
+   "read_at": "2026-12-05T11:07:15.532Z",
    "state": "ok"
   }
  ]
