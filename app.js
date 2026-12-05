@@ -115,7 +115,8 @@
       h('div', { class: 'sttx' }, [
         h('h2', { text: 'سلسلة النشر' }),
         h('p', { class: 'stn', text: n }),
-        h('p', { class: 'stb', text: b })
+        h('p', { class: 'stb', text: b }),
+        h('p', { class: 'stb', text: 'بيعدّ النشر على كل المنصات اللي التطبيق بيتابعها، مش منصة واحدة بس.' })
       ])
     ]);
   }
