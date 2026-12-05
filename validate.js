@@ -66,5 +66,46 @@
     if (!best) { return null; }
     return { title: best.title, date: best.date, days: Math.max(0, Math.floor((now - bt) / 86400000)) };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo }; }
+
+  /* سلسلة النشر: consecutive Dubai calendar days with at least one dated item on any platform, plus the longest
+     run inside the visible window. Items hold only the newest handful per platform, so a run that reaches the
+     oldest visible day is a floor, not the real length - the card must say so (capped / bestCapped). An item
+     dated in the future is skipped: it would create a phantom publish day. No dated items at all = null, so the
+     card stays hidden. */
+  function streak(platforms, now) {
+    if (!Array.isArray(platforms)) { return null; }
+    var fmt;
+    try { fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit' }); } catch (e) { return null; }
+    function dday(t) { return fmt.format(new Date(t)); }
+    function dayBefore(d) { return dday(Date.parse(d + 'T00:00:00Z') - 86400000); }
+    var days = {}, oldest = null, latest = null;
+    platforms.forEach(function (p) {
+      ((p && p.items) || []).forEach(function (it) {
+        if (!it || !isTime(it.date)) { return; }
+        var t = Date.parse(it.date);
+        if (t > now) { return; }
+        var d = dday(t);
+        days[d] = 1;
+        if (oldest === null || d < oldest) { oldest = d; }
+        if (latest === null || d > latest) { latest = d; }
+      });
+    });
+    if (oldest === null) { return null; }
+    var today = dday(now), start = null;
+    if (days[today]) { start = today; } else if (days[dayBefore(today)]) { start = dayBefore(today); }
+    var current = 0, capped = false;
+    if (start) {
+      var d1 = start, firstDay = start;
+      while (days[d1]) { current++; firstDay = d1; d1 = dayBefore(d1); }
+      capped = firstDay === oldest;
+    }
+    var sorted = Object.keys(days).sort(), best = 0, bestCapped = false, run = 1, runStart = sorted[0], bestStart = sorted[0];
+    for (var i = 1; i < sorted.length; i++) {
+      if (dayBefore(sorted[i]) === sorted[i - 1]) { run++; } else { if (run > best) { best = run; bestStart = runStart; } run = 1; runStart = sorted[i]; }
+    }
+    if (run > best) { best = run; bestStart = runStart; }
+    bestCapped = bestStart === oldest;
+    return { current: current, best: best, capped: capped, bestCapped: bestCapped, oldest: oldest, latest: latest };
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak }; }
 })(typeof self !== 'undefined' ? self : this);

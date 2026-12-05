@@ -148,6 +148,15 @@ a.card:active { background: var(--card2); }
 .lastvid h2 { margin: 0; font-size: 1rem; font-weight: 800; }
 .lastvid .lvt { margin: 2px 0 0; font-size: 14px; }
 .lastvid .lvw { margin: 2px 0 0; font-size: 14px; color: var(--mut); }
+.streakcard { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; margin: 10px 0 0; }
+.streakcard .stic { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; flex: none; background: var(--card2); color: var(--ok); }
+.streakcard .stic svg { width: 22px; height: 22px; }
+.streakcard.gap { border-color: rgba(251,191,36,.7); }
+.streakcard.gap .stic { color: var(--wait); }
+.streakcard .sttx { min-width: 0; flex: 1; }
+.streakcard h2 { margin: 0; font-size: 1rem; font-weight: 800; }
+.streakcard .stn { margin: 2px 0 0; font-size: 14px; }
+.streakcard .stb { margin: 2px 0 0; font-size: 14px; color: var(--mut); }
 
 .goal { margin-top: 10px; }
 .gtxt { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: 14px; color: var(--mut); }
