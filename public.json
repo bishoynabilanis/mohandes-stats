@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-05T09:27:16.595Z",
+ "updated_at": "2026-12-05T09:47:16.042Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T09:27:16.595Z"
+     "read_at": "2026-12-05T09:47:16.042Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 876,
+     "value": 879,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T09:27:16.595Z",
+     "read_at": "2026-12-05T09:47:16.042Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -145,7 +145,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 76
+       "value": 79
       },
       {
        "label": "إعجابات",
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-05T09:27:16.595Z",
+   "read_at": "2026-12-05T09:47:16.042Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T09:27:16.595Z"
+     "read_at": "2026-12-05T09:47:16.042Z"
     }
    ],
-   "read_at": "2026-12-05T09:27:16.595Z",
+   "read_at": "2026-12-05T09:47:16.042Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T09:27:16.595Z"
+     "read_at": "2026-12-05T09:47:16.042Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 9,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T09:27:16.595Z"
+     "read_at": "2026-12-05T09:47:16.042Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T09:27:16.595Z"
+     "read_at": "2026-12-05T09:47:16.042Z"
     }
    ],
-   "read_at": "2026-12-05T09:27:16.595Z",
+   "read_at": "2026-12-05T09:47:16.042Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T09:27:16.595Z"
+     "read_at": "2026-12-05T09:47:16.042Z"
     }
    ],
-   "read_at": "2026-12-05T09:27:16.595Z",
+   "read_at": "2026-12-05T09:47:16.042Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T09:27:16.595Z"
+     "read_at": "2026-12-05T09:47:16.042Z"
     }
    ],
-   "read_at": "2026-12-05T09:27:16.595Z",
+   "read_at": "2026-12-05T09:47:16.042Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T09:27:16.595Z"
+     "read_at": "2026-12-05T09:47:16.042Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 275,
+     "value": 273,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-05T09:27:16.595Z",
+     "read_at": "2026-12-05T09:47:16.042Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "TSMC Says Arizona Investment Is Still $265B, Not $365B #Shorts",
+     "url": "https://www.youtube.com/shorts/2XlBHLpc7t4",
+     "date": "2026-12-05T09:30:01+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 2
+      }
+     ]
+    },
     {
      "title": "YouTube Cuts AI-Generated Music From Subscription Payouts #Shorts",
      "url": "https://www.youtube.com/shorts/JZnn7DIwfro",
@@ -404,7 +416,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 7
+       "value": 6
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 1
       }
      ]
-    },
-    {
-     "title": "UAE Quits US-Led Sudan Peace Group #Shorts",
-     "url": "https://www.youtube.com/shorts/pZ6AI2auOYU",
-     "date": "2026-12-03T12:00:02+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 3
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-05T09:27:16.595Z",
+   "read_at": "2026-12-05T09:47:16.042Z",
    "state": "ok"
   }
  ]
