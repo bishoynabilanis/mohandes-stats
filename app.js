@@ -16,7 +16,8 @@
     net: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9 9 0 0 1 12 0M9 16a4.5 4.5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
     go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor"/></svg>',
-    bulb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.6.5-1 1.1-1 2.1h-5c0-1-.4-1.6-1-2.1A6 6 0 0 1 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+    bulb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.6.5-1 1.1-1 2.1h-5c0-1-.4-1.6-1-2.1A6 6 0 0 1 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
   var state = { data: null, hist: null, from: 'none', error: '', loading: false };
   var $main = document.getElementById('main'), $strip = document.getElementById('strip'), $title = document.getElementById('title'), $back = document.getElementById('back'), $refresh = document.getElementById('refresh');
@@ -90,6 +91,34 @@
       h('p', { class: 'lvw', text: when + ' · ' + day(lv.date) })
     ]);
     return h('section', { class: 'lastvid' + (nudge ? ' nudge' : '') }, [h('span', { class: 'lvic', html: nudge ? ICON.bulb : ICON.play }), tx]);
+  }
+
+
+  /* سلسلة النشر: small home card under the latest-video card. All counting lives in StatsValidate.streak; here
+     we only phrase it. A run reaching the oldest visible day gets "على الأقل" - the items hold only the newest
+     handful per platform, so a longer claim would be invented. A broken streak shows as a quiet amber state with
+     the real last publish day; it is measured, never guessed. Nothing dated anywhere = no card. */
+  function streakEl(d, now) {
+    var s = window.StatsValidate.streak(d.platforms, now);
+    if (!s) { return null; }
+    var gap = s.current === 0;
+    var n;
+    if (gap) {
+      n = 'آخر يوم فيه نشر: ' + day(s.latest + 'T12:00:00+04:00');
+    } else {
+      n = 'بتنشر كل يوم من ' + plural(s.current, 'يوم واحد', 'يومين', 'أيام', 'يوم') + (s.capped ? ' على الأقل' : '');
+    }
+    var b = 'أطول سلسلة في الفترة دي: ' + plural(s.best, 'يوم واحد', 'يومين', 'أيام', 'يوم') + (s.bestCapped ? ' على الأقل' : '');
+    if (s.capped || s.bestCapped) { b += ' - «على الأقل» لأن الحسبة من أحدث المنشورات المتسجّلة بس'; }
+    return h('section', { class: 'streakcard' + (gap ? ' gap' : '') }, [
+      h('span', { class: 'stic', html: ICON.cal }),
+      h('div', { class: 'sttx' }, [
+        h('h2', { text: 'سلسلة النشر' }),
+        h('p', { class: 'stn', text: n }),
+        h('p', { class: 'stb', text: b }),
+        h('p', { class: 'stb', text: 'بيعدّ النشر على كل المنصات اللي التطبيق بيتابعها، مش منصة واحدة بس.' })
+      ])
+    ]);
   }
 
   /* قبل وبعد: the daily public reads in history.json, first against latest, per platform. A platform needs readings on two different days to say anything; with no usable history the section hides completely. The numbers come only from history.json (public reads), never from the owner-side data.json. */
@@ -227,6 +256,7 @@
     hero.appendChild(ul);
     frag.appendChild(hero);
     var lve = lastVidEl(d, now); if (lve) { frag.appendChild(lve); }
+    var ste = streakEl(d, now); if (ste) { frag.appendChild(ste); }
     frag.appendChild(h('h2', { class: 'sec', text: 'المنصات' }));
     var grid = h('div', { class: 'grid' });
     d.platforms.forEach(function (p) {
