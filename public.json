@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-06T19:27:18.436Z",
+ "updated_at": "2026-12-06T19:47:15.744Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,28 +12,28 @@
      "value": 45,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-06T19:27:18.436Z"
+     "read_at": "2026-12-06T19:47:15.744Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 887,
+     "value": 904,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-06T19:27:18.436Z",
+     "read_at": "2026-12-06T19:47:15.744Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
    "items": [
     {
-     "title": "ماكينة القهوة بطيئة والقهوة خفيفة؟ ممكن تكون الأسباب دي #Shorts",
+     "title": "ماكينة القهوة بطيئة والقهوة خفيفة؟ راجع الجير وإعداد القوة",
      "url": "https://www.youtube.com/shorts/MXeZIluB-Xw",
      "date": "2026-12-06T10:15:58+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 27
+       "value": 41
       },
       {
        "label": "إعجابات",
@@ -42,14 +42,14 @@
      ]
     },
     {
-     "title": "جهاز الأرز بيحرّق الأرز من تحت؟ ممكن تكون الأسباب دي #Shorts",
+     "title": "جهاز الأرز بيحرّق الأرز من تحت؟ المشكلة في نوع الأرز والمية",
      "url": "https://www.youtube.com/shorts/UV_Z81bWdl4",
      "date": "2026-12-05T10:21:46+00:00",
      "kind": "فيديو",
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 32
+       "value": 35
       },
       {
        "label": "إعجابات",
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-06T19:27:18.436Z",
+   "read_at": "2026-12-06T19:47:15.744Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-06T19:27:18.436Z"
+     "read_at": "2026-12-06T19:47:15.744Z"
     }
    ],
-   "read_at": "2026-12-06T19:27:18.436Z",
+   "read_at": "2026-12-06T19:47:15.744Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-06T19:27:18.436Z"
+     "read_at": "2026-12-06T19:47:15.744Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 11,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-06T19:27:18.436Z"
+     "read_at": "2026-12-06T19:47:15.744Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-06T19:27:18.436Z"
+     "read_at": "2026-12-06T19:47:15.744Z"
     }
    ],
-   "read_at": "2026-12-06T19:27:18.436Z",
+   "read_at": "2026-12-06T19:47:15.744Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-06T19:27:18.436Z"
+     "read_at": "2026-12-06T19:47:15.744Z"
     }
    ],
-   "read_at": "2026-12-06T19:27:18.436Z",
+   "read_at": "2026-12-06T19:47:15.744Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-06T19:27:18.436Z"
+     "read_at": "2026-12-06T19:47:15.744Z"
     }
    ],
-   "read_at": "2026-12-06T19:27:18.436Z",
+   "read_at": "2026-12-06T19:47:15.744Z",
    "state": "ok"
   },
   {
@@ -371,21 +371,21 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-06T19:27:18.436Z"
+     "read_at": "2026-12-06T19:47:15.744Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 359,
+     "value": 360,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-06T19:27:18.436Z",
+     "read_at": "2026-12-06T19:47:15.744Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
     {
-     "title": "Trend Radar AI Weekly: This Week's Top Stories",
+     "title": "Hormuz, OpenAI, Nvidia: The 7 Stories That Moved This Week",
      "url": "https://www.youtube.com/watch?v=gxXciCCJl0g",
      "date": "2026-12-05T11:00:02+00:00",
      "kind": "فيديو",
@@ -416,7 +416,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 19
+       "value": 20
       }
      ]
     },
@@ -565,7 +565,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-06T19:27:18.436Z",
+   "read_at": "2026-12-06T19:47:15.744Z",
    "state": "ok"
   }
  ]
