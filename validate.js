@@ -53,6 +53,28 @@
     }
     return null;
   }
+  /* رحلة المشتركين: when each follower milestone was FIRST seen in the daily public reads (history.json). A milestone already
+     passed on the very first reading has no known date: it is reported as "before" (one number, the highest), never given a made-up day.
+     Dates are the first day a reading showed the number, not the exact moment. Needs at least one valid reading, else null. */
+  function milestones(days, key) {
+    if (!Array.isArray(days)) { return null; }
+    var pts = [];
+    days.forEach(function (d) {
+      if (!d || typeof d.date !== 'string' || !d.counts) { return; }
+      var v = d.counts[key];
+      if (typeof v === 'number' && isFinite(v) && v >= 0 && Math.floor(v) === v) { pts.push({ date: d.date, v: v }); }
+    });
+    if (!pts.length) { return null; }
+    pts.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    var cur = pts[pts.length - 1].v, before = null, reached = [], i, j;
+    for (i = 0; i < MILES.length; i++) {
+      var m = MILES[i]; if (m > cur) { break; }
+      var at = -1; for (j = 0; j < pts.length; j++) { if (pts[j].v >= m) { at = j; break; } }
+      if (at === 0) { before = m; } else { reached.push({ m: m, date: pts[at].date }); }
+    }
+    var g = nextGoal(cur);
+    return { current: cur, start: pts[0].date, before: before, reached: reached, next: g ? g.next : null, left: g ? g.left : null };
+  }
   /* آخر فيديو كان امتى: the newest item that has a usable date, with whole days since it. Items with no date or a bad one are ignored;
      nothing dated at all = null, so the card stays hidden. A date in the future counts as today (0 days), never negative. */
   function lastVideo(items, now) {
@@ -118,5 +140,5 @@
     bestCapped = windowStart !== null && bestStart <= windowStart;
     return { current: current, best: best, capped: capped, bestCapped: bestCapped, oldest: oldest, latest: latest };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak }; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones }; }
 })(typeof self !== 'undefined' ? self : this);
