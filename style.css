@@ -164,3 +164,13 @@ a.card:active { background: var(--card2); }
 .gtxt .gleft { margin-inline-start: auto; color: var(--ink); font-weight: 700; }
 .gtrack { margin-top: 6px; height: 12px; border-radius: 99px; background: #0a1427; border: 1px solid var(--line); overflow: hidden; }
 .gfill { display: block; height: 100%; border-radius: 99px; background: var(--cyan); }
+
+.item .row span.vchip.hot { color: var(--wait); background: rgba(251,191,36,.12); border-radius: 999px; padding: 0 10px; }
+.milescard { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; margin: 10px 0 0; }
+.milescard h2 { margin: 0; font-size: 1rem; font-weight: 800; }
+.milescard .mhead { margin: 2px 0 8px; font-size: 14px; }
+.milescard .mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.milescard .mlist li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.milescard .mdot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; line-height: 1; border: 2px solid var(--line); color: var(--mut); }
+.milescard .done .mdot { border-color: var(--ok); color: var(--ok); }
+.milescard .mnote { margin: 8px 0 0; font-size: 14px; color: var(--mut); }

@@ -121,6 +121,26 @@
     ]);
   }
 
+  /* رحلة المشتركين: milestone timeline for YouTube subscribers from history.json (public reads only). Each reached milestone shows the first day a reading showed it;
+     milestones passed before the first reading are one honest line, never a made-up date. Hidden when there is no usable reading. */
+  function milesEl() {
+    if (!histOk(state.hist)) { return null; }
+    var s = window.StatsValidate.milestones(state.hist.days, 'youtube.subscribers');
+    if (!s) { return null; }
+    var ul = h('ul', { class: 'mlist' });
+    if (s.before !== null) { ul.appendChild(h('li', { class: 'done' }, [h('span', { class: 'mdot', 'aria-hidden': 'true', text: '✓' }), h('span', { text: fmt(s.before) + ' مشترك أو أكتر: قبل ما نبدأ نسجّل (من ' + day(s.start + 'T12:00:00+04:00') + ')' })])); }
+    s.reached.forEach(function (r) { ul.appendChild(h('li', { class: 'done' }, [h('span', { class: 'mdot', 'aria-hidden': 'true', text: '✓' }), h('span', { text: fmt(r.m) + ' مشترك: اتسجّل يوم ' + dayNb(r.date + 'T12:00:00+04:00') })])); });
+    if (s.next !== null) { ul.appendChild(h('li', { class: 'todo' }, [h('span', { class: 'mdot', 'aria-hidden': 'true', text: '○' }), h('span', { text: fmt(s.next) + ' مشترك: باقي ' + fmt(s.left) })])); }
+    var big = 1000;
+    var head = s.current >= big ? 'عدّيت الألف مشترك' : 'باقي ' + fmt(big - s.current) + ' على الألف مشترك';
+    return h('section', { class: 'milescard', 'aria-labelledby': 'mh' }, [
+      h('h2', { id: 'mh', text: 'رحلة المشتركين' }),
+      h('p', { class: 'mhead', text: 'دلوقتي ' + fmt(s.current) + ' مشترك على يوتيوب، ' + head }),
+      ul,
+      h('p', { class: 'mnote', text: 'التاريخ هو أول يوم قراءة عامة ظهر فيه الرقم، مش اللحظة بالظبط.' })
+    ]);
+  }
+
   /* قبل وبعد: the daily public reads in history.json, first against latest, per platform. A platform needs readings on two different days to say anything; with no usable history the section hides completely. The numbers come only from history.json (public reads), never from the owner-side data.json. */
   function histOk(hj) { return hj && hj.version === 1 && Array.isArray(hj.days) && hj.days.every(function (d) { return d && typeof d.date === 'string' && d.counts && typeof d.counts === 'object'; }); }
   /* خط الترند: صورة مصغّرة من نفس نقط التاريخ (أقدم نقطة شمال، أحدث نقطة يمين). خط مستوي معناه الرقم ثابت بجد، مش إن الرسمة مكسورة. */
@@ -257,6 +277,7 @@
     frag.appendChild(hero);
     var lve = lastVidEl(d, now); if (lve) { frag.appendChild(lve); }
     var ste = streakEl(d, now); if (ste) { frag.appendChild(ste); }
+    var mce = milesEl(); if (mce) { frag.appendChild(mce); }
     frag.appendChild(h('h2', { class: 'sec', text: 'المنصات' }));
     var grid = h('div', { class: 'grid' });
     d.platforms.forEach(function (p) {
@@ -342,7 +363,7 @@
     }
     if (p.items && p.items.length) {
       frag.appendChild(h('h3', { class: 'sec', text: ITEMS_TITLE[p.id] || 'آخر المنشورات' }));
-      var vmed = viewMedian(p), ul = h('ul', { class: 'list' });
+      var vmed = viewMedian(p), vn = viewCount(p), ul = h('ul', { class: 'list' });
       p.items.forEach(function (it) {
         var li = h('li', { class: 'item' });
         li.appendChild(h('h4', { text: it.title, dir: 'auto' }));
@@ -351,6 +372,7 @@
         (it.metrics || []).forEach(function (m) { var s = h('span', { text: m.label }); s.appendChild(m.value === null ? h('b', { text: 'مستني' }) : h('b', { text: fmt(m.value) })); row.appendChild(s); });
         var vv = vmed === null ? null : itemViews(it);
         if (vv !== null && vv !== vmed) { row.appendChild(h('span', { class: 'vchip ' + (vv > vmed ? 'up' : 'dn'), text: vv > vmed ? 'فوق المتوسط' : 'تحت المتوسط' })); }
+        if (isHot(vv, vmed, vn)) { row.appendChild(h('span', { class: 'vchip hot', text: 'اتحرك أكتر من العادة' })); }
         li.appendChild(row);
         if (it.url) { li.appendChild(h('a', { class: 'open', href: it.url, rel: 'noopener', target: '_blank', text: 'افتح على المنصة' })); }
         ul.appendChild(li);
@@ -388,6 +410,10 @@
     if (a.length < 3) { return null; }
     a.sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
   }
+  /* اتحرك أكتر من العادة: a video with at least double the channel median. Needs 5+ videos with views (fewer and one video sets the bar), and real views above zero. */
+  var HOT_MIN_VIDEOS = 5, HOT_FACTOR = 2;
+  function viewCount(p) { var n = 0; (p.items || []).forEach(function (it) { if (itemViews(it) !== null) { n++; } }); return n; }
+  function isHot(vv, vmed, n) { return vv !== null && vmed !== null && n >= HOT_MIN_VIDEOS && vv > 0 && vv >= HOT_FACTOR * vmed; }
   function route() {
     var hash = location.hash || '#/', m = /^#\/p\/([a-z_]+)$/.exec(hash);
     $main.textContent = '';
