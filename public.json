@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-07T16:21:08.984Z",
+ "updated_at": "2026-12-07T16:27:15.130Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 46,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:21:08.984Z"
+     "read_at": "2026-12-07T16:27:15.130Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 893,
+     "value": 914,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:21:08.984Z",
+     "read_at": "2026-12-07T16:27:15.130Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -33,11 +33,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 24
       },
       {
        "label": "إعجابات",
-       "value": 0
+       "value": 1
       }
      ]
     },
@@ -49,7 +49,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 65
+       "value": 62
       },
       {
        "label": "إعجابات",
@@ -177,7 +177,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 122
+       "value": 123
       },
       {
        "label": "إعجابات",
@@ -257,7 +257,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 47
+       "value": 49
       },
       {
        "label": "إعجابات",
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T16:21:08.984Z",
+   "read_at": "2026-12-07T16:27:15.130Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:21:08.984Z"
+     "read_at": "2026-12-07T16:27:15.130Z"
     }
    ],
-   "read_at": "2026-12-07T16:21:08.984Z",
+   "read_at": "2026-12-07T16:27:15.130Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:21:08.984Z"
+     "read_at": "2026-12-07T16:27:15.130Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:21:08.984Z"
+     "read_at": "2026-12-07T16:27:15.130Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:21:08.984Z"
+     "read_at": "2026-12-07T16:27:15.130Z"
     }
    ],
-   "read_at": "2026-12-07T16:21:08.984Z",
+   "read_at": "2026-12-07T16:27:15.130Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:21:08.984Z"
+     "read_at": "2026-12-07T16:27:15.130Z"
     }
    ],
-   "read_at": "2026-12-07T16:21:08.984Z",
+   "read_at": "2026-12-07T16:27:15.130Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:07:15.807Z"
+     "read_at": "2026-12-07T16:27:15.130Z"
     }
    ],
-   "read_at": "2026-12-07T16:07:15.807Z",
+   "read_at": "2026-12-07T16:27:15.130Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:21:08.984Z"
+     "read_at": "2026-12-07T16:27:15.130Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 93,
+     "value": 72,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:21:08.984Z",
+     "read_at": "2026-12-07T16:27:15.130Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Verizon to Buy Fidium for $6.5 Billion",
+     "url": "https://www.youtube.com/shorts/lDAZFaZSpH8",
+     "date": "2026-12-07T16:24:13+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Lufthansa Says No Binding TAP Bid",
      "url": "https://www.youtube.com/shorts/nAy7wHl9oXY",
@@ -551,21 +563,9 @@
        "value": 46
       }
      ]
-    },
-    {
-     "title": "YouTube Cuts AI-Generated Music From Subscription Payouts #Shorts",
-     "url": "https://www.youtube.com/shorts/JZnn7DIwfro",
-     "date": "2026-12-05T07:00:01+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 21
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-07T16:21:08.984Z",
+   "read_at": "2026-12-07T16:27:15.130Z",
    "state": "ok"
   }
  ]
