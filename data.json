@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-07T11:47:14.607Z",
+ "updated_at": "2026-12-07T12:07:15.572Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 46,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:47:14.607Z"
+     "read_at": "2026-12-07T12:07:15.572Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 879,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:47:14.607Z",
+     "read_at": "2026-12-07T12:07:15.572Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T11:47:14.607Z",
+   "read_at": "2026-12-07T12:07:15.572Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:47:14.607Z"
+     "read_at": "2026-12-07T12:07:15.572Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T11:47:14.607Z",
+   "read_at": "2026-12-07T12:07:15.572Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:47:14.607Z"
+     "read_at": "2026-12-07T12:07:15.572Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 11,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:47:14.607Z"
+     "read_at": "2026-12-07T12:07:15.572Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:47:14.607Z"
+     "read_at": "2026-12-07T12:07:15.572Z"
     }
    ],
-   "read_at": "2026-12-07T11:47:14.607Z",
+   "read_at": "2026-12-07T12:07:15.572Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:47:14.607Z"
+     "read_at": "2026-12-07T12:07:15.572Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T11:47:14.607Z",
+   "read_at": "2026-12-07T12:07:15.572Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:47:14.607Z"
+     "read_at": "2026-12-07T12:07:15.572Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T11:47:14.607Z",
+   "read_at": "2026-12-07T12:07:15.572Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:47:14.607Z"
+     "read_at": "2026-12-07T12:07:15.572Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 300,
+     "value": 153,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:47:14.607Z",
+     "read_at": "2026-12-07T12:07:15.572Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Anthropic CEO: No AI Pause Without China",
+     "url": "https://www.youtube.com/shorts/-VZKk6Bmjwg",
+     "date": "2026-12-07T12:06:44+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Blue Origin Raises $10B at $140B Valuation #Shorts",
      "url": "https://www.youtube.com/shorts/65JrG5lTpX0",
@@ -1170,7 +1182,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 2
       }
      ]
     },
@@ -1317,21 +1329,9 @@
        "value": 5
       }
      ]
-    },
-    {
-     "title": "Tech Futures Fall on Report OpenAI Is Missing Growth Targets #Shorts",
-     "url": "https://www.youtube.com/shorts/8Oja_uCTn2U",
-     "date": "2026-12-04T10:50:02+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 148
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-07T11:47:14.607Z",
+   "read_at": "2026-12-07T12:07:15.572Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
