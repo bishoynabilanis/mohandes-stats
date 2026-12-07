@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-07T11:07:15.576Z",
+ "updated_at": "2026-12-07T11:27:14.975Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 46,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:07:15.576Z"
+     "read_at": "2026-12-07T11:27:14.975Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 879,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:07:15.576Z",
+     "read_at": "2026-12-07T11:27:14.975Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T11:07:15.576Z",
+   "read_at": "2026-12-07T11:27:14.975Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:07:15.576Z"
+     "read_at": "2026-12-07T11:27:14.975Z"
     }
    ],
-   "read_at": "2026-12-07T11:07:15.576Z",
+   "read_at": "2026-12-07T11:27:14.975Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:07:15.576Z"
+     "read_at": "2026-12-07T11:27:14.975Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 11,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:07:15.576Z"
+     "read_at": "2026-12-07T11:27:14.975Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:07:15.576Z"
+     "read_at": "2026-12-07T11:27:14.975Z"
     }
    ],
-   "read_at": "2026-12-07T11:07:15.576Z",
+   "read_at": "2026-12-07T11:27:14.975Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:07:15.576Z"
+     "read_at": "2026-12-07T11:27:14.975Z"
     }
    ],
-   "read_at": "2026-12-07T11:07:15.576Z",
+   "read_at": "2026-12-07T11:27:14.975Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:07:15.576Z"
+     "read_at": "2026-12-07T11:27:14.975Z"
     }
    ],
-   "read_at": "2026-12-07T11:07:15.576Z",
+   "read_at": "2026-12-07T11:27:14.975Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:07:15.576Z"
+     "read_at": "2026-12-07T11:27:14.975Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 296,
+     "value": 299,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T11:07:15.576Z",
+     "read_at": "2026-12-07T11:27:14.975Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Blue Origin Raises $10B at $140B Valuation #Shorts",
+     "url": "https://www.youtube.com/shorts/65JrG5lTpX0",
+     "date": "2026-12-07T11:17:43+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Oil Rises After Tanker Attacks off Fujairah #Shorts",
      "url": "https://www.youtube.com/shorts/_zb9e4ENs9c",
@@ -392,7 +404,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 1
       }
      ]
     },
@@ -416,7 +428,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 4
       }
      ]
     },
@@ -428,7 +440,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 2
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 148
       }
      ]
-    },
-    {
-     "title": "Oil Slips Again as Ship Attacks Continue Around Hormuz #Shorts",
-     "url": "https://www.youtube.com/shorts/h6JQwMrAQmk",
-     "date": "2026-12-04T10:30:01+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 2
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-07T11:07:15.576Z",
+   "read_at": "2026-12-07T11:27:14.975Z",
    "state": "ok"
   }
  ]
