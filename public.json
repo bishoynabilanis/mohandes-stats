@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-07T07:07:17.124Z",
+ "updated_at": "2026-12-07T07:27:17.750Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 46,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T07:07:17.124Z"
+     "read_at": "2026-12-07T07:27:17.750Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 946,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T07:07:17.124Z",
+     "read_at": "2026-12-07T07:27:17.750Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T07:07:17.124Z",
+   "read_at": "2026-12-07T07:27:17.750Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T07:07:17.124Z"
+     "read_at": "2026-12-07T07:27:17.750Z"
     }
    ],
-   "read_at": "2026-12-07T07:07:17.124Z",
+   "read_at": "2026-12-07T07:27:17.750Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T07:07:17.124Z"
+     "read_at": "2026-12-07T07:27:17.750Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 11,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T07:07:17.124Z"
+     "read_at": "2026-12-07T07:27:17.750Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T07:07:17.124Z"
+     "read_at": "2026-12-07T07:27:17.750Z"
     }
    ],
-   "read_at": "2026-12-07T07:07:17.124Z",
+   "read_at": "2026-12-07T07:27:17.750Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T07:07:17.124Z"
+     "read_at": "2026-12-07T07:27:17.750Z"
     }
    ],
-   "read_at": "2026-12-07T07:07:17.124Z",
+   "read_at": "2026-12-07T07:27:17.750Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T07:07:17.124Z"
+     "read_at": "2026-12-07T07:27:17.750Z"
     }
    ],
-   "read_at": "2026-12-07T07:07:17.124Z",
+   "read_at": "2026-12-07T07:27:17.750Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T07:07:17.124Z"
+     "read_at": "2026-12-07T07:27:17.750Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 343,
+     "value": 293,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T07:07:17.124Z",
+     "read_at": "2026-12-07T07:27:17.750Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Taiex Falls Up to 5% on Nvidia Review #Shorts",
+     "url": "https://www.youtube.com/shorts/wuAyKeyKci4",
+     "date": "2026-12-07T07:10:15+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
     {
      "title": "LG Battery Plants Halt After Cyberattack #Shorts",
      "url": "https://www.youtube.com/shorts/Dc1t0CGUsSo",
@@ -428,7 +440,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 41
+       "value": 43
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 4
       }
      ]
-    },
-    {
-     "title": "Iran Says More Tankers Hit Sea Mines in Hormuz as US Blockade Continues #Shorts",
-     "url": "https://www.youtube.com/shorts/NxKwqw8Js_E",
-     "date": "2026-12-04T06:00:02+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 53
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-07T07:07:17.124Z",
+   "read_at": "2026-12-07T07:27:17.750Z",
    "state": "ok"
   }
  ]
