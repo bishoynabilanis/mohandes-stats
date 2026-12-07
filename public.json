@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-07T16:47:16.153Z",
+ "updated_at": "2026-12-07T17:07:16.390Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 46,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:47:16.153Z"
+     "read_at": "2026-12-07T17:07:16.390Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 911,
+     "value": 914,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:47:16.153Z",
+     "read_at": "2026-12-07T17:07:16.390Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -49,11 +49,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 59
+       "value": 62
       },
       {
        "label": "إعجابات",
-       "value": 0
+       "value": 1
       }
      ]
     },
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T16:47:16.153Z",
+   "read_at": "2026-12-07T17:07:16.390Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:47:16.153Z"
+     "read_at": "2026-12-07T17:07:16.390Z"
     }
    ],
-   "read_at": "2026-12-07T16:47:16.153Z",
+   "read_at": "2026-12-07T17:07:16.390Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:47:16.153Z"
+     "read_at": "2026-12-07T17:07:16.390Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:47:16.153Z"
+     "read_at": "2026-12-07T17:07:16.390Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:47:16.153Z"
+     "read_at": "2026-12-07T17:07:16.390Z"
     }
    ],
-   "read_at": "2026-12-07T16:47:16.153Z",
+   "read_at": "2026-12-07T17:07:16.390Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:47:16.153Z"
+     "read_at": "2026-12-07T17:07:16.390Z"
     }
    ],
-   "read_at": "2026-12-07T16:47:16.153Z",
+   "read_at": "2026-12-07T17:07:16.390Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:47:16.153Z"
+     "read_at": "2026-12-07T17:07:16.390Z"
     }
    ],
-   "read_at": "2026-12-07T16:47:16.153Z",
+   "read_at": "2026-12-07T17:07:16.390Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:47:16.153Z"
+     "read_at": "2026-12-07T17:07:16.390Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 75,
+     "value": 29,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T16:47:16.153Z",
+     "read_at": "2026-12-07T17:07:16.390Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "SpiceJet Auditor Quits, Cites Missing Data",
+     "url": "https://www.youtube.com/shorts/diIi84gT-Ls",
+     "date": "2026-12-07T17:01:02+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Verizon to Buy Fidium for $6.5 Billion",
      "url": "https://www.youtube.com/shorts/lDAZFaZSpH8",
@@ -551,21 +563,9 @@
        "value": 2
       }
      ]
-    },
-    {
-     "title": "TSMC Says Arizona Investment Is Still $265B, Not $365B #Shorts",
-     "url": "https://www.youtube.com/shorts/2XlBHLpc7t4",
-     "date": "2026-12-05T09:30:01+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 46
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-07T16:47:16.153Z",
+   "read_at": "2026-12-07T17:07:16.390Z",
    "state": "ok"
   }
  ]
