@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-07T06:07:22.517Z",
+ "updated_at": "2026-12-07T06:27:15.480Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 46,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:07:22.517Z"
+     "read_at": "2026-12-07T06:27:15.480Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 944,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:07:22.517Z",
+     "read_at": "2026-12-07T06:27:15.480Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T06:07:22.517Z",
+   "read_at": "2026-12-07T06:27:15.480Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:07:22.517Z"
+     "read_at": "2026-12-07T06:27:15.480Z"
     }
    ],
-   "read_at": "2026-12-07T06:07:22.517Z",
+   "read_at": "2026-12-07T06:27:15.480Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:07:22.517Z"
+     "read_at": "2026-12-07T06:27:15.480Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 11,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:07:22.517Z"
+     "read_at": "2026-12-07T06:27:15.480Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:07:22.517Z"
+     "read_at": "2026-12-07T06:27:15.480Z"
     }
    ],
-   "read_at": "2026-12-07T06:07:22.517Z",
+   "read_at": "2026-12-07T06:27:15.480Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:07:22.517Z"
+     "read_at": "2026-12-07T06:27:15.480Z"
     }
    ],
-   "read_at": "2026-12-07T06:07:22.517Z",
+   "read_at": "2026-12-07T06:27:15.480Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:07:22.517Z"
+     "read_at": "2026-12-07T06:27:15.480Z"
     }
    ],
-   "read_at": "2026-12-07T06:07:22.517Z",
+   "read_at": "2026-12-07T06:27:15.480Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:07:22.517Z"
+     "read_at": "2026-12-07T06:27:15.480Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 369,
+     "value": 363,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:07:22.517Z",
+     "read_at": "2026-12-07T06:27:15.480Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "NSA Eyes Curbs on AI Code-Breaking Research #Shorts",
+     "url": "https://www.youtube.com/shorts/kqayYLoFvRY",
+     "date": "2026-12-07T06:10:28+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Hormuz, OpenAI, Nvidia: The 7 Stories That Moved This Week",
      "url": "https://www.youtube.com/watch?v=gxXciCCJl0g",
@@ -551,21 +563,9 @@
        "value": 20
       }
      ]
-    },
-    {
-     "title": "Nepal Declares 3,915 Missing People Dead After August Floods #Shorts",
-     "url": "https://www.youtube.com/shorts/hJrOYKz4yzQ",
-     "date": "2026-12-03T15:00:02+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 6
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-07T06:07:22.517Z",
+   "read_at": "2026-12-07T06:27:15.480Z",
    "state": "ok"
   }
  ]
