@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-07T14:07:15.294Z",
+ "updated_at": "2026-12-07T14:27:16.150Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 46,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T14:07:15.294Z"
+     "read_at": "2026-12-07T14:27:16.150Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 898,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T14:07:15.294Z",
+     "read_at": "2026-12-07T14:27:16.150Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T14:07:15.294Z",
+   "read_at": "2026-12-07T14:27:16.150Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T14:07:15.294Z"
+     "read_at": "2026-12-07T14:27:16.150Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T14:07:15.294Z",
+   "read_at": "2026-12-07T14:27:16.150Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T14:07:15.294Z"
+     "read_at": "2026-12-07T14:27:16.150Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T14:07:15.294Z"
+     "read_at": "2026-12-07T14:27:16.150Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T14:07:15.294Z"
+     "read_at": "2026-12-07T14:27:16.150Z"
     }
    ],
-   "read_at": "2026-12-07T14:07:15.294Z",
+   "read_at": "2026-12-07T14:27:16.150Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T14:07:15.294Z"
+     "read_at": "2026-12-07T14:27:16.150Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T14:07:15.294Z",
+   "read_at": "2026-12-07T14:27:16.150Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T14:07:15.294Z"
+     "read_at": "2026-12-07T14:27:16.150Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T14:07:15.294Z",
+   "read_at": "2026-12-07T14:27:16.150Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T14:07:15.294Z"
+     "read_at": "2026-12-07T14:27:16.150Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 152,
+     "value": 139,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T14:07:15.294Z",
+     "read_at": "2026-12-07T14:27:16.150Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Syngenta to Cut 2% of Global Workforce",
+     "url": "https://www.youtube.com/shorts/G_pg2uEsJ_E",
+     "date": "2026-12-07T14:02:04+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Tesla and SpaceX Call Off Merger Talks",
      "url": "https://www.youtube.com/shorts/nL5Am-W8O9Q",
@@ -1182,7 +1194,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 4
       }
      ]
     },
@@ -1194,7 +1206,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 2
+       "value": 1
       }
      ]
     },
@@ -1206,7 +1218,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 2
+       "value": 1
       }
      ]
     },
@@ -1317,21 +1329,9 @@
        "value": 14
       }
      ]
-    },
-    {
-     "title": "King Charles and AI Leaders: Dumfries House Principles for AI #Shorts",
-     "url": "https://www.youtube.com/shorts/J9A0h48N0lE",
-     "date": "2026-12-04T15:00:02+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 14
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-07T14:07:15.294Z",
+   "read_at": "2026-12-07T14:27:16.150Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
