@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-07T06:27:15.480Z",
+ "updated_at": "2026-12-07T06:47:16.296Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 46,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:27:15.480Z"
+     "read_at": "2026-12-07T06:47:16.296Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 944,
+     "value": 946,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:27:15.480Z",
+     "read_at": "2026-12-07T06:47:16.296Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -75,7 +75,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 51
+       "value": 52
       },
       {
        "label": "إعجابات",
@@ -203,7 +203,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 121
+       "value": 122
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T06:27:15.480Z",
+   "read_at": "2026-12-07T06:47:16.296Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:27:15.480Z"
+     "read_at": "2026-12-07T06:47:16.296Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T06:27:15.480Z",
+   "read_at": "2026-12-07T06:47:16.296Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:27:15.480Z"
+     "read_at": "2026-12-07T06:47:16.296Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 11,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:27:15.480Z"
+     "read_at": "2026-12-07T06:47:16.296Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:27:15.480Z"
+     "read_at": "2026-12-07T06:47:16.296Z"
     }
    ],
-   "read_at": "2026-12-07T06:27:15.480Z",
+   "read_at": "2026-12-07T06:47:16.296Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:27:15.480Z"
+     "read_at": "2026-12-07T06:47:16.296Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T06:27:15.480Z",
+   "read_at": "2026-12-07T06:47:16.296Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:27:15.480Z"
+     "read_at": "2026-12-07T06:47:16.296Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T06:27:15.480Z",
+   "read_at": "2026-12-07T06:47:16.296Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:27:15.480Z"
+     "read_at": "2026-12-07T06:47:16.296Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 363,
+     "value": 343,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T06:27:15.480Z",
+     "read_at": "2026-12-07T06:47:16.296Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "LG Battery Plants Halt After Cyberattack #Shorts",
+     "url": "https://www.youtube.com/shorts/Dc1t0CGUsSo",
+     "date": "2026-12-07T06:40:05+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "NSA Eyes Curbs on AI Code-Breaking Research #Shorts",
      "url": "https://www.youtube.com/shorts/kqayYLoFvRY",
@@ -1317,21 +1329,9 @@
        "value": 53
       }
      ]
-    },
-    {
-     "title": "Trump Denies Report He Plans to Replace Defense Secretary Hegseth #Shorts",
-     "url": "https://www.youtube.com/shorts/Zf10AduZ-7A",
-     "date": "2026-12-03T18:00:05+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 20
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-07T06:27:15.480Z",
+   "read_at": "2026-12-07T06:47:16.296Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
