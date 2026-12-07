@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-07T13:07:16.119Z",
+ "updated_at": "2026-12-07T13:27:18.142Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 46,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T13:07:16.119Z"
+     "read_at": "2026-12-07T13:27:18.142Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 883,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T13:07:16.119Z",
+     "read_at": "2026-12-07T13:27:18.142Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-07T13:07:16.119Z",
+   "read_at": "2026-12-07T13:27:18.142Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T13:07:16.119Z"
+     "read_at": "2026-12-07T13:27:18.142Z"
     }
    ],
-   "read_at": "2026-12-07T13:07:16.119Z",
+   "read_at": "2026-12-07T13:27:18.142Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T13:07:16.119Z"
+     "read_at": "2026-12-07T13:27:18.142Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T13:07:16.119Z"
+     "read_at": "2026-12-07T13:27:18.142Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T13:07:16.119Z"
+     "read_at": "2026-12-07T13:27:18.142Z"
     }
    ],
-   "read_at": "2026-12-07T13:07:16.119Z",
+   "read_at": "2026-12-07T13:27:18.142Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T13:07:16.119Z"
+     "read_at": "2026-12-07T13:27:18.142Z"
     }
    ],
-   "read_at": "2026-12-07T13:07:16.119Z",
+   "read_at": "2026-12-07T13:27:18.142Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T13:07:16.119Z"
+     "read_at": "2026-12-07T13:27:18.142Z"
     }
    ],
-   "read_at": "2026-12-07T13:07:16.119Z",
+   "read_at": "2026-12-07T13:27:18.142Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T13:07:16.119Z"
+     "read_at": "2026-12-07T13:27:18.142Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 155,
+     "value": 152,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-07T13:07:16.119Z",
+     "read_at": "2026-12-07T13:27:18.142Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Tesla and SpaceX Call Off Merger Talks",
+     "url": "https://www.youtube.com/shorts/nL5Am-W8O9Q",
+     "date": "2026-12-07T13:08:58+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
     {
      "title": "Anthropic CEO: No AI Pause Without China",
      "url": "https://www.youtube.com/shorts/-VZKk6Bmjwg",
@@ -428,7 +440,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 2
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 14
       }
      ]
-    },
-    {
-     "title": "MiniMax Shares Surge as Much as 48% on M4 Launch, Close Up 17% #Shorts",
-     "url": "https://www.youtube.com/shorts/FLKngcERKaA",
-     "date": "2026-12-04T13:00:04+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 5
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-07T13:07:16.119Z",
+   "read_at": "2026-12-07T13:27:18.142Z",
    "state": "ok"
   }
  ]
