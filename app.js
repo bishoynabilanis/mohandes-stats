@@ -127,6 +127,17 @@
     if (!histOk(state.hist)) { return null; }
     var s = window.StatsValidate.milestones(state.hist.days, 'youtube.subscribers');
     if (!s) { return null; }
+    /* توصل إمتى؟: ETA chip under the milestone list. All the maths lives in StatsValidate.etaGoal; here we only phrase it.
+       Under 3 readings the chip says so instead of vanishing, a flat run says there is no estimate yet, and a real pace shows
+       a range between the faster and the slower recent window - never one confident day. */
+    var eta = window.StatsValidate.etaGoal ? window.StatsValidate.etaGoal(state.hist.days, 'youtube.subscribers') : null;
+    var etaEl = null;
+    if (eta === null) { etaEl = h('p', { class: 'meta' }, [h('b', { text: 'توصل إمتى؟ ' }), h('span', { text: 'لسه بدري نقدّر: محتاجين ٣ قراءات يومية على الأقل.' })]); }
+    else if (eta.flat) { etaEl = h('p', { class: 'meta' }, [h('b', { text: 'توصل إمتى؟ ' }), h('span', { text: 'مفيش زيادة في القراءات الأخيرة، مفيش تقدير لسه. التقدير بيظهر أول ما الرقم يزيد.' })]); }
+    else {
+      var when = eta.early === eta.late ? 'حوالي يوم ' + dayNb(eta.early + 'T12:00:00+04:00') : 'بين ' + dayNb(eta.early + 'T12:00:00+04:00') + ' و ' + dayNb(eta.late + 'T12:00:00+04:00');
+      etaEl = h('p', { class: 'meta' }, [h('b', { text: 'توصل إمتى؟ ' }), h('span', { text: fmt(eta.next) + ' مشترك ' + when + '. ' }), h('span', { class: 'mnote', text: 'تقدير من سرعة آخر القراءات اليومية العامة، مش وعد.' })]);
+    }
     var ul = h('ul', { class: 'mlist' });
     if (s.before !== null) { ul.appendChild(h('li', { class: 'done' }, [h('span', { class: 'mdot', 'aria-hidden': 'true', text: '✓' }), h('span', { text: fmt(s.before) + ' مشترك أو أكتر: قبل ما نبدأ نسجّل (من ' + day(s.start + 'T12:00:00+04:00') + ')' })])); }
     s.reached.forEach(function (r) { ul.appendChild(h('li', { class: 'done' }, [h('span', { class: 'mdot', 'aria-hidden': 'true', text: '✓' }), h('span', { text: fmt(r.m) + ' مشترك: اتسجّل يوم ' + dayNb(r.date + 'T12:00:00+04:00') })])); });
@@ -137,6 +148,7 @@
       h('h2', { id: 'mh', text: 'رحلة المشتركين' }),
       h('p', { class: 'mhead', text: 'دلوقتي ' + fmt(s.current) + ' مشترك على يوتيوب، ' + head }),
       ul,
+      etaEl,
       h('p', { class: 'mnote', text: 'التاريخ هو أول يوم قراءة عامة ظهر فيه الرقم، مش اللحظة بالظبط.' })
     ]);
   }

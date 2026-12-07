@@ -140,5 +140,35 @@
     bestCapped = windowStart !== null && bestStart <= windowStart;
     return { current: current, best: best, capped: capped, bestCapped: bestCapped, oldest: oldest, latest: latest };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones }; }
+  /* توصل إمتى؟: a rough ETA for the next subscriber milestone from the daily public reads (history.json). The pace is the
+     average daily gain over real day spans, computed twice: over the last 7 readings and over the last 3; the slower pace gives
+     the later date and the faster one the earlier, so the chip shows an honest range instead of one confident day. A single
+     pace shows one date. Needs at least 3 valid readings, else null. A flat or falling run is not a date: it returns flat,
+     never a negative or made-up day. Past the top milestone there is no goal and no ETA. */
+  function etaGoal(days, key) {
+    if (!Array.isArray(days)) { return null; }
+    var pts = [];
+    days.forEach(function (d) {
+      if (!d || typeof d.date !== 'string' || !d.counts) { return; }
+      var v = d.counts[key];
+      if (typeof v === 'number' && isFinite(v) && v >= 0 && Math.floor(v) === v && !isNaN(Date.parse(d.date))) { pts.push({ date: d.date, v: v, t: Date.parse(d.date) }); }
+    });
+    if (pts.length < 3) { return null; }
+    pts.sort(function (a, b) { return a.t - b.t; });
+    var cur = pts[pts.length - 1].v, g = nextGoal(cur);
+    if (!g) { return null; }
+    function pace(k) {
+      var p = pts.slice(-(k + 1)), span = (p[p.length - 1].t - p[0].t) / 86400000;
+      return span > 0 ? (p[p.length - 1].v - p[0].v) / span : null;
+    }
+    var a = pace(Math.min(7, pts.length - 1)), b = pace(Math.min(3, pts.length - 1));
+    /* A long window that rose while the short window stalled or fell is not a moving number: no estimate until it moves again. */
+    if (a === null || a <= 0 || b === null || b <= 0) { return { flat: true, next: g.next, left: g.left }; }
+    var rates = [a, b];
+    var slow = Math.min.apply(null, rates), fast = Math.max.apply(null, rates);
+    var last = pts[pts.length - 1].t;
+    function iso(t) { return new Date(t).toISOString().slice(0, 10); }
+    return { flat: false, next: g.next, left: g.left, early: iso(last + Math.ceil(g.left / fast) * 86400000), late: iso(last + Math.ceil(g.left / slow) * 86400000) };
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal }; }
 })(typeof self !== 'undefined' ? self : this);
