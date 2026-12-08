@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-08T16:27:15.922Z",
+ "updated_at": "2026-12-08T16:47:16.628Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 47,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T16:27:15.922Z"
+     "read_at": "2026-12-08T16:47:16.628Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 1213,
+     "value": 1232,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T16:27:15.922Z",
+     "read_at": "2026-12-08T16:47:16.628Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -75,7 +75,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 213
+       "value": 232
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-08T16:27:15.922Z",
+   "read_at": "2026-12-08T16:47:16.628Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T16:27:15.922Z"
+     "read_at": "2026-12-08T16:47:16.628Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-08T16:27:15.922Z",
+   "read_at": "2026-12-08T16:47:16.628Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T16:27:15.922Z"
+     "read_at": "2026-12-08T16:47:16.628Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T16:27:15.922Z"
+     "read_at": "2026-12-08T16:47:16.628Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T16:27:15.922Z"
+     "read_at": "2026-12-08T16:47:16.628Z"
     }
    ],
-   "read_at": "2026-12-08T16:27:15.922Z",
+   "read_at": "2026-12-08T16:47:16.628Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T16:27:15.922Z"
+     "read_at": "2026-12-08T16:47:16.628Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-08T16:27:15.922Z",
+   "read_at": "2026-12-08T16:47:16.628Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T16:27:15.922Z"
+     "read_at": "2026-12-08T16:47:16.628Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-08T16:27:15.922Z",
+   "read_at": "2026-12-08T16:47:16.628Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T16:27:15.922Z"
+     "read_at": "2026-12-08T16:47:16.628Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 128,
+     "value": 130,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T16:27:15.922Z",
+     "read_at": "2026-12-08T16:47:16.628Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Thyssenkrupp Falls 10% on Cash Burn Warning",
+     "url": "https://www.youtube.com/shorts/BJe4vwhLRM4",
+     "date": "2026-12-08T16:33:01+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Nestle, Bunge Drop First Resources Palm Oil",
      "url": "https://www.youtube.com/shorts/K3v10Rxxbu0",
@@ -1170,7 +1182,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 6
+       "value": 8
       }
      ]
     },
@@ -1278,7 +1290,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 11
+       "value": 12
       }
      ]
     },
@@ -1317,21 +1329,9 @@
        "value": 7
       }
      ]
-    },
-    {
-     "title": "LG Battery Plants Halt After Cyberattack #Shorts",
-     "url": "https://www.youtube.com/shorts/Dc1t0CGUsSo",
-     "date": "2026-12-07T06:40:05+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 1
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-08T16:27:15.922Z",
+   "read_at": "2026-12-08T16:47:16.628Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
