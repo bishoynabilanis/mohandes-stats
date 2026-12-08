@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-08T17:07:15.101Z",
+ "updated_at": "2026-12-08T17:27:16.153Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 47,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T17:07:15.101Z"
+     "read_at": "2026-12-08T17:27:16.153Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 1250,
+     "value": 1261,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T17:07:15.101Z",
+     "read_at": "2026-12-08T17:27:16.153Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -75,7 +75,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 250
+       "value": 261
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-08T17:07:15.101Z",
+   "read_at": "2026-12-08T17:27:16.153Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T17:07:15.101Z"
+     "read_at": "2026-12-08T17:27:16.153Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-08T17:07:15.101Z",
+   "read_at": "2026-12-08T17:27:16.153Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T17:07:15.101Z"
+     "read_at": "2026-12-08T17:27:16.153Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T17:07:15.101Z"
+     "read_at": "2026-12-08T17:27:16.153Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T17:07:15.101Z"
+     "read_at": "2026-12-08T17:27:16.153Z"
     }
    ],
-   "read_at": "2026-12-08T17:07:15.101Z",
+   "read_at": "2026-12-08T17:27:16.153Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T17:07:15.101Z"
+     "read_at": "2026-12-08T17:27:16.153Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-08T17:07:15.101Z",
+   "read_at": "2026-12-08T17:27:16.153Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T17:07:15.101Z"
+     "read_at": "2026-12-08T17:27:16.153Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-08T17:07:15.101Z",
+   "read_at": "2026-12-08T17:27:16.153Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T17:07:15.101Z"
+     "read_at": "2026-12-08T17:27:16.153Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 130,
+     "value": 125,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T17:07:15.101Z",
+     "read_at": "2026-12-08T17:27:16.153Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "AWS, Azure Named EU Cloud Gatekeepers",
+     "url": "https://www.youtube.com/shorts/lkPjDMfTjkc",
+     "date": "2026-12-08T17:08:02+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Thyssenkrupp Falls 10% on Cash Burn Warning",
      "url": "https://www.youtube.com/shorts/BJe4vwhLRM4",
@@ -1158,7 +1170,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 2
       }
      ]
     },
@@ -1317,21 +1329,9 @@
        "value": 3
       }
      ]
-    },
-    {
-     "title": "Taiex Falls Up to 5% on Nvidia Review #Shorts",
-     "url": "https://www.youtube.com/shorts/wuAyKeyKci4",
-     "date": "2026-12-07T07:10:15+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 7
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-08T17:07:15.101Z",
+   "read_at": "2026-12-08T17:27:16.153Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
