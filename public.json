@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-08T06:27:16.044Z",
+ "updated_at": "2026-12-08T06:47:16.692Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 46,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T06:27:16.044Z"
+     "read_at": "2026-12-08T06:47:16.692Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 1015,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T06:27:16.044Z",
+     "read_at": "2026-12-08T06:47:16.692Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-08T06:27:16.044Z",
+   "read_at": "2026-12-08T06:47:16.692Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T06:27:16.044Z"
+     "read_at": "2026-12-08T06:47:16.692Z"
     }
    ],
-   "read_at": "2026-12-08T06:27:16.044Z",
+   "read_at": "2026-12-08T06:47:16.692Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T06:27:16.044Z"
+     "read_at": "2026-12-08T06:47:16.692Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T06:27:16.044Z"
+     "read_at": "2026-12-08T06:47:16.692Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T06:27:16.044Z"
+     "read_at": "2026-12-08T06:47:16.692Z"
     }
    ],
-   "read_at": "2026-12-08T06:27:16.044Z",
+   "read_at": "2026-12-08T06:47:16.692Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T06:27:16.044Z"
+     "read_at": "2026-12-08T06:47:16.692Z"
     }
    ],
-   "read_at": "2026-12-08T06:27:16.044Z",
+   "read_at": "2026-12-08T06:47:16.692Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T06:27:16.044Z"
+     "read_at": "2026-12-08T06:47:16.692Z"
     }
    ],
-   "read_at": "2026-12-08T06:27:16.044Z",
+   "read_at": "2026-12-08T06:47:16.692Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T06:27:16.044Z"
+     "read_at": "2026-12-08T06:47:16.692Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 85,
+     "value": 88,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-08T06:27:16.044Z",
+     "read_at": "2026-12-08T06:47:16.692Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "NHN Payco Breach Exposes 6 Million Users",
+     "url": "https://www.youtube.com/shorts/lNVRkdzzMiw",
+     "date": "2026-12-08T06:30:03+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
     {
      "title": "SpiceJet Auditor Quits, Cites Missing Data",
      "url": "https://www.youtube.com/shorts/diIi84gT-Ls",
@@ -452,7 +464,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 3
+       "value": 7
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 3
       }
      ]
-    },
-    {
-     "title": "Hormuz, OpenAI, Nvidia: The 7 Stories That Moved This Week",
-     "url": "https://www.youtube.com/watch?v=gxXciCCJl0g",
-     "date": "2026-12-05T11:00:02+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 2
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-08T06:27:16.044Z",
+   "read_at": "2026-12-08T06:47:16.692Z",
    "state": "ok"
   }
  ]
