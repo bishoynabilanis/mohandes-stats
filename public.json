@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-09T05:27:15.907Z",
+ "updated_at": "2026-12-09T05:47:15.634Z",
  "platforms": [
   {
    "id": "youtube",
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T05:27:15.907Z"
+     "read_at": "2026-12-09T05:47:15.634Z"
     }
    ],
-   "read_at": "2026-12-09T05:27:15.907Z",
+   "read_at": "2026-12-09T05:47:15.634Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T05:27:15.907Z"
+     "read_at": "2026-12-09T05:47:15.634Z"
     },
     {
      "key": "videos",
@@ -309,18 +309,18 @@
      "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T05:27:15.907Z"
+     "read_at": "2026-12-09T05:47:15.634Z"
     },
     {
      "key": "likes_total",
      "label": "إعجابات",
-     "value": 3,
+     "value": 13,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T05:27:15.907Z"
+     "read_at": "2026-12-09T05:47:15.634Z"
     }
    ],
-   "read_at": "2026-12-09T05:27:15.907Z",
+   "read_at": "2026-12-09T05:47:15.634Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T05:27:15.907Z"
+     "read_at": "2026-12-09T05:47:15.634Z"
     }
    ],
-   "read_at": "2026-12-09T05:27:15.907Z",
+   "read_at": "2026-12-09T05:47:15.634Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T05:27:15.907Z"
+     "read_at": "2026-12-09T05:47:15.634Z"
     }
    ],
-   "read_at": "2026-12-09T05:27:15.907Z",
+   "read_at": "2026-12-09T05:47:15.634Z",
    "state": "ok"
   },
   {
