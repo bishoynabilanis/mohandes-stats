@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-09T16:27:17.652Z",
+ "updated_at": "2026-12-09T16:47:16.380Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 47,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T16:27:17.652Z"
+     "read_at": "2026-12-09T16:47:16.380Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 1584,
+     "value": 1598,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T16:27:17.652Z",
+     "read_at": "2026-12-09T16:47:16.380Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -107,11 +107,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 699
+       "value": 713
       },
       {
        "label": "إعجابات",
-       "value": 6
+       "value": 7
       }
      ]
     },
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-09T16:27:17.652Z",
+   "read_at": "2026-12-09T16:47:16.380Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T16:27:17.652Z"
+     "read_at": "2026-12-09T16:47:16.380Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-09T16:27:17.652Z",
+   "read_at": "2026-12-09T16:47:16.380Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T16:27:17.652Z"
+     "read_at": "2026-12-09T16:47:16.380Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T16:27:17.652Z"
+     "read_at": "2026-12-09T16:47:16.380Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 13,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T16:27:17.652Z"
+     "read_at": "2026-12-09T16:47:16.380Z"
     }
    ],
-   "read_at": "2026-12-09T16:27:17.652Z",
+   "read_at": "2026-12-09T16:47:16.380Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T16:27:17.652Z"
+     "read_at": "2026-12-09T16:47:16.380Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-09T16:27:17.652Z",
+   "read_at": "2026-12-09T16:47:16.380Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T16:27:17.652Z"
+     "read_at": "2026-12-09T16:47:16.380Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-09T16:27:17.652Z",
+   "read_at": "2026-12-09T16:47:16.380Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T16:27:17.652Z"
+     "read_at": "2026-12-09T16:47:16.380Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 149,
+     "value": 145,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-09T16:27:17.652Z",
+     "read_at": "2026-12-09T16:47:16.380Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "ASML Warns US Bill Could Curb China Sales",
+     "url": "https://www.youtube.com/shorts/uuZJmEg1QRk",
+     "date": "2026-12-09T16:41:02+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "AWS, Azure Named EU Cloud Gatekeepers",
      "url": "https://www.youtube.com/shorts/lkPjDMfTjkc",
@@ -1317,21 +1329,9 @@
        "value": 7
       }
      ]
-    },
-    {
-     "title": "StanChart Internet Banking Still Down #Shorts",
-     "url": "https://www.youtube.com/shorts/CRENtl-5Y28",
-     "date": "2026-12-07T09:53:13+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 4
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-09T16:27:17.652Z",
+   "read_at": "2026-12-09T16:47:16.380Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
