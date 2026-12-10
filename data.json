@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-10T06:07:15.178Z",
+ "updated_at": "2026-12-10T06:27:14.967Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 47,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T06:07:15.178Z"
+     "read_at": "2026-12-10T06:27:14.967Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 1821,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T06:07:15.178Z",
+     "read_at": "2026-12-10T06:27:14.967Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-10T06:07:15.178Z",
+   "read_at": "2026-12-10T06:27:14.967Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T06:07:15.178Z"
+     "read_at": "2026-12-10T06:27:14.967Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-10T06:07:15.178Z",
+   "read_at": "2026-12-10T06:27:14.967Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T06:07:15.178Z"
+     "read_at": "2026-12-10T06:27:14.967Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T06:07:15.178Z"
+     "read_at": "2026-12-10T06:27:14.967Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 13,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T06:07:15.178Z"
+     "read_at": "2026-12-10T06:27:14.967Z"
     }
    ],
-   "read_at": "2026-12-10T06:07:15.178Z",
+   "read_at": "2026-12-10T06:27:14.967Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T06:07:15.178Z"
+     "read_at": "2026-12-10T06:27:14.967Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-10T06:07:15.178Z",
+   "read_at": "2026-12-10T06:27:14.967Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T06:07:15.178Z"
+     "read_at": "2026-12-10T06:27:14.967Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-10T06:07:15.178Z",
+   "read_at": "2026-12-10T06:27:14.967Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T06:07:15.178Z"
+     "read_at": "2026-12-10T06:27:14.967Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 157,
+     "value": 150,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T06:07:15.178Z",
+     "read_at": "2026-12-10T06:27:14.967Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Lululemon Cuts Forecast, Exits Footwear",
+     "url": "https://www.youtube.com/shorts/UcsSlYRCO-Y",
+     "date": "2026-12-10T06:00:02+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "ASML Warns US Bill Could Curb China Sales",
      "url": "https://www.youtube.com/shorts/uuZJmEg1QRk",
@@ -1317,21 +1329,9 @@
        "value": 13
       }
      ]
-    },
-    {
-     "title": "Oil Rises After Tanker Attacks off Fujairah #Shorts",
-     "url": "https://www.youtube.com/shorts/_zb9e4ENs9c",
-     "date": "2026-12-07T10:33:15+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 7
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-10T06:07:15.178Z",
+   "read_at": "2026-12-10T06:27:14.967Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
