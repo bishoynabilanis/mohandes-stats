@@ -170,5 +170,51 @@
     function iso(t) { return new Date(t).toISOString().slice(0, 10); }
     return { flat: false, next: g.next, left: g.left, early: iso(last + Math.ceil(g.left / fast) * 86400000), late: iso(last + Math.ceil(g.left / slow) * 86400000) };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal }; }
+  /* الفيديو اللي لسه شغّال: old videos (published a week or more before the latest snapshot) that still gained views
+     between the daily per-video snapshots in history.json. A video needs a reading on an earlier day than the latest;
+     the gain is latest minus its earliest reading inside the window (the snapshots of the last 7 days up to the latest,
+     falling back to the last two snapshots - the card names the real span, never "الأسبوع" for a shorter one).
+     A drop (a platform recount) or a flat video is not a gain and never shows. A video whose publish date is unknown
+     or younger than a week is not provably old and never qualifies. Snapshots on fewer than two days, or fewer than
+     MIN_VIDEOS videos with two readings, return the waiting shape so the card says honestly that recording just started.
+     No YouTube items at all = null, the card hides. */
+  var LT_OLD_MS = 7 * 86400000, LT_MIN_VIDEOS = 3, LT_TOP = 5;
+  function longtail(days, items) {
+    if (!Array.isArray(items)) { return null; }
+    var pub = {}, hasAny = false;
+    items.forEach(function (it) {
+      if (!it || typeof it.url !== 'string') { return; }
+      hasAny = true;
+      if (isTime(it.date)) { pub[it.url] = Date.parse(it.date); }
+    });
+    if (!hasAny) { return null; }
+    var snaps = [];
+    (Array.isArray(days) ? days : []).forEach(function (d) {
+      if (d && typeof d.date === 'string' && !isNaN(Date.parse(d.date)) && d.videos && typeof d.videos === 'object') { snaps.push(d); }
+    });
+    snaps.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    if (snaps.length < 2) { return { waiting: true, days: snaps.length }; }
+    var latest = snaps[snaps.length - 1], lt = Date.parse(latest.date);
+    var winStart = lt - 7 * 86400000, win = snaps.filter(function (d) { return Date.parse(d.date) >= winStart; });
+    if (win.length < 2) { win = snaps.slice(-2); }
+    var base = win[0], rows = [], twoReadings = 0;
+    Object.keys(latest.videos).forEach(function (url) {
+      var cur = latest.videos[url];
+      if (!cur || typeof cur.v !== 'number' || !isFinite(cur.v)) { return; }
+      var first = null;
+      win.forEach(function (d) { var r = d.videos[url]; if (!first && r && typeof r.v === 'number' && isFinite(r.v)) { first = { date: d.date, v: r.v }; } });
+      if (!first || first.date === latest.date) { return; }
+      twoReadings++;
+      var gain = cur.v - first.v;
+      if (gain <= 0) { return; }
+      var pt = pub[url];
+      if (typeof pt !== 'number' || lt - pt < LT_OLD_MS) { return; }
+      rows.push({ url: url, title: typeof cur.t === 'string' ? cur.t : '', gain: gain, from: first.date, to: latest.date });
+    });
+    if (twoReadings < LT_MIN_VIDEOS) { return { waiting: true, days: snaps.length }; }
+    rows.sort(function (a, b) { return b.gain - a.gain; });
+    var spanDays = Math.max(1, Math.round((lt - Date.parse(base.date)) / 86400000));
+    return { waiting: false, videos: rows.slice(0, LT_TOP), spanDays: spanDays, from: base.date, to: latest.date, measured: twoReadings };
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail }; }
 })(typeof self !== 'undefined' ? self : this);

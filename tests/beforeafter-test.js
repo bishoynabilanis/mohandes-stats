@@ -166,7 +166,8 @@ function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 
   var cFb = cardH(dom, 'facebook');
   chk(cFb.indexOf('class="cdelta"') >= 0 && cFb.indexOf('ثابت من أول التسجيل') >= 0 && cFb.indexOf('badelta') < 0, 'a flat card says ثابت من أول التسجيل with no signed chip');
   chk(cardH(dom, 'tiktok').indexOf('>+1<') >= 0, 'the tiktok card shows its +1');
-  chk(cardH(dom, 'instagram').indexOf('cdelta') < 0, 'a platform with one day of readings gets no card delta');
+  var cIg = cardH(dom, 'instagram');
+  chk(cIg.indexOf('ccollect') >= 0 && cIg.indexOf('لسه بنجمّع قراءات') >= 0 && cIg.indexOf('badelta') < 0 && cIg.indexOf('cspark') < 0, 'a platform with one day of readings gets the honest collecting line, no delta chip and no trend line');
   chk(cardH(dom, 'pinterest').indexOf('cdelta') < 0, 'a platform with no readings at all gets no card delta');
   /* guard: a waiting follower number gets no card delta even when history has readings (nothing to relate the change to) */
   var dW = JSON.parse(fixture); dW.platforms.forEach(function (p) { if (p.id === 'tiktok') { p.metrics.forEach(function (m) { if (m.key === 'followers') { m.state = 'waiting'; m.value = null; delete m.read_at; } }); } });

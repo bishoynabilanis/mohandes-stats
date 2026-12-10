@@ -253,6 +253,39 @@
     return sec;
   }
 
+  /* الفيديو اللي لسه شغّال: home card after قبل وبعد. All counting lives in StatsValidate.longtail; here only the
+     rendering. Recording just started = an honest waiting line with the real number of recorded days, never invented
+     numbers. No YouTube items at all = the card hides completely. */
+  function vword(n2) { return n2 === 1 ? 'مشاهدة' : (n2 === 2 ? 'مشاهدتين' : (n2 <= 10 ? 'مشاهدات' : 'مشاهدة')); }
+  function longtailEl(d) {
+    var yt = null;
+    d.platforms.forEach(function (x) { if (x.id === 'youtube') { yt = x; } });
+    if (!yt) { return null; }
+    var r = window.StatsValidate.longtail(state.hist && state.hist.days, yt.items || []);
+    if (!r) { return null; }
+    var sec = h('section', { class: 'ltcard', 'aria-labelledby': 'lth' });
+    sec.appendChild(h('h2', { id: 'lth', text: 'الفيديو اللي لسه شغّال' }));
+    if (r.waiting) {
+      sec.appendChild(h('p', { class: 'ltnote', text: 'فيديوهات عدّى عليها أسبوع أو أكتر ولسه بتكسب مشاهدات - من القراءات اليومية للصفحة العامة.' }));
+      sec.appendChild(h('p', { class: 'ltwait', text: 'لسه بنجمّع القراءات اليومية للفيديوهات' + (r.days ? ' (اتسجّل ' + plural(r.days, 'يوم واحد', 'يومين', 'أيام', 'يوم') + ')' : '') + '. أول مقارنة تظهر بعد يومين من التسجيل، ولما يبقى فيه 3 فيديوهات على الأقل ليها قراءتين.' }));
+      return sec;
+    }
+    sec.appendChild(h('p', { class: 'ltnote', text: 'فيديوهات عدّى عليها أسبوع أو أكتر ولسه بتكسب مشاهدات - المدى المتسجّل: ' + plural(r.spanDays, 'يوم واحد', 'يومين', 'أيام', 'يوم') + ' (' + dayNb(r.from + 'T12:00:00+04:00') + ' - ' + dayNb(r.to + 'T12:00:00+04:00') + ').' }));
+    if (!r.videos.length) {
+      sec.appendChild(h('p', { class: 'ltwait', text: 'مفيش فيديو قديم كسب مشاهدات في المدى ده. أول ما حاجة تتحرك هتظهر هنا.' }));
+      return sec;
+    }
+    var ul = h('ul', { class: 'ltlist' });
+    r.videos.forEach(function (v) {
+      ul.appendChild(h('li', null, [
+        h('a', { class: 'lttitle', href: v.url, rel: 'noopener', target: '_blank', dir: 'auto', text: v.title }),
+        h('span', { class: 'ltgain' }, [h('span', { class: 'badelta up', dir: 'ltr', text: '+' + fmt(v.gain) }), h('span', { text: ' ' + vword(v.gain) + ' جديدة' })])
+      ]));
+    });
+    sec.appendChild(ul);
+    return sec;
+  }
+
   /* ---------- strip ---------- */
   function renderStrip() {
     $strip.textContent = '';
@@ -310,10 +343,18 @@
       if (fm0 && fm0.state === 'ok' && histOk(state.hist)) {
         var hk = p.id + '.' + fk, cpts = [];
         state.hist.days.forEach(function (dd) { var v = dd.counts[hk]; if (typeof v === 'number' && isFinite(v)) { cpts.push(v); } });
+        /* خط الترند على وش الكارت (آخر 30 قراءة من نفس نقط قبل وبعد): التطور يتشاف بعين من غير فتح التفاصيل.
+           قراءة واحدة بس: نص صادق "لسه بنجمّع قراءات" بدل خط من نقطة واحدة. صفر قراءة: مفيش سطر أصلاً - الرقم المستني بيشرح نفسه. */
         if (cpts.length >= 2) {
           var cd = cpts[cpts.length - 1] - cpts[0];
-          if (cd === 0) { a.appendChild(h('p', { class: 'cdelta', text: 'ثابت من أول التسجيل' })); }
-          else { a.appendChild(h('p', { class: 'cdelta' }, [h('span', { class: 'badelta ' + (cd > 0 ? 'up' : 'down'), dir: 'ltr', text: (cd > 0 ? '+' : '') + fmt(cd) }), h('span', { text: ' من أول التسجيل' })])); }
+          var dc2 = cd > 0 ? 'up' : (cd < 0 ? 'down' : 'flat');
+          var cp = h('p', { class: 'cdelta' });
+          cp.appendChild(h('span', { class: 'cspark', html: sparkEl(cpts.slice(-30), dc2) || '' }));
+          if (cd === 0) { cp.appendChild(h('span', { text: 'ثابت من أول التسجيل' })); }
+          else { cp.appendChild(h('span', { class: 'badelta ' + dc2, dir: 'ltr', text: (cd > 0 ? '+' : '') + fmt(cd) })); cp.appendChild(h('span', { text: ' من أول التسجيل' })); }
+          a.appendChild(cp);
+        } else if (cpts.length === 1) {
+          a.appendChild(h('p', { class: 'cdelta ccollect', text: 'لسه بنجمّع قراءات - التطور يظهر من تاني يوم.' }));
         }
       }
       /* الكارت بيقول "ناقص، في أرقام مستنية" من غير ما يسمّي الناقص لما الرقم المستني مش ظاهر على وش الكارت: سمّيه. منصة كلها مستنية ماتسمّيش (كل خلية بتقول مستني الرقم). */
@@ -330,6 +371,7 @@
     });
     frag.appendChild(grid);
     var ba = beforeAfterEl(d); if (ba) { frag.appendChild(ba); }
+    var lte = longtailEl(d); if (lte) { frag.appendChild(lte); }
     var about = h('section', { class: 'about' });
     about.appendChild(h('h2', { text: 'عن الأرقام' }));
     var li = h('ul');

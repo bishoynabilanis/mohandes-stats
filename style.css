@@ -67,7 +67,11 @@ a.card:active { background: var(--card2); }
 .card .go svg { width: 16px; height: 16px; transform: scaleX(-1); }
 .when { color: var(--mut); font-size: 14px; margin: 8px 0 0; }
 .cwait { color: var(--mut); font-size: 14px; margin: 8px 0 0; }
-.cdelta { color: var(--mut); font-size: 14px; margin: 8px 0 0; }
+.cdelta { color: var(--mut); font-size: 14px; margin: 8px 0 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cdelta.ccollect { display: block; }
+.cspark { flex: none; display: inline-flex; }
+.cspark .baspark { width: 56px; height: 21px; }
+@media (max-width: 430px) { .cspark .baspark { width: 44px; height: 16px; } }
 .stuck { color: var(--wait); font-size: 14px; margin: 6px 0 0; display: flex; align-items: center; gap: 6px; }
 .stuck svg { width: 15px; height: 15px; flex: none; }
 .bestweek { color: var(--ok); font-size: 14px; margin: 6px 0 0; display: flex; align-items: center; gap: 6px; }
@@ -175,3 +179,12 @@ a.card:active { background: var(--card2); }
 .milescard .done .mdot { border-color: var(--ok); color: var(--ok); }
 .milescard .mnote { margin: 8px 0 0; font-size: 14px; color: var(--mut); }
 .milescard .meta { margin: 10px 0 0; font-size: 14px; }
+.ltcard { margin: 18px 16px 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.ltcard h2 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
+.ltcard .ltnote { margin: 0 0 8px; font-size: 14px; color: var(--mut); }
+.ltcard .ltwait { margin: 4px 0 0; font-size: 14px; color: var(--wait); }
+.ltcard .ltlist { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.ltcard .ltlist li { display: flex; align-items: center; gap: 8px; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.ltcard .lttitle { flex: 1; min-width: 0; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ltcard .lttitle:hover { text-decoration: underline; }
+.ltcard .ltgain { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--mut); }
