@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-10T09:27:16.020Z",
+ "updated_at": "2026-12-10T09:47:16.789Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 47,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T09:27:16.020Z"
+     "read_at": "2026-12-10T09:47:16.789Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 1829,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T09:27:16.020Z",
+     "read_at": "2026-12-10T09:47:16.789Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-10T09:27:16.020Z",
+   "read_at": "2026-12-10T09:47:16.789Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T09:27:16.020Z"
+     "read_at": "2026-12-10T09:47:16.789Z"
     }
    ],
-   "read_at": "2026-12-10T09:27:16.020Z",
+   "read_at": "2026-12-10T09:47:16.789Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T09:27:16.020Z"
+     "read_at": "2026-12-10T09:47:16.789Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T09:27:16.020Z"
+     "read_at": "2026-12-10T09:47:16.789Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 13,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T09:27:16.020Z"
+     "read_at": "2026-12-10T09:47:16.789Z"
     }
    ],
-   "read_at": "2026-12-10T09:27:16.020Z",
+   "read_at": "2026-12-10T09:47:16.789Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T09:27:16.020Z"
+     "read_at": "2026-12-10T09:47:16.789Z"
     }
    ],
-   "read_at": "2026-12-10T09:27:16.020Z",
+   "read_at": "2026-12-10T09:47:16.789Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T09:27:16.020Z"
+     "read_at": "2026-12-10T09:47:16.789Z"
     }
    ],
-   "read_at": "2026-12-10T09:27:16.020Z",
+   "read_at": "2026-12-10T09:47:16.789Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T09:27:16.020Z"
+     "read_at": "2026-12-10T09:47:16.789Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 121,
+     "value": 110,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T09:27:16.020Z",
+     "read_at": "2026-12-10T09:47:16.789Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Nvidia Cuts CEO Pay to $1, Warns of Fines",
+     "url": "https://www.youtube.com/shorts/YS6c-XdBvHg",
+     "date": "2026-12-10T09:31:01+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "US Jobless Sites Hit: Suspected Cyberattack",
      "url": "https://www.youtube.com/shorts/NfTijOrAAFE",
@@ -464,7 +476,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 11
+       "value": 12
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 54
       }
      ]
-    },
-    {
-     "title": "Syngenta to Cut 2% of Global Workforce",
-     "url": "https://www.youtube.com/shorts/G_pg2uEsJ_E",
-     "date": "2026-12-07T14:02:04+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 12
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-10T09:27:16.020Z",
+   "read_at": "2026-12-10T09:47:16.789Z",
    "state": "ok"
   }
  ]
