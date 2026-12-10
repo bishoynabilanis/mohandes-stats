@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-10T07:47:15.881Z",
+ "updated_at": "2026-12-10T08:07:19.798Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 47,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T07:47:15.881Z"
+     "read_at": "2026-12-10T08:07:19.798Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 1825,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T07:47:15.881Z",
+     "read_at": "2026-12-10T08:07:19.798Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-10T07:47:15.881Z",
+   "read_at": "2026-12-10T08:07:19.798Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T07:47:15.881Z"
+     "read_at": "2026-12-10T08:07:19.798Z"
     }
    ],
-   "read_at": "2026-12-10T07:47:15.881Z",
+   "read_at": "2026-12-10T08:07:19.798Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T07:47:15.881Z"
+     "read_at": "2026-12-10T08:07:19.798Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T07:47:15.881Z"
+     "read_at": "2026-12-10T08:07:19.798Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 13,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T07:47:15.881Z"
+     "read_at": "2026-12-10T08:07:19.798Z"
     }
    ],
-   "read_at": "2026-12-10T07:47:15.881Z",
+   "read_at": "2026-12-10T08:07:19.798Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T07:47:15.881Z"
+     "read_at": "2026-12-10T08:07:19.798Z"
     }
    ],
-   "read_at": "2026-12-10T07:47:15.881Z",
+   "read_at": "2026-12-10T08:07:19.798Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T07:47:15.881Z"
+     "read_at": "2026-12-10T08:07:19.798Z"
     }
    ],
-   "read_at": "2026-12-10T07:47:15.881Z",
+   "read_at": "2026-12-10T08:07:19.798Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T07:47:15.881Z"
+     "read_at": "2026-12-10T08:07:19.798Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 137,
+     "value": 128,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-10T07:47:15.881Z",
+     "read_at": "2026-12-10T08:07:19.798Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Wells Fargo Plans Layoffs After Christmas",
+     "url": "https://www.youtube.com/shorts/y2i0goen02U",
+     "date": "2026-12-10T07:50:14+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Fed Raises Rates, Sees More Hikes in 2027",
      "url": "https://www.youtube.com/shorts/bKNb57JZHgg",
@@ -551,21 +563,9 @@
        "value": 7
       }
      ]
-    },
-    {
-     "title": "Anthropic CEO: No AI Pause Without China",
-     "url": "https://www.youtube.com/shorts/-VZKk6Bmjwg",
-     "date": "2026-12-07T12:06:44+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 9
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-10T07:47:15.881Z",
+   "read_at": "2026-12-10T08:07:19.798Z",
    "state": "ok"
   }
  ]
