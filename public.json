@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-11T06:27:15.530Z",
+ "updated_at": "2026-12-11T06:47:18.500Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 47,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-11T06:27:15.530Z"
+     "read_at": "2026-12-11T06:47:18.500Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 1803,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-11T06:27:15.530Z",
+     "read_at": "2026-12-11T06:47:18.500Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-11T06:27:15.530Z",
+   "read_at": "2026-12-11T06:47:18.500Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 33,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-11T06:27:15.530Z"
+     "read_at": "2026-12-11T06:47:18.500Z"
     }
    ],
-   "read_at": "2026-12-11T06:27:15.530Z",
+   "read_at": "2026-12-11T06:47:18.500Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-11T06:27:15.530Z"
+     "read_at": "2026-12-11T06:47:18.500Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 13,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-11T06:27:15.530Z"
+     "read_at": "2026-12-11T06:47:18.500Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-11T06:27:15.530Z"
+     "read_at": "2026-12-11T06:47:18.500Z"
     }
    ],
-   "read_at": "2026-12-11T06:27:15.530Z",
+   "read_at": "2026-12-11T06:47:18.500Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-11T06:27:15.530Z"
+     "read_at": "2026-12-11T06:47:18.500Z"
     }
    ],
-   "read_at": "2026-12-11T06:27:15.530Z",
+   "read_at": "2026-12-11T06:47:18.500Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-11T06:27:15.530Z"
+     "read_at": "2026-12-11T06:47:18.500Z"
     }
    ],
-   "read_at": "2026-12-11T06:27:15.530Z",
+   "read_at": "2026-12-11T06:47:18.500Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-11T06:27:15.530Z"
+     "read_at": "2026-12-11T06:47:18.500Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 142,
+     "value": 88,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-11T06:27:15.530Z",
+     "read_at": "2026-12-11T06:47:18.500Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Don McLean, American Pie Singer, Dies at 81",
+     "url": "https://www.youtube.com/shorts/VfEYCWt7V3g",
+     "date": "2026-12-11T06:30:02+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Nvidia Cuts CEO Pay to $1, Warns of Fines",
      "url": "https://www.youtube.com/shorts/YS6c-XdBvHg",
@@ -551,21 +563,9 @@
        "value": 1
       }
      ]
-    },
-    {
-     "title": "Accenture Fires Americas CEO John Walsh",
-     "url": "https://www.youtube.com/shorts/hOkUx2pZouo",
-     "date": "2026-12-07T14:37:05+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 54
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-11T06:27:15.530Z",
+   "read_at": "2026-12-11T06:47:18.500Z",
    "state": "ok"
   }
  ]
