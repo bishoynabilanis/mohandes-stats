@@ -444,6 +444,77 @@
      "v": 105
     }
    }
+  },
+  {
+   "date": "2026-12-15",
+   "counts": {
+    "youtube.subscribers": 46,
+    "facebook.followers": 34,
+    "tiktok.followers": 2,
+    "pinterest.followers": 1
+   },
+   "videos": {
+    "https://www.youtube.com/shorts/FDwSb_c272E": {
+     "t": "الهاند بلندر بيفصل؟ الحماية أو مدة التشغيل",
+     "v": 28
+    },
+    "https://www.youtube.com/shorts/Gk4owJAdnCg": {
+     "t": "العجان بيقف مع العجينة التقيلة؟ الحمل الزايد أو الحماية",
+     "v": 170
+    },
+    "https://www.youtube.com/shorts/8p_VjyGKJJc": {
+     "t": "قدر الضغط بيقول إن الأكل اتحرق؟ قلة السائل أو الأكل اللازق",
+     "v": 80
+    },
+    "https://www.youtube.com/shorts/BOI6NSGf2XI": {
+     "t": "الطابعة بتعلّق الورق؟ التحميل أو نوع الورق",
+     "v": 118
+    },
+    "https://www.youtube.com/shorts/qCQUfoQhWBI": {
+     "t": "الغسالة بتسرّب من الفلتر؟ راجع دليل الموديل",
+     "v": 330
+    },
+    "https://www.youtube.com/shorts/WG797AbN8o4": {
+     "t": "الواي فاي بيفصل كل شوية؟ المكان أو القناة",
+     "v": 130
+    },
+    "https://www.youtube.com/shorts/r7YFpc-IN-o": {
+     "t": "اليو بي إس بيصفّر وبيفصل؟ الحمل أو البطارية",
+     "v": 164
+    },
+    "https://www.youtube.com/shorts/3FWzHjyx1HE": {
+     "t": "المية بقت فاترة في الشتا؟ السعة أو الترموستات",
+     "v": 854
+    },
+    "https://www.youtube.com/shorts/fx5YmIogrhM": {
+     "t": "غسالة LG بتظهر IE ومش بتاخد مية؟ راجع محبس وخرطوم المية",
+     "v": 182
+    },
+    "https://www.youtube.com/shorts/MXeZIluB-Xw": {
+     "t": "ماكينة القهوة بطيئة والقهوة خفيفة؟ راجع الجير وإعداد القوة",
+     "v": 147
+    },
+    "https://www.youtube.com/shorts/UV_Z81bWdl4": {
+     "t": "جهاز الأرز بيحرّق الأرز من تحت؟ المشكلة في نوع الأرز والمية",
+     "v": 40
+    },
+    "https://www.youtube.com/shorts/HbmZJJcy1d8": {
+     "t": "محضّر الطعام بيفصل في نص الشغل؟ ممكن تكون الأسباب دي #Shorts",
+     "v": 36
+    },
+    "https://www.youtube.com/shorts/K1aSONNzxeQ": {
+     "t": "لمبة الليد بترعش؟ نصائح من فيليبس هيو #Shorts",
+     "v": 29
+    },
+    "https://www.youtube.com/shorts/t949QH4FCg4": {
+     "t": "الغسالة بتهز وهي بتعصر؟ ممكن تكون الأسباب دي #Shorts",
+     "v": 99
+    },
+    "https://www.youtube.com/shorts/WZVIGnvp7Fg": {
+     "t": "الدفاية بتفصل لوحدها؟ ممكن تكون الأسباب دي #Shorts",
+     "v": 105
+    }
+   }
   }
  ]
 }
