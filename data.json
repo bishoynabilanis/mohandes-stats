@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-17T05:47:21.947Z",
+ "updated_at": "2026-12-17T06:07:20.562Z",
  "platforms": [
   {
    "id": "youtube",
@@ -321,7 +321,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T05:47:21.947Z"
+     "read_at": "2026-12-17T06:07:20.562Z"
     },
     {
      "key": "reach_7d",
@@ -437,7 +437,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-17T05:47:21.947Z",
+   "read_at": "2026-12-17T06:07:20.562Z",
    "state": "ok",
    "best_week": {
     "key": "followers",
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T05:47:21.947Z"
+     "read_at": "2026-12-17T06:07:20.562Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T05:47:21.947Z"
+     "read_at": "2026-12-17T06:07:20.562Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 16,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T05:47:21.947Z"
+     "read_at": "2026-12-17T06:07:20.562Z"
     }
    ],
-   "read_at": "2026-12-17T05:47:21.947Z",
+   "read_at": "2026-12-17T06:07:20.562Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -622,7 +622,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T05:47:21.947Z"
+     "read_at": "2026-12-17T06:07:20.562Z"
     },
     {
      "key": "following",
@@ -754,7 +754,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-17T05:47:21.947Z",
+   "read_at": "2026-12-17T06:07:20.562Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -771,7 +771,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T05:47:21.947Z"
+     "read_at": "2026-12-17T06:07:20.562Z"
     },
     {
      "key": "views_today",
@@ -1038,7 +1038,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-17T05:47:21.947Z",
+   "read_at": "2026-12-17T06:07:20.562Z",
    "series": [
     {
      "date": "2026-11-24",
