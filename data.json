@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-17T11:47:20.733Z",
+ "updated_at": "2026-12-17T12:07:16.160Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 47,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T11:47:20.733Z"
+     "read_at": "2026-12-17T12:07:16.160Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3264,
+     "value": 3287,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T11:47:20.733Z",
+     "read_at": "2026-12-17T12:07:16.160Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -75,11 +75,11 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 24
       },
       {
        "label": "إعجابات",
-       "value": 0
+       "value": 1
       }
      ]
     },
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-17T11:47:20.733Z",
+   "read_at": "2026-12-17T12:07:16.160Z",
    "state": "ok"
   },
   {
@@ -321,7 +321,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T11:47:20.733Z"
+     "read_at": "2026-12-17T12:07:16.160Z"
     },
     {
      "key": "reach_7d",
@@ -437,7 +437,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-17T11:47:20.733Z",
+   "read_at": "2026-12-17T12:07:16.160Z",
    "state": "ok",
    "best_week": {
     "key": "followers",
@@ -586,7 +586,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T11:47:20.733Z"
+     "read_at": "2026-12-17T12:07:16.160Z"
     },
     {
      "key": "videos",
@@ -594,7 +594,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T11:47:20.733Z"
+     "read_at": "2026-12-17T12:07:16.160Z"
     },
     {
      "key": "likes_total",
@@ -602,10 +602,10 @@
      "value": 16,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T11:47:20.733Z"
+     "read_at": "2026-12-17T12:07:16.160Z"
     }
    ],
-   "read_at": "2026-12-17T11:47:20.733Z",
+   "read_at": "2026-12-17T12:07:16.160Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -622,7 +622,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T11:47:20.733Z"
+     "read_at": "2026-12-17T12:07:16.160Z"
     },
     {
      "key": "following",
@@ -754,7 +754,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-17T11:47:20.733Z",
+   "read_at": "2026-12-17T12:07:16.160Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -771,7 +771,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T11:47:20.733Z"
+     "read_at": "2026-12-17T12:07:16.160Z"
     },
     {
      "key": "views_today",
@@ -1038,7 +1038,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-17T11:47:20.733Z",
+   "read_at": "2026-12-17T12:07:16.160Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1100,7 +1100,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T11:47:20.733Z"
+     "read_at": "2026-12-17T12:07:16.160Z"
     },
     {
      "key": "videos",
@@ -1138,14 +1138,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 157,
+     "value": 150,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-17T11:47:20.733Z",
+     "read_at": "2026-12-17T12:07:16.160Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Hyundai Secures ₩1.76T for AI Chips",
+     "url": "https://www.youtube.com/shorts/psMQdFZ5UzM",
+     "date": "2026-12-17T12:04:09+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
     {
      "title": "Senate Passes Stopgap to Avert Shutdown",
      "url": "https://www.youtube.com/shorts/xHiZwh2L3Kc",
@@ -1313,21 +1325,9 @@
        "value": 3
       }
      ]
-    },
-    {
-     "title": "Verizon to Buy Fidium for $6.5 Billion",
-     "url": "https://www.youtube.com/shorts/lDAZFaZSpH8",
-     "date": "2026-12-07T16:24:13+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 8
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-17T11:47:20.733Z",
+   "read_at": "2026-12-17T12:07:16.160Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
