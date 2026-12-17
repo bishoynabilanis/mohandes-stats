@@ -188,3 +188,13 @@ a.card:active { background: var(--card2); }
 .ltcard .lttitle { flex: 1; min-width: 0; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ltcard .lttitle:hover { text-decoration: underline; }
 .ltcard .ltgain { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--mut); }
+
+/* Public platform link, independent of any parameters on the current URL. */
+.copy-platform { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 12px 0; }
+.copy-platform-btn, .copy-platform-field { min-height: 44px; min-width: 44px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 14px; }
+.copy-platform-btn { font-weight: 700; cursor: pointer; }
+.copy-platform-btn:focus-visible, .copy-platform-field:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.copy-platform-note, .copy-platform-status { font-size: 14px; }
+.copy-platform-status { flex-basis: 100%; margin: 0; }
+.copy-platform-status:empty { height: 0; margin-top: -6px; }
+.copy-platform-field { box-sizing: border-box; width: 100%; }
