@@ -382,15 +382,40 @@
   }
 
   /* ---------- platform detail ---------- */
-  function detail(id) {
+  function platformLink(id) {
+    return Object.prototype.hasOwnProperty.call(ACCENT, id) ? 'https://bishoynabilanis.github.io/mohandes-stats/#/p/' + id : '';
+  }
+  function copyPlatformEl(id) {
+    var link = platformLink(id);
+    if (!link) { return null; }
+    var btn = h('button', { type: 'button', class: 'copy-platform-btn', text: 'انسخ لينك المنصة', 'aria-describedby': 'copy-platform-note' });
+    var note = h('span', { id: 'copy-platform-note', class: 'copy-platform-note', text: 'بيفتح أحدث الأرقام المتاحة، مش لقطة ثابتة.' });
+    var status = h('p', { class: 'copy-platform-status', role: 'status' });
+    var field = h('input', { class: 'copy-platform-field', type: 'text', readonly: '', hidden: '', dir: 'ltr', 'aria-label': 'لينك المنصة للنسخ اليدوي' });
+    function manual() {
+      status.textContent = 'النسخ التلقائي مش متاح. انسخ اللينك من هنا.';
+      field.value = link; field.hidden = false; field.focus(); field.select();
+    }
+    btn.addEventListener('click', function () {
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') { manual(); return; }
+        navigator.clipboard.writeText(link).then(function () {
+          field.hidden = true; status.textContent = 'اللينك اتنسخ.';
+        }, manual);
+      } catch (e) { manual(); }
+    });
+    return h('div', { class: 'copy-platform', 'data-platform': id }, [btn, note, status, field]);
+  }
+  function detail(id, heading) {
     var d = state.data, now = Date.now(), p = null;
     d.platforms.forEach(function (x) { if (x.id === id) { p = x; } });
     var frag = document.createDocumentFragment();
     if (!p) { frag.appendChild(h('div', { class: 'err' }, [h('p', { text: 'المنصة دي مش موجودة.' })])); return frag; }
     var c = chipFor(p, now);
     var top = h('div', { class: 'chead', style: '--accent:' + ACCENT[p.id] }, [h('span', { class: 'mono', text: MONO[p.id] }), h('h2', { class: 'sec', style: 'margin:0;flex:1', text: p.name }), chipEl(c)]);
-    frag.appendChild(top);
-    if (p.read_at) { frag.appendChild(h('p', { class: 'when', text: 'اتقرا ' + ago(p.read_at, now) })); }
+    (heading || frag).appendChild(top);
+    if (p.read_at) { (heading || frag).appendChild(h('p', { class: 'when', text: 'اتقرا ' + ago(p.read_at, now) })); }
+    if (!heading) { var copy = copyPlatformEl(p.id); if (copy) { frag.appendChild(copy); } }
     if (p.stuck) { frag.appendChild(h('p', { class: 'stuck', html: ICON.wait }, [h('span', { text: 'الرقم ده واقف من ' + plural(p.stuck.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }
     if (p.best_week) { var bw = p.best_week, uw = UNIT_WORDS[bw.key] || UNIT_WORDS.followers; frag.appendChild(h('p', { class: 'bestweek', html: ICON.ok }, [h('span', { text: 'أحسن قناة ' + (bw.days >= 7 ? 'الأسبوع ده' : 'الفترة دي') + ': كسبت +' + (bw.delta === 1 ? '1 ' + uw[0] : plural(bw.delta, uw[0], uw[1], uw[2], uw[3])) + ' في ' + plural(bw.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }
     var gd = goalEl(p); if (gd) { frag.appendChild(gd); }
@@ -470,16 +495,24 @@
   function isHot(vv, vmed, n) { return vv !== null && vmed !== null && n >= HOT_MIN_VIDEOS && vv > 0 && vv >= HOT_FACTOR * vmed; }
   function route() {
     var hash = location.hash || '#/', m = /^#\/p\/([a-z_]+)$/.exec(hash);
-    $main.textContent = '';
     if (!state.data) {
+      $main.textContent = '';
       $title.textContent = 'أرقام المهندس'; $back.hidden = true;
       $main.appendChild(h('div', { class: 'err' }, [h('p', { text: state.loading ? 'بجيب الأرقام...' : (state.error || 'مفيش أرقام محفوظة لسه. اتأكد من النت وجرّب تاني.') })]));
       renderStrip(); return;
     }
     if (m) {
       var pl = null; state.data.platforms.forEach(function (x) { if (x.id === m[1]) { pl = x; } });
-      $title.textContent = pl ? pl.name : 'أرقام المهندس'; $back.hidden = false; $main.appendChild(detail(m[1]));
-    } else { $title.textContent = 'أرقام المهندس'; $back.hidden = true; $main.appendChild(home()); }
+      $title.textContent = pl ? pl.name : 'أرقام المهندس'; $back.hidden = false;
+      var keep = pl && $main.querySelector('.copy-platform');
+      if (keep && keep.getAttribute('data-platform') === pl.id) {
+        // Leave the control attached: moving it through a fragment loses focus and selection.
+        var heading = document.createDocumentFragment(), readings = detail(pl.id, heading);
+        while (keep.previousSibling) { $main.removeChild(keep.previousSibling); }
+        while (keep.nextSibling) { $main.removeChild(keep.nextSibling); }
+        $main.insertBefore(heading, keep); $main.appendChild(readings);
+      } else { $main.textContent = ''; $main.appendChild(detail(m[1])); }
+    } else { $main.textContent = ''; $title.textContent = 'أرقام المهندس'; $back.hidden = true; $main.appendChild(home()); }
     if (state.error) { $main.insertBefore(h('div', { class: 'err', role: 'alert', style: 'margin-bottom:12px' }, [h('p', { text: state.error })]), $main.firstChild); }
     renderStrip();
   }
