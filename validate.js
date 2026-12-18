@@ -216,5 +216,51 @@
     var spanDays = Math.max(1, Math.round((lt - Date.parse(base.date)) / 86400000));
     return { waiting: false, videos: rows.slice(0, LT_TOP), spanDays: spanDays, from: base.date, to: latest.date, measured: twoReadings };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail }; }
+
+  /* الفرق بين المنصتين: أكبر منصتين عندهما رقم متابعين مقروء فعلاً (المستني مش صفر ومش داخل المقارنة)،
+     والفرق بينهما من آخر قراءة لكل واحدة. حكم الاتجاه (الفرق بيقرب/بيزيد/ثابت) بيتحسب بس لما الاتنين
+     عندهم قراءتين جوه آخر ٧ قراءات يومية والقراءة الحالية لكل واحدة طازجة (٢٦ ساعة). أي نقص = مفيش حكم،
+     والسبب بيرجع للنص (why) بدل التخمين. أقل من منصتين مقروءتين = null، فالكارت بيتخبّى. */
+  var GAP_KEYS = { youtube: 'subscribers', facebook: 'followers', instagram: 'followers', tiktok: 'followers', pinterest: 'followers' };
+  var GAP_FRESH_MS = 26 * 3600 * 1000, GAP_WINDOW = 7;
+  function gap(days, platforms, now) {
+    if (!Array.isArray(platforms)) { return null; }
+    var t = (typeof now === 'number' && isFinite(now)) ? now : Date.now(), rows = [];
+    platforms.forEach(function (p) {
+      var k = p && GAP_KEYS[p.id]; if (!k || !Array.isArray(p.metrics)) { return; }
+      var m = null; p.metrics.forEach(function (x) { if (x && x.key === k) { m = x; } });
+      if (!m || m.state !== 'ok' || typeof m.value !== 'number' || !isFinite(m.value) || m.value < 0 || !isTime(m.read_at)) { return; }
+      var age = t - Date.parse(m.read_at);
+      rows.push({ id: p.id, name: typeof p.name === 'string' && p.name ? p.name : p.id, key: k, hist: p.id + '.' + k, value: m.value, read_at: m.read_at, age: age, fresh: age >= 0 && age <= GAP_FRESH_MS });
+    });
+    if (rows.length < 2) { return null; }
+    /* ترتيب ثابت: الأعلى الأول، والتعادل بترتيب المنصات في الملف - مش عشوائي كل رسمة. */
+    var ord = rows.map(function (r, i) { return i; });
+    ord.sort(function (i, j) { return (rows[j].value - rows[i].value) || (i - j); });
+    var a = rows[ord[0]], b = rows[ord[1]];
+    /* نافذة آخر ٧ قراءات يومية (نفس نافذة قبل وبعد): قراءة أقدم من كده مش من "الأسبوع ده". */
+    var byDate = {}, dates = [];
+    (Array.isArray(days) ? days : []).forEach(function (d) {
+      if (!d || typeof d.date !== 'string' || isNaN(Date.parse(d.date)) || !d.counts || typeof d.counts !== 'object' || byDate[d.date]) { return; }
+      byDate[d.date] = d; dates.push(d.date);
+    });
+    dates.sort();
+    var win = dates.slice(-GAP_WINDOW);
+    function delta7(key) {
+      var pts = [];
+      win.forEach(function (dt) { var v = byDate[dt].counts[key]; if (typeof v === 'number' && isFinite(v)) { pts.push({ date: dt, v: v }); } });
+      if (pts.length < 2 || pts[0].date === pts[pts.length - 1].date) { return null; }
+      return { delta: pts[pts.length - 1].v - pts[0].v, from: pts[0].date, to: pts[pts.length - 1].date, readings: pts.length };
+    }
+    function side(r) {
+      var d7 = delta7(r.hist);
+      return { id: r.id, name: r.name, key: r.key, value: r.value, read_at: r.read_at, age: r.age, fresh: r.fresh, delta: d7 ? d7.delta : null, delta_from: d7 ? d7.from : null, delta_to: d7 ? d7.to : null, readings: d7 ? d7.readings : 0 };
+    }
+    var sa = side(a), sb = side(b), why = null, trend = 'unknown';
+    if (sa.delta === null || sb.delta === null) { why = 'readings'; }
+    else if (!sa.fresh || !sb.fresh) { why = 'stale'; }
+    else { var diff = sa.delta - sb.delta; trend = diff > 0 ? 'opening' : (diff < 0 ? 'closing' : 'flat'); }
+    return { a: sa, b: sb, gap: sa.value - sb.value, trend: trend, why: why, from: win.length ? win[0] : null, to: win.length ? win[win.length - 1] : null };
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap }; }
 })(typeof self !== 'undefined' ? self : this);

@@ -25,6 +25,8 @@ By hand: `node tools/build.js` (after editing `owner.json`), and for a raw reach
 - `tests/refresh-test.js`: merge rules, guards, reader parsing and the workflow path guard (bad modes `REFRESH_BAD=1..7` must fail).
 - `tests/render-test.js`: real render in headless Chrome at 390px (bad modes `RENDER_BAD=1..4` must fail).
 - `tests/contrast-test.js`: text 4.5:1 and graphics 3:1 (bad modes `CONTRAST_BAD=1..2` must fail).
+- `tests/gap-test.js`: the two-platform gap card (which two, the real difference, the 7-reading change, and every case where it refuses a trend) (bad modes `GAP_BAD=1..6` must fail).
+- `tests/gap-browser-test.js`: the same card in real headless Chrome at 390px — two sides, the gap, both reading times, hidden when only one platform has a reading, no closing/opening claim from an old reading, no sideways scroll and no text under 14px (bad modes `GAP_BROWSER_BAD=1..2` must fail).
 
 ## Credits
 Font: Noto Kufi Arabic, SIL Open Font License (see `OFL-NotoKufiArabic.txt`).

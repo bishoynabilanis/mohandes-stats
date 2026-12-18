@@ -198,3 +198,22 @@ a.card:active { background: var(--card2); }
 .copy-platform-status { flex-basis: 100%; margin: 0; }
 .copy-platform-status:empty { height: 0; margin-top: -6px; }
 .copy-platform-field { box-sizing: border-box; width: 100%; }
+
+/* الفرق بين المنصتين: أكبر منصتين مقروءتين جنب بعض والفرق في النص، ووقت قراءة كل واحدة تحت رقمها.
+   الجانب اللي قراءته قديمة بياخد لون تحذير، عشان المقارنة تبان زي ما هي مش أحسن مما هي. */
+.gap { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 16px 12px; margin-bottom: 16px; }
+.gap h2 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--mut); }
+.gapnote { margin: 2px 0 12px; color: var(--mut); font-size: 14px; }
+.gaprow { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: stretch; gap: 8px; }
+.gside { background: var(--card2); border-radius: 16px; padding: 10px 10px 8px; min-width: 0; display: grid; gap: 2px; text-align: center; }
+.gname { font-size: 14px; font-weight: 700; color: var(--mut); }
+.gnum { font-size: 1.6rem; font-weight: 900; line-height: 1.25; }
+.gunit { font-size: 14px; color: var(--mut); }
+.gwhen { font-size: 14px; color: var(--mut); }
+.gwhen.old { color: var(--old); }
+.gwhen .gtime { white-space: nowrap; } /* الوقت مايتقسمش على سطرين: "من 18 دقيقة" كتلة واحدة */
+.gstale { font-size: 14px; color: var(--old); font-weight: 700; }
+.gapmid { display: grid; align-content: center; gap: 2px; text-align: center; font-size: 14px; color: var(--mut); }
+.gapmid .gnum2 { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+.gaptrend { margin: 12px 0 0; font-size: 14px; color: var(--ink); }
+.gaptrend.warn { color: var(--wait); }
