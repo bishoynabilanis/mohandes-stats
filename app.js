@@ -299,6 +299,55 @@
     if (d.sample === true) { $strip.appendChild(h('span', { class: 'pill sample', html: ICON.wait }, [h('span', { text: 'أرقام تجريبية مش حقيقية' })])); }
   }
 
+  /* الفرق بين المنصتين: مين قدام وكام الفرق وهل بيقرب. الحساب كله في StatsValidate.gap؛ هنا الرسم بس.
+     منصة من غير قراءة مش بتظهر خالص (مش صفر)، والجانب اللي قراءته أقدم من يوم بياخد وقته بلون تحذير
+     ومفيش حكم على الاتجاه لحد قراءة جديدة. */
+  function gapDeltaTxt(n2) { return (n2 > 0 ? '+' : '') + fmt(n2); }
+  function gapEl(d) {
+    var r = window.StatsValidate.gap ? window.StatsValidate.gap(state.hist && state.hist.days, d.platforms, Date.now()) : null;
+    if (!r) { return null; }
+    var now = Date.now(), sec = h('section', { class: 'gap', 'aria-labelledby': 'gaph' });
+    sec.appendChild(h('h2', { id: 'gaph', text: 'الفرق بين المنصتين' }));
+    sec.appendChild(h('p', { class: 'gapnote', text: 'أكبر منصتين عندهم رقم مقروء، والفرق بينهم من آخر قراءة لكل واحدة.' }));
+    function sideEl(s) {
+      var uw = UNIT_WORDS[s.key] || UNIT_WORDS.followers;
+      var box = h('div', { class: 'gside' });
+      box.appendChild(h('span', { class: 'gname', text: s.name }));
+      box.appendChild(h('span', { class: 'gnum', dir: 'ltr', text: fmt(s.value) }));
+      box.appendChild(h('span', { class: 'gunit', text: uw[0] }));
+      box.appendChild(h('span', { class: 'gwhen' + (s.fresh ? '' : ' old') }, [h('span', { text: 'اتقرا ' }), h('span', { class: 'gtime', text: ago(s.read_at, now) })]));
+      if (!s.fresh) { box.appendChild(h('span', { class: 'gstale', text: 'أقدم من يوم' })); }
+      return box;
+    }
+    var mid = h('span', { class: 'gapmid' }, [h('span', { class: 'gv', text: r.gap === 0 ? 'متعادلين' : 'الفرق' })]);
+    if (r.gap !== 0) { mid.appendChild(h('span', { class: 'gnum2', dir: 'ltr', text: fmt(r.gap) })); }
+    sec.appendChild(h('div', { class: 'gaprow' }, [sideEl(r.a), mid, sideEl(r.b)]));
+    var line = h('p', { class: 'gaptrend' });
+    function txt(t) { line.appendChild(h('span', { text: t })); }
+    function dlt(n2) { line.appendChild(h('span', { class: 'badelta ' + (n2 > 0 ? 'up' : (n2 < 0 ? 'down' : 'flat')), dir: 'ltr', text: gapDeltaTxt(n2) })); }
+    if (r.trend === 'closing') { txt('الفرق بيقرب: ' + r.a.name + ' كسب '); dlt(r.a.delta); txt(' و' + r.b.name + ' كسب '); dlt(r.b.delta); txt(' في آخر ٧ قراءات.'); }
+    else if (r.trend === 'opening') { txt('الفرق بيزيد: ' + r.a.name + ' كسب '); dlt(r.a.delta); txt(' و' + r.b.name + ' كسب '); dlt(r.b.delta); txt(' في آخر ٧ قراءات.'); }
+    else if (r.trend === 'flat') { txt('الفرق ثابت: الاتنين كسبوا '); dlt(r.a.delta); txt(' في آخر ٧ قراءات.'); }
+    else {
+      var miss = [];
+      if (r.a.delta === null) { miss.push(r.a.name); }
+      if (r.b.delta === null) { miss.push(r.b.name); }
+      line.className = 'gaptrend warn';
+      if (r.why === 'stale') {
+        var stale = [];
+        if (!r.a.fresh) { stale.push(r.a.name); }
+        if (!r.b.fresh) { stale.push(r.b.name); }
+        txt('الفرق مش مقارنة نضيفة: رقم ' + stale.join(' و') + ' أقدم من يوم، ومفيش حكم على الاتجاه لحد قراءة جديدة.');
+      } else if (miss.length) {
+        txt('مفيش قراءتين لـ' + miss.join(' و') + ' في آخر ٧ قراءات، فمش بنقول الفرق بيقرب ولا بيزيد.');
+      } else {
+        txt('لسه بنجمّع قراءات كفاية للحكم على الفرق.');
+      }
+    }
+    sec.appendChild(line);
+    return sec;
+  }
+
   /* ---------- home ---------- */
   function home() {
     var d = state.data, now = Date.now(), frag = document.createDocumentFragment();
@@ -320,6 +369,7 @@
     });
     hero.appendChild(ul);
     frag.appendChild(hero);
+    var gpe = gapEl(d); if (gpe) { frag.appendChild(gpe); }
     var lve = lastVidEl(d, now); if (lve) { frag.appendChild(lve); }
     var ste = streakEl(d, now); if (ste) { frag.appendChild(ste); }
     var mce = milesEl(); if (mce) { frag.appendChild(mce); }
