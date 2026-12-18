@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 20
       - name: Tests must pass before anything is built
-        run: node tests/contract-test.js && node tests/refresh-test.js
+        run: node tests/contract-test.js && node tests/refresh-test.js && node tests/gap-test.js
       - name: Read public pages (a failure keeps the old values)
         run: node tools/fetch-public.js || echo "public read failed, keeping the last good public.json"
       - name: Update the counts history (feeds the stuck-number nudge)
