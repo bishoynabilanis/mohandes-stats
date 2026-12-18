@@ -325,9 +325,15 @@
     var line = h('p', { class: 'gaptrend' });
     function txt(t) { line.appendChild(h('span', { text: t })); }
     function dlt(n2) { line.appendChild(h('span', { class: 'badelta ' + (n2 > 0 ? 'up' : (n2 < 0 ? 'down' : 'flat')), dir: 'ltr', text: gapDeltaTxt(n2) })); }
-    if (r.trend === 'closing') { txt('الفرق بيقرب: ' + r.a.name + ' كسب '); dlt(r.a.delta); txt(' و' + r.b.name + ' كسب '); dlt(r.b.delta); txt(' في آخر ٧ قراءات.'); }
-    else if (r.trend === 'opening') { txt('الفرق بيزيد: ' + r.a.name + ' كسب '); dlt(r.a.delta); txt(' و' + r.b.name + ' كسب '); dlt(r.b.delta); txt(' في آخر ٧ قراءات.'); }
-    else if (r.trend === 'flat') { txt('الفرق ثابت: الاتنين كسبوا '); dlt(r.a.delta); txt(' في آخر ٧ قراءات.'); }
+    /* النص بيطابق الحساب: النافذة آخر ٧ أيام مسجّلة في history.json، مش "آخر ٧ قراءات" ولا أسبوع تقويمي.
+       واللي كسب صفر بيتكتب "ما كسبش" بدل "+0". */
+    function gain(nm, d) { if (d === 0) { txt(' و' + nm + ' ما كسبش'); } else { txt(' و' + nm + ' كسب '); dlt(d); } }
+    if (r.trend === 'closing') { txt('الفرق بيقرب: ' + r.a.name + ' كسب '); dlt(r.a.delta); gain(r.b.name, r.b.delta); txt(' في آخر ٧ أيام مسجلة.'); }
+    else if (r.trend === 'opening') { txt('الفرق بيزيد: ' + r.a.name + ' كسب '); dlt(r.a.delta); gain(r.b.name, r.b.delta); txt(' في آخر ٧ أيام مسجلة.'); }
+    else if (r.trend === 'flat') {
+      if (r.a.delta === 0) { txt('الفرق ثابت: مفيش منصة كسبت في آخر ٧ أيام مسجلة.'); }
+      else { txt('الفرق ثابت: الاتنين كسبوا '); dlt(r.a.delta); txt(' في آخر ٧ أيام مسجلة.'); }
+    }
     else {
       var miss = [];
       if (r.a.delta === null) { miss.push(r.a.name); }
@@ -339,7 +345,7 @@
         if (!r.b.fresh) { stale.push(r.b.name); }
         txt('الفرق مش مقارنة نضيفة: رقم ' + stale.join(' و') + ' أقدم من يوم، ومفيش حكم على الاتجاه لحد قراءة جديدة.');
       } else if (miss.length) {
-        txt('مفيش قراءتين لـ' + miss.join(' و') + ' في آخر ٧ قراءات، فمش بنقول الفرق بيقرب ولا بيزيد.');
+        txt('مفيش قراءتين لـ' + miss.join(' و') + ' في آخر ٧ أيام مسجلة، فمش بنقول الفرق بيقرب ولا بيزيد.');
       } else {
         txt('لسه بنجمّع قراءات كفاية للحكم على الفرق.');
       }
