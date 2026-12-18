@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-18T12:47:25.788Z",
+ "updated_at": "2026-12-18T13:07:25.530Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-18T12:47:25.788Z"
+     "read_at": "2026-12-18T13:07:25.530Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3487,
+     "value": 3499,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-18T12:47:25.788Z",
+     "read_at": "2026-12-18T13:07:25.530Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -75,7 +75,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 130
+       "value": 136
       },
       {
        "label": "إعجابات",
@@ -91,7 +91,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1014
+       "value": 1020
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-18T12:47:25.788Z",
+   "read_at": "2026-12-18T13:07:25.530Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-18T12:47:25.788Z"
+     "read_at": "2026-12-18T13:07:25.530Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-18T12:47:25.788Z",
+   "read_at": "2026-12-18T13:07:25.530Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-18T12:47:25.788Z"
+     "read_at": "2026-12-18T13:07:25.530Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-18T12:47:25.788Z"
+     "read_at": "2026-12-18T13:07:25.530Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 17,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-18T12:47:25.788Z"
+     "read_at": "2026-12-18T13:07:25.530Z"
     }
    ],
-   "read_at": "2026-12-18T12:47:25.788Z",
+   "read_at": "2026-12-18T13:07:25.530Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-18T12:47:25.788Z"
+     "read_at": "2026-12-18T13:07:25.530Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-18T12:47:25.788Z",
+   "read_at": "2026-12-18T13:07:25.530Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-18T12:47:25.788Z"
+     "read_at": "2026-12-18T13:07:25.530Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-18T12:47:25.788Z",
+   "read_at": "2026-12-18T13:07:25.530Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-18T12:47:25.788Z"
+     "read_at": "2026-12-18T13:07:25.530Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 157,
+     "value": 149,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-18T12:47:25.788Z",
+     "read_at": "2026-12-18T13:07:25.530Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Japan's State-Backed AI Ships First Models",
+     "url": "https://www.youtube.com/shorts/efNfdsJe_Y4",
+     "date": "2026-12-18T12:49:38+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Huawei Aims to Double AI Chips in 2027",
      "url": "https://www.youtube.com/shorts/6mx59zyb2zc",
@@ -1317,21 +1329,9 @@
        "value": 22
       }
      ]
-    },
-    {
-     "title": "NHN Payco Breach Exposes 6 Million Users",
-     "url": "https://www.youtube.com/shorts/lNVRkdzzMiw",
-     "date": "2026-12-08T06:30:03+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 8
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-18T12:47:25.788Z",
+   "read_at": "2026-12-18T13:07:25.530Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
