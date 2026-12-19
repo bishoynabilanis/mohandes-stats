@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-19T07:07:26.221Z",
+ "updated_at": "2026-12-19T07:27:20.121Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T05:07:22.329Z"
+     "read_at": "2026-12-19T07:27:20.121Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3541,
+     "value": 3543,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T05:07:22.329Z",
+     "read_at": "2026-12-19T07:27:20.121Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -91,7 +91,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1038
+       "value": 1039
       },
       {
        "label": "إعجابات",
@@ -139,7 +139,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 193
+       "value": 194
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-19T05:07:22.329Z",
+   "read_at": "2026-12-19T07:27:20.121Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T07:07:26.221Z"
+     "read_at": "2026-12-19T07:27:20.121Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-19T07:07:26.221Z",
+   "read_at": "2026-12-19T07:27:20.121Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T07:07:26.221Z"
+     "read_at": "2026-12-19T07:27:20.121Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T07:07:26.221Z"
+     "read_at": "2026-12-19T07:27:20.121Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 17,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T07:07:26.221Z"
+     "read_at": "2026-12-19T07:27:20.121Z"
     }
    ],
-   "read_at": "2026-12-19T07:07:26.221Z",
+   "read_at": "2026-12-19T07:27:20.121Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T07:07:26.221Z"
+     "read_at": "2026-12-19T07:27:20.121Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-19T07:07:26.221Z",
+   "read_at": "2026-12-19T07:27:20.121Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T07:07:26.221Z"
+     "read_at": "2026-12-19T07:27:20.121Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-19T07:07:26.221Z",
+   "read_at": "2026-12-19T07:27:20.121Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T05:47:32.974Z"
+     "read_at": "2026-12-19T07:27:20.121Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 151,
+     "value": 129,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T05:47:32.974Z",
+     "read_at": "2026-12-19T07:27:20.121Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Anthropic Closes Above $2 Trillion",
+     "url": "https://www.youtube.com/shorts/FAV3N_pprRE",
+     "date": "2026-12-19T06:30:09+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Japan's State-Backed AI Ships First Models",
      "url": "https://www.youtube.com/shorts/efNfdsJe_Y4",
@@ -1317,21 +1329,9 @@
        "value": 14
       }
      ]
-    },
-    {
-     "title": "Nestle, Bunge Drop First Resources Palm Oil",
-     "url": "https://www.youtube.com/shorts/K3v10Rxxbu0",
-     "date": "2026-12-08T07:16:01+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 22
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-19T05:47:32.974Z",
+   "read_at": "2026-12-19T07:27:20.121Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
