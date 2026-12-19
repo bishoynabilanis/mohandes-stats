@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-19T16:07:34.803Z",
+ "updated_at": "2026-12-19T16:27:19.751Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T16:07:34.803Z"
+     "read_at": "2026-12-19T16:27:19.751Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3556,
+     "value": 3553,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T16:07:34.803Z",
+     "read_at": "2026-12-19T16:27:19.751Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -75,7 +75,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 156
+       "value": 154
       },
       {
        "label": "إعجابات",
@@ -203,7 +203,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 137
+       "value": 136
       },
       {
        "label": "إعجابات",
@@ -283,7 +283,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 42
+       "value": 41
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-19T16:07:34.803Z",
+   "read_at": "2026-12-19T16:27:19.751Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T16:07:34.803Z"
+     "read_at": "2026-12-19T16:27:19.751Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-19T16:07:34.803Z",
+   "read_at": "2026-12-19T16:27:19.751Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T16:07:34.803Z"
+     "read_at": "2026-12-19T16:27:19.751Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T16:07:34.803Z"
+     "read_at": "2026-12-19T16:27:19.751Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 17,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T16:07:34.803Z"
+     "read_at": "2026-12-19T16:27:19.751Z"
     }
    ],
-   "read_at": "2026-12-19T16:07:34.803Z",
+   "read_at": "2026-12-19T16:27:19.751Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T16:07:34.803Z"
+     "read_at": "2026-12-19T16:27:19.751Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-19T16:07:34.803Z",
+   "read_at": "2026-12-19T16:27:19.751Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T16:07:34.803Z"
+     "read_at": "2026-12-19T16:27:19.751Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-19T16:07:34.803Z",
+   "read_at": "2026-12-19T16:27:19.751Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T16:07:34.803Z"
+     "read_at": "2026-12-19T16:27:19.751Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 115,
+     "value": 99,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-19T16:07:34.803Z",
+     "read_at": "2026-12-19T16:27:19.751Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Micron Falls 6.2% Despite Record Revenue",
+     "url": "https://www.youtube.com/shorts/5sxSfOhdL5o",
+     "date": "2026-12-19T16:00:39+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Second Google Engineer Quits Over AI Safety",
      "url": "https://www.youtube.com/shorts/y22r2o7avKU",
@@ -1317,21 +1329,9 @@
        "value": 1
       }
      ]
-    },
-    {
-     "title": "ASML Warns US Bill Could Curb China Sales",
-     "url": "https://www.youtube.com/shorts/uuZJmEg1QRk",
-     "date": "2026-12-09T16:41:02+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 16
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-19T16:07:34.803Z",
+   "read_at": "2026-12-19T16:27:19.751Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
