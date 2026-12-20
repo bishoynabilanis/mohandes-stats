@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-20T07:47:20.003Z",
+ "updated_at": "2026-12-20T08:07:36.296Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T05:27:20.533Z"
+     "read_at": "2026-12-20T08:07:36.296Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 3579,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T05:27:20.533Z",
+     "read_at": "2026-12-20T08:07:36.296Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-20T05:27:20.533Z",
+   "read_at": "2026-12-20T08:07:36.296Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T07:47:20.003Z"
+     "read_at": "2026-12-20T08:07:36.296Z"
     }
    ],
-   "read_at": "2026-12-20T07:47:20.003Z",
+   "read_at": "2026-12-20T08:07:36.296Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T07:47:20.003Z"
+     "read_at": "2026-12-20T08:07:36.296Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T07:47:20.003Z"
+     "read_at": "2026-12-20T08:07:36.296Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T07:47:20.003Z"
+     "read_at": "2026-12-20T08:07:36.296Z"
     }
    ],
-   "read_at": "2026-12-20T07:47:20.003Z",
+   "read_at": "2026-12-20T08:07:36.296Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T07:47:20.003Z"
+     "read_at": "2026-12-20T08:07:36.296Z"
     }
    ],
-   "read_at": "2026-12-20T07:47:20.003Z",
+   "read_at": "2026-12-20T08:07:36.296Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T07:47:20.003Z"
+     "read_at": "2026-12-20T08:07:36.296Z"
     }
    ],
-   "read_at": "2026-12-20T07:47:20.003Z",
+   "read_at": "2026-12-20T08:07:36.296Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,55 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T05:47:20.230Z"
+     "read_at": "2026-12-20T08:07:36.296Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 99,
+     "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T05:47:20.230Z",
+     "read_at": "2026-12-20T08:07:36.296Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Houthis Hit Saudi Power Station a Second Time",
+     "url": "https://www.youtube.com/shorts/NXXYcv8dLQU",
+     "date": "2026-12-20T07:40:27+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "Bangladesh Clashes Kill at Least Seven",
+     "url": "https://www.youtube.com/shorts/Uu0x_Mak73o",
+     "date": "2026-12-20T06:50:01+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "title": "Israel's New Government Hit by Mass Protests",
+     "url": "https://www.youtube.com/shorts/vIBgPsfaR5s",
+     "date": "2026-12-20T06:00:02+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Micron Falls 6.2% Despite Record Revenue",
      "url": "https://www.youtube.com/shorts/5sxSfOhdL5o",
@@ -527,45 +563,9 @@
        "value": 0
       }
      ]
-    },
-    {
-     "title": "Wells Fargo Plans Layoffs After Christmas",
-     "url": "https://www.youtube.com/shorts/y2i0goen02U",
-     "date": "2026-12-10T07:50:14+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 85
-      }
-     ]
-    },
-    {
-     "title": "Fed Raises Rates, Sees More Hikes in 2027",
-     "url": "https://www.youtube.com/shorts/bKNb57JZHgg",
-     "date": "2026-12-10T06:31:01+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 1
-      }
-     ]
-    },
-    {
-     "title": "Lululemon Cuts Forecast, Exits Footwear",
-     "url": "https://www.youtube.com/shorts/UcsSlYRCO-Y",
-     "date": "2026-12-10T06:00:02+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 1
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-20T05:47:20.230Z",
+   "read_at": "2026-12-20T08:07:36.296Z",
    "state": "ok"
   }
  ]
