@@ -27,6 +27,9 @@ By hand: `node tools/build.js` (after editing `owner.json`), and for a raw reach
 - `tests/contrast-test.js`: text 4.5:1 and graphics 3:1 (bad modes `CONTRAST_BAD=1..2` must fail).
 - `tests/gap-test.js`: the two-platform gap card (which two, the real difference, the 7-reading change, and every case where it refuses a trend) (bad modes `GAP_BAD=1..6` must fail).
 - `tests/gap-browser-test.js`: the same card in real headless Chrome at 390px — two sides, the gap, both reading times, hidden when only one platform has a reading, no closing/opening claim from an old reading, no sideways scroll and no text under 14px (bad modes `GAP_BROWSER_BAD=1..2` must fail).
+- `tests/histo-test.js`: the daily gain histogram — which gains land in which bucket, a day with no reading skipped (never a zero), a drop counted apart, and the 14-day minimum before it draws (bad modes `HISTO_BAD=1..6` must fail).
+- `tests/timeline-test.js`: the video timeline — each video's first-week gain, a video with too few in-week readings counted as missing data (never zero), the 3-video minimum, and publish order (bad modes `TL_BAD=1..6` must fail).
+- `tests/cards-browser-test.js`: both cards in real headless Chrome at 390px — the real numbers, the bar order, the early state before enough days or videos, no sideways scroll and no text under 14px (bad modes `CARDS_BAD=1..3` must fail).
 
 ## Credits
 Font: Noto Kufi Arabic, SIL Open Font License (see `OFL-NotoKufiArabic.txt`).
