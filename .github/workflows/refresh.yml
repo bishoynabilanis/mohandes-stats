@@ -1,7 +1,7 @@
 name: refresh-numbers
 on:
   schedule:
-    - cron: '7,27,47 * * * *'
+    - cron: '13,33,53 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -15,8 +15,8 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 20
       - name: Tests must pass before anything is built
@@ -40,6 +40,17 @@ jobs:
           git add public.json data.json history.json
           if git diff --cached --quiet; then echo "nothing to commit"; else
             git commit -m "numbers update"
-            git pull --rebase
+            # A scheduled run can start seconds after a dispatched one and check out
+            # the commit from before that run's push, so the rebase can conflict on
+            # the very files both runs wrote (run 50564953959). If the rebase is what
+            # failed, the other run already refreshed the numbers: keep its values.
+            if ! git pull --rebase; then
+              if git rebase --abort 2>/dev/null; then
+                echo "another run refreshed first"
+                exit 0
+              fi
+              echo "pull failed, not a rebase conflict"
+              exit 1
+            fi
             git push
           fi
