@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-20T08:27:37.060Z",
+ "updated_at": "2026-12-20T08:47:20.446Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T08:27:37.060Z"
+     "read_at": "2026-12-20T08:47:20.446Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 3579,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T08:27:37.060Z",
+     "read_at": "2026-12-20T08:47:20.446Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-20T08:27:37.060Z",
+   "read_at": "2026-12-20T08:47:20.446Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T08:27:37.060Z"
+     "read_at": "2026-12-20T08:47:20.446Z"
     }
    ],
-   "read_at": "2026-12-20T08:27:37.060Z",
+   "read_at": "2026-12-20T08:47:20.446Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T08:27:37.060Z"
+     "read_at": "2026-12-20T08:47:20.446Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T08:27:37.060Z"
+     "read_at": "2026-12-20T08:47:20.446Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T08:27:37.060Z"
+     "read_at": "2026-12-20T08:47:20.446Z"
     }
    ],
-   "read_at": "2026-12-20T08:27:37.060Z",
+   "read_at": "2026-12-20T08:47:20.446Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T08:27:37.060Z"
+     "read_at": "2026-12-20T08:47:20.446Z"
     }
    ],
-   "read_at": "2026-12-20T08:27:37.060Z",
+   "read_at": "2026-12-20T08:47:20.446Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T08:27:37.060Z"
+     "read_at": "2026-12-20T08:47:20.446Z"
     }
    ],
-   "read_at": "2026-12-20T08:27:37.060Z",
+   "read_at": "2026-12-20T08:47:20.446Z",
    "state": "ok"
   },
   {
@@ -371,7 +371,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T08:27:37.060Z"
+     "read_at": "2026-12-20T08:47:20.446Z"
     },
     {
      "key": "views_last_15_videos",
@@ -379,11 +379,23 @@
      "value": 13,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-20T08:27:37.060Z",
+     "read_at": "2026-12-20T08:47:20.446Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Anthropic Blocks Claude Pretraining Research",
+     "url": "https://www.youtube.com/shorts/y1rlLOfCKZc",
+     "date": "2026-12-20T08:30:14+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Houthis Hit Saudi Power Station a Second Time",
      "url": "https://www.youtube.com/shorts/NXXYcv8dLQU",
@@ -551,21 +563,9 @@
        "value": 1
       }
      ]
-    },
-    {
-     "title": "US Jobless Sites Hit: Suspected Cyberattack",
-     "url": "https://www.youtube.com/shorts/NfTijOrAAFE",
-     "date": "2026-12-10T08:33:00+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 0
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-20T08:27:37.060Z",
+   "read_at": "2026-12-20T08:47:20.446Z",
    "state": "ok"
   }
  ]
