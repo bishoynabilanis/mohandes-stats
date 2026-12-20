@@ -51,7 +51,7 @@ function dump(url) {
     });
   });
 }
-function base() { var d = JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8')); if (bad === '8') { d.platforms.forEach(function (p) { if (p.id === 'blogger') { p.notes = ['مجموع مشاهدات المقالات 266 أقل من إجمالي المدونة 291.']; } }); } var now = new Date().toISOString(); d.updated_at = now; d.platforms.forEach(function (p) { if (p.read_at) { p.read_at = now; } p.metrics.forEach(function (m) { if (m.read_at) { m.read_at = now; } }); }); return d; }
+function base() { var d = JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8')); /* the real data.json carries per-platform flags (stuck, best_week) that a case sets for itself: clear them so a live number never decides a fixture */ d.platforms.forEach(function (p) { delete p.stuck; delete p.best_week; }); if (bad === '8') { d.platforms.forEach(function (p) { if (p.id === 'blogger') { p.notes = ['مجموع مشاهدات المقالات 266 أقل من إجمالي المدونة 291.']; } }); } var now = new Date().toISOString(); d.updated_at = now; d.platforms.forEach(function (p) { if (p.read_at) { p.read_at = now; } p.metrics.forEach(function (m) { if (m.read_at) { m.read_at = now; } }); }); return d; }
 function probe(dom) { var m = /data-probe="([^"]*)"/.exec(dom); if (!m) { return null; } return JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')); }
 function text(dom) { return dom.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' '); }
 function cardHtml(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 0) { return ''; } var j = dom.indexOf('</a>', i); return dom.slice(i, j); }
