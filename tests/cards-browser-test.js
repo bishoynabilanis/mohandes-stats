@@ -2,7 +2,7 @@
    الصفحة بتشتغل جوه iframe بعرض 390 بالظبط، والاختبار بيتأكد: الكارتين بيظهروا بالأرقام الحقيقية،
    الأعمدة/المستطيلات على قد البيانات، مفيش سكرول أفقي ولا عنصر طالع بره الشاشة، ومفيش خط أصغر من 14،
    وفي أول التسجيل الكارتين بيقولوا "لسه بدري" بدل ما يرسموا شكل من يومين.
-   Run: node tests/cards-browser-test.js   (CARDS_BAD=1..3 must each FAIL) */
+   Run: node tests/cards-browser-test.js   (CARDS_BAD=1..4 must each FAIL) */
 'use strict';
 const assert = require('node:assert/strict');
 const http = require('node:http');
@@ -26,6 +26,8 @@ const TL_LINE = 'var tle = timelineEl(d); if (tle) { frag.appendChild(tle); }';
 if (bad === '1') app = mustReplace(app, HISTO_LINE, '', '1');
 if (bad === '2') app = mustReplace(app, TL_LINE, '', '2');
 if (bad === '3') app = mustReplace(app, "if (r.waiting) {\n      sec.appendChild(h('p', { class: 'histowait'", "if (false) {\n      sec.appendChild(h('p', { class: 'histowait'", '3');
+/* 4: the old bug — the full ISO publish timestamp concatenated onto a date-only string, so the range renders blank. */
+if (bad === '4') app = mustReplace(app, "function dayOf(v) { return dayNb(String(v).slice(0, 10) + 'T12:00:00+04:00'); }", "function dayOf(v) { return dayNb(v + 'T12:00:00+04:00'); }", '4');
 
 /* فيديوهات يوتيوب بأيام نشر حقيقية: كل واحد ليه قراءتين على الأقل في أول أسبوع. */
 const V1 = 'https://www.youtube.com/shorts/aaaaaaaaaaa', V2 = 'https://www.youtube.com/shorts/bbbbbbbbbbb', V3 = 'https://www.youtube.com/shorts/ccccccccccc';
@@ -110,6 +112,13 @@ async function probe(kind) {
   check(/الأعلى/.test(tl.textContent) && /90/.test(tl.textContent), 'the top video is named with its real views');
   check(!/بيانات ناقصة/.test(tl.textContent), 'no missing-data note when every video has two in-week readings');
   check(/3 فيديو/.test(tl.querySelector('.tlmeta').textContent), 'the card counts the three videos');
+  /* المدى لازم يطلع بتواريخ حقيقية: نقاط المحور بتيجي بتوقيت نشر كامل (ISO)، ولو اتقصّش غلط السطر بيطلع فاضي. */
+  const metaTxt = tl.querySelector('.tlmeta').textContent;
+  const range = (metaTxt.match(/المدى:[^·]*/) || [''])[0];
+  check(/\d/.test(range) && /ديسمبر/.test(range), 'the range line shows the real publish dates (saw "' + range.trim() + '")');
+  check(!/المدى:\s*[-–]/.test(range), 'the range line is not blank');
+  const aria = tl.querySelector('.tlsvg').getAttribute('aria-label');
+  check(/فيديو من .*\d.* لـ.*\d/.test(aria), 'the chart label carries both dates (saw "' + aria.slice(0, 60) + '")');
   const href = tl.querySelector('.tltitle').getAttribute('href');
   check(href === 'https://www.youtube.com/shorts/aaaaaaaaaaa', 'the top video links to the real video (saw ' + href + ')');
   /* 390px: مفيش سكرول أفقي جوه الكارتين، مفيش عنصر طالع بره الشاشة، ومفيش خط أصغر من 14. */
