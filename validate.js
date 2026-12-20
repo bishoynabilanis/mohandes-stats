@@ -262,5 +262,66 @@
     else { var diff = sa.delta - sb.delta; trend = diff > 0 ? 'opening' : (diff < 0 ? 'closing' : 'flat'); }
     return { a: sa, b: sb, gap: sa.value - sb.value, trend: trend, why: why, from: win.length ? win[0] : null, to: win.length ? win[win.length - 1] : null };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap }; }
+  /* الزيادة اليومية شكلها إيه؟ The day-to-day subscriber gains, bucketed, so a single total cannot hide whether a normal day
+     is 0-1 or 5-6. A gain counts only between readings on back-to-back days: the same gain spread over a gap is not a daily
+     gain. A drop is not a gain and never enters a bucket (the counter-drop card explains those). Under HISTO_MIN_DAYS
+     measured days there is no shape to show: waiting with the real count, never a made-up distribution. */
+  var HISTO_MIN_DAYS = 14, HISTO_BUCKETS = [[0, 1], [2, 3], [4, 6], [7, null]];
+  function gainBuckets(days, key) {
+    if (!Array.isArray(days) || typeof key !== 'string') { return null; }
+    var pts = [];
+    days.forEach(function (d) {
+      if (d && typeof d.date === 'string' && !isNaN(Date.parse(d.date)) && d.counts && typeof d.counts[key] === 'number' && isFinite(d.counts[key])) { pts.push({ date: d.date, v: d.counts[key] }); }
+    });
+    pts.sort(function (a, b) { return Date.parse(a.date) - Date.parse(b.date); });
+    var gains = [], drops = 0;
+    for (var i = 1; i < pts.length; i++) {
+      if (Date.parse(pts[i].date) - Date.parse(pts[i - 1].date) !== 86400000) { continue; }
+      var g = pts[i].v - pts[i - 1].v;
+      if (g < 0) { drops++; continue; }
+      gains.push({ date: pts[i].date, g: g });
+    }
+    if (gains.length < HISTO_MIN_DAYS) { return { waiting: true, days: gains.length, drops: drops }; }
+    var buckets = HISTO_BUCKETS.map(function (b) { return { from: b[0], to: b[1], count: 0 }; });
+    gains.forEach(function (x) { for (var k = 0; k < buckets.length; k++) { if (x.g >= buckets[k].from && (buckets[k].to === null || x.g <= buckets[k].to)) { buckets[k].count++; break; } } });
+    var vals = gains.map(function (x) { return x.g; }).sort(function (a, b) { return a - b; });
+    var mid = Math.floor(vals.length / 2), median = vals.length % 2 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
+    return { waiting: false, days: gains.length, drops: drops, buckets: buckets, median: median, max: vals[vals.length - 1], from: gains[0].date, to: gains[gains.length - 1].date };
+  }
+  /* الفيديوهات على المحور الزمني: each video's publish day against the views it collected inside its first week of recorded
+     readings. Only readings inside [publish, publish+7d] count, and a video needs two of them at least a day apart; anything
+     less is "بيانات ناقصة", never a zero. Under TIMELINE_MIN videos with real coverage the card waits with the real counts. */
+  var TIMELINE_MIN = 3;
+  function videoTimeline(days, items) {
+    if (!Array.isArray(items)) { return null; }
+    var snaps = [];
+    (Array.isArray(days) ? days : []).forEach(function (d) {
+      if (d && typeof d.date === 'string' && !isNaN(Date.parse(d.date)) && d.videos && typeof d.videos === 'object') { snaps.push(d); }
+    });
+    snaps.sort(function (a, b) { return Date.parse(a.date) - Date.parse(b.date); });
+    var dated = items.filter(function (it) { return it && typeof it.url === 'string' && isTime(it.date); });
+    if (!dated.length) { return null; }
+    var pts = [], missing = 0;
+    dated.forEach(function (it) {
+      /* The week starts at the publish DAY, not the publish instant: a daily reading stamped 00:00 must still be inside it. */
+      var pubDay = it.date.slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(pubDay)) { missing++; return; }
+      var pub = Date.parse(pubDay + 'T00:00:00Z'), end = pub + 7 * 86400000, seen = [];
+      snaps.forEach(function (d) {
+        var r = d.videos[it.url]; if (!r || typeof r.v !== 'number' || !isFinite(r.v)) { return; }
+        var t = Date.parse(d.date); if (t < pub || t > end) { return; }
+        seen.push({ date: d.date, v: r.v });
+      });
+      if (seen.length < 2 || Date.parse(seen[seen.length - 1].date) - Date.parse(seen[0].date) < 86400000) { missing++; return; }
+      var gain = seen[seen.length - 1].v - seen[0].v;
+      if (gain < 0) { missing++; return; }
+      pts.push({ url: it.url, title: typeof it.title === 'string' ? it.title : '', date: it.date, views: gain, readings: seen.length });
+    });
+    if (pts.length < TIMELINE_MIN) { return { waiting: true, measured: pts.length, missing: missing, days: snaps.length }; }
+    pts.sort(function (a, b) { return Date.parse(a.date) - Date.parse(b.date); });
+    var maxViews = pts.reduce(function (m, x) { return Math.max(m, x.views); }, 0);
+    return { waiting: false, points: pts, missing: missing, maxViews: maxViews, from: pts[0].date, to: pts[pts.length - 1].date };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline }; }
 })(typeof self !== 'undefined' ? self : this);
