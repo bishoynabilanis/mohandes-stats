@@ -39,7 +39,9 @@
     var d = Math.round(hh / 24); return 'من ' + plural(d, 'يوم', 'يومين', 'أيام', 'يوم');
   }
   function day(iso) { try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', timeZone: 'Asia/Dubai' }).format(new Date(iso)); } catch (e) { return ''; } }
-  function dayNb(iso) { return day(iso).replace(' ', '\u00A0'); } /* رقم اليوم والشهر كلمة واحدة عند الالتفاف: السطر ميخلّيش الشهر لوحده (Saif/Yasser) */
+  function dayNb(iso) { return day(iso).replace(' ', '\u00A0'); }
+  /* تاريخ من أي شكل: نقاط المحور الزمني بتيجي بتوقيت النشر الكامل (ISO)، وdayNb محتاج يوم بس. */
+  function dayOf(v) { return dayNb(String(v).slice(0, 10) + 'T12:00:00+04:00'); } /* رقم اليوم والشهر كلمة واحدة عند الالتفاف: السطر ميخلّيش الشهر لوحده (Saif/Yasser) */
   /* لون الكارت بيتحدد بأقدم رقم ظاهر عليه، مش بأحدث قراءة: رقم اتقري من ساعة ما يخبّيش رقم عنده يومين.
      نفس حدود البناء: الرقم العام بيتقري كل ساعة (أخضر لحد ٢٦ ساعة)، رقم صاحب الحساب طازج لحد ٤٨ ساعة (أصفر)، بعدها أحمر. */
   function worstAge(p, now) {
@@ -270,7 +272,7 @@
       sec.appendChild(h('p', { class: 'ltwait', text: 'لسه بنجمّع القراءات اليومية للفيديوهات' + (r.days ? ' (اتسجّل ' + plural(r.days, 'يوم واحد', 'يومين', 'أيام', 'يوم') + ')' : '') + '. أول مقارنة تظهر بعد يومين من التسجيل، ولما يبقى فيه 3 فيديوهات على الأقل ليها قراءتين.' }));
       return sec;
     }
-    sec.appendChild(h('p', { class: 'ltnote', text: 'فيديوهات عدّى عليها أسبوع أو أكتر ولسه بتكسب مشاهدات - المدى المتسجّل: ' + plural(r.spanDays, 'يوم واحد', 'يومين', 'أيام', 'يوم') + ' (' + dayNb(r.from + 'T12:00:00+04:00') + ' - ' + dayNb(r.to + 'T12:00:00+04:00') + ').' }));
+    sec.appendChild(h('p', { class: 'ltnote', text: 'فيديوهات عدّى عليها أسبوع أو أكتر ولسه بتكسب مشاهدات - المدى المتسجّل: ' + plural(r.spanDays, 'يوم واحد', 'يومين', 'أيام', 'يوم') + ' (' + dayOf(r.from) + ' - ' + dayOf(r.to) + ').' }));
     if (!r.videos.length) {
       sec.appendChild(h('p', { class: 'ltwait', text: 'مفيش فيديو قديم كسب مشاهدات في المدى ده. أول ما حاجة تتحرك هتظهر هنا.' }));
       return sec;
@@ -316,7 +318,7 @@
       h('span', { class: 'badelta up', dir: 'ltr', text: fmt(r.median) }),
       h('span', { text: ' في اليوم · أعلى يوم ' }),
       h('span', { class: 'badelta up', dir: 'ltr', text: '+' + fmt(r.max) }),
-      h('span', { text: ' · ' + plural(r.days, 'يوم متسجّل', 'يومين متسجلين', 'أيام متسجلة', 'يوم متسجّل') + ' من ' + dayNb(r.from + 'T12:00:00+04:00') + ' لـ' + dayNb(r.to + 'T12:00:00+04:00') })
+      h('span', { text: ' · ' + plural(r.days, 'يوم متسجّل', 'يومين متسجلين', 'أيام متسجلة', 'يوم متسجّل') + ' من ' + dayOf(r.from) + ' لـ' + dayOf(r.to) })
     ]));
     if (r.drops) { sec.appendChild(h('p', { class: 'histodrop', text: 'وفيه ' + plural(r.drops, 'يوم واحد', 'يومين', 'أيام', 'يوم') + ' نزل فيه الرقم - مش داخل الشكل.' })); }
     return sec;
@@ -348,7 +350,7 @@
       rects += '<rect x="' + bx + '" y="' + (H - 18 - bh) + '" width="' + bw + '" height="' + bh + '" rx="2"/>';
       if (i === 0 || i === r.points.length - 1 || x.views === r.maxViews) { labels += '<text x="' + (bx + bw / 2) + '" y="' + (H - 5) + '" text-anchor="middle">' + (x.views === r.maxViews ? fmt(x.views) : '') + '</text>'; }
     });
-    var svg = '<svg class="tlsvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + r.points.length + ' فيديو من ' + dayNb(r.from + 'T12:00:00+04:00') + ' لـ' + dayNb(r.to + 'T12:00:00+04:00') + '، أعلاها ' + fmt(r.maxViews) + ' مشاهدة في أول أسبوع">' + rects + labels + '<line x1="' + PAD + '" y1="' + (H - 18) + '" x2="' + (W - PAD) + '" y2="' + (H - 18) + '"/></svg>';
+    var svg = '<svg class="tlsvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + r.points.length + ' فيديو من ' + dayOf(r.from) + ' لـ' + dayOf(r.to) + '، أعلاها ' + fmt(r.maxViews) + ' مشاهدة في أول أسبوع">' + rects + labels + '<line x1="' + PAD + '" y1="' + (H - 18) + '" x2="' + (W - PAD) + '" y2="' + (H - 18) + '"/></svg>';
     sec.appendChild(h('div', { class: 'tlwrap', html: svg }));
     var best = r.points.reduce(function (m, x) { return (!m || x.views > m.views) ? x : m; }, null);
     if (best) {
@@ -359,7 +361,7 @@
         h('span', { text: ' ' + vword(best.views) + ' في أول أسبوع' })
       ]));
     }
-    sec.appendChild(h('p', { class: 'tlmeta' }, [h('span', { text: 'المدى: ' + dayNb(r.from + 'T12:00:00+04:00') + ' - ' + dayNb(r.to + 'T12:00:00+04:00') + ' · ' + plural(r.points.length, 'فيديو واحد', 'فيديوهين', 'فيديوهات', 'فيديو') }), r.missing ? h('span', { class: 'tlmiss', text: ' · ' + fmt(r.missing) + ' بيانات ناقصة (أقل من قراءتين في أول أسبوع)' }) : null]));
+    sec.appendChild(h('p', { class: 'tlmeta' }, [h('span', { text: 'المدى: ' + dayOf(r.from) + ' - ' + dayOf(r.to) + ' · ' + plural(r.points.length, 'فيديو واحد', 'فيديوهين', 'فيديوهات', 'فيديو') }), r.missing ? h('span', { class: 'tlmiss', text: ' · ' + fmt(r.missing) + ' بيانات ناقصة (أقل من قراءتين في أول أسبوع)' }) : null]));
     return sec;
   }
 
