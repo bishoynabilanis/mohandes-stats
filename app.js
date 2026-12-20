@@ -286,6 +286,83 @@
     return sec;
   }
 
+  /* الزيادة اليومية شكلها إيه؟: the shape of the day-to-day subscriber gains (validate.js gainBuckets owns every rule).
+     A single total hides whether a normal day is 0-1 or 5-6; this shows the distribution, the median, and how many days the
+     counter went down (those are not gains and stay out of the bars). Under 14 measured days it says so instead of drawing. */
+  function histoEl() {
+    var hist = state.hist; if (!histOk(hist)) { return null; }
+    var r = window.StatsValidate.gainBuckets(hist.days, 'youtube.subscribers');
+    if (!r) { return null; }
+    var sec = h('section', { class: 'histocard', 'aria-labelledby': 'histoh' });
+    sec.appendChild(h('h2', { id: 'histoh', text: 'الزيادة اليومية شكلها إيه؟' }));
+    sec.appendChild(h('p', { class: 'histonote', text: 'زيادة مشتركين يوتيوب في اليوم، من القراءات اليومية. اليوم اللي قبله مفيش قراءة مش بيتحسب - الزيادة موزّعة على فجوة مش زيادة يومية.' }));
+    if (r.waiting) {
+      sec.appendChild(h('p', { class: 'histowait', text: 'لسه بنجمّع الأيام' + (r.days ? ' (اتسجّل ' + plural(r.days, 'يوم واحد', 'يومين', 'أيام', 'يوم') + ')' : '') + '. الشكل يظهر بعد 14 يوم متسجّل على يومين ورا بعض.' }));
+      return sec;
+    }
+    var maxCount = r.buckets.reduce(function (m, b) { return Math.max(m, b.count); }, 0);
+    var bars = h('ul', { class: 'histobars' });
+    r.buckets.forEach(function (b) {
+      var pct = maxCount ? Math.round(b.count / maxCount * 100) : 0;
+      bars.appendChild(h('li', null, [
+        h('span', { class: 'histon', dir: 'ltr', text: fmt(b.count) }),
+        h('span', { class: 'histotrack' }, [h('span', { class: 'histofill', style: 'height:' + Math.max(b.count ? 4 : 0, pct) + '%' })]),
+        h('span', { class: 'histolab', dir: 'ltr', text: b.to === null ? b.from + '+' : b.from + '-' + b.to })
+      ]));
+    });
+    sec.appendChild(bars);
+    sec.appendChild(h('p', { class: 'histometa' }, [
+      h('span', { text: 'الوسيط: ' }),
+      h('span', { class: 'badelta up', dir: 'ltr', text: fmt(r.median) }),
+      h('span', { text: ' في اليوم · أعلى يوم ' }),
+      h('span', { class: 'badelta up', dir: 'ltr', text: '+' + fmt(r.max) }),
+      h('span', { text: ' · ' + plural(r.days, 'يوم متسجّل', 'يومين متسجلين', 'أيام متسجلة', 'يوم متسجّل') + ' من ' + dayNb(r.from + 'T12:00:00+04:00') + ' لـ' + dayNb(r.to + 'T12:00:00+04:00') })
+    ]));
+    if (r.drops) { sec.appendChild(h('p', { class: 'histodrop', text: 'وفيه ' + plural(r.drops, 'يوم واحد', 'يومين', 'أيام', 'يوم') + ' نزل فيه الرقم - مش داخل الشكل.' })); }
+    return sec;
+  }
+
+  /* الفيديوهات على المحور الزمني: publish day against the views each video collected inside its first recorded week
+     (validate.js videoTimeline owns the window and the refusals). Videos without two readings a day apart are counted as
+     "بيانات ناقصة", never drawn at zero; under 3 measured videos the card waits with the real numbers. */
+  function timelineEl(d) {
+    var yt = null;
+    d.platforms.forEach(function (x) { if (x.id === 'youtube') { yt = x; } });
+    if (!yt) { return null; }
+    var r = window.StatsValidate.videoTimeline(state.hist && state.hist.days, yt.items || []);
+    if (!r) { return null; }
+    var sec = h('section', { class: 'tlcard', 'aria-labelledby': 'tlh' });
+    sec.appendChild(h('h2', { id: 'tlh', text: 'الفيديوهات على المحور الزمني' }));
+    if (r.waiting) {
+      sec.appendChild(h('p', { class: 'tlnote', text: 'كل فيديو على يوم نشره، وارتفاعه المشاهدات اللي جمعها في أول أسبوع من القراءات.' }));
+      sec.appendChild(h('p', { class: 'tlwait', text: 'لسه بدري: اتقاس ' + fmt(r.measured) + ' فيديو' + (r.missing ? ' و' + fmt(r.missing) + ' مالهمش قراءات كفاية' : '') + '. الرسم يظهر من 3 فيديوهات مقاسة.' }));
+      return sec;
+    }
+    var W = 300, H = 96, PAD = 6, t0 = Date.parse(r.from), t1 = Date.parse(r.to), span = Math.max(1, t1 - t0);
+    var bw = Math.max(6, Math.min(22, Math.floor((W - PAD * 2) / Math.max(1, r.points.length * 1.6))));
+    var rects = '', labels = '';
+    r.points.forEach(function (x, i) {
+      var cx = PAD + Math.round((Date.parse(x.date) - t0) / span * (W - PAD * 2));
+      var bh = r.maxViews ? Math.max(2, Math.round(x.views / r.maxViews * (H - 26))) : 2;
+      var bx = Math.min(Math.max(PAD, cx - Math.round(bw / 2)), W - PAD - bw);
+      rects += '<rect x="' + bx + '" y="' + (H - 18 - bh) + '" width="' + bw + '" height="' + bh + '" rx="2"/>';
+      if (i === 0 || i === r.points.length - 1 || x.views === r.maxViews) { labels += '<text x="' + (bx + bw / 2) + '" y="' + (H - 5) + '" text-anchor="middle">' + (x.views === r.maxViews ? fmt(x.views) : '') + '</text>'; }
+    });
+    var svg = '<svg class="tlsvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + r.points.length + ' فيديو من ' + dayNb(r.from + 'T12:00:00+04:00') + ' لـ' + dayNb(r.to + 'T12:00:00+04:00') + '، أعلاها ' + fmt(r.maxViews) + ' مشاهدة في أول أسبوع">' + rects + labels + '<line x1="' + PAD + '" y1="' + (H - 18) + '" x2="' + (W - PAD) + '" y2="' + (H - 18) + '"/></svg>';
+    sec.appendChild(h('div', { class: 'tlwrap', html: svg }));
+    var best = r.points.reduce(function (m, x) { return (!m || x.views > m.views) ? x : m; }, null);
+    if (best) {
+      sec.appendChild(h('p', { class: 'tltop' }, [
+        h('span', { text: 'الأعلى: ' }),
+        h('a', { class: 'tltitle', href: best.url, rel: 'noopener', target: '_blank', dir: 'auto', text: best.title || 'فيديو' }),
+        h('span', { class: 'badelta up', dir: 'ltr', text: ' ' + fmt(best.views) }),
+        h('span', { text: ' ' + vword(best.views) + ' في أول أسبوع' })
+      ]));
+    }
+    sec.appendChild(h('p', { class: 'tlmeta' }, [h('span', { text: 'المدى: ' + dayNb(r.from + 'T12:00:00+04:00') + ' - ' + dayNb(r.to + 'T12:00:00+04:00') + ' · ' + plural(r.points.length, 'فيديو واحد', 'فيديوهين', 'فيديوهات', 'فيديو') }), r.missing ? h('span', { class: 'tlmiss', text: ' · ' + fmt(r.missing) + ' بيانات ناقصة (أقل من قراءتين في أول أسبوع)' }) : null]));
+    return sec;
+  }
+
   /* ---------- strip ---------- */
   function renderStrip() {
     $strip.textContent = '';
@@ -428,6 +505,8 @@
     frag.appendChild(grid);
     var ba = beforeAfterEl(d); if (ba) { frag.appendChild(ba); }
     var lte = longtailEl(d); if (lte) { frag.appendChild(lte); }
+    var hse = histoEl(); if (hse) { frag.appendChild(hse); }
+    var tle = timelineEl(d); if (tle) { frag.appendChild(tle); }
     var about = h('section', { class: 'about' });
     about.appendChild(h('h2', { text: 'عن الأرقام' }));
     var li = h('ul');
