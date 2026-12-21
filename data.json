@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-21T15:47:21.621Z",
+ "updated_at": "2026-12-21T16:07:22.139Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T15:47:21.621Z"
+     "read_at": "2026-12-21T16:07:22.139Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 3622,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T15:47:21.621Z",
+     "read_at": "2026-12-21T16:07:22.139Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-21T15:47:21.621Z",
+   "read_at": "2026-12-21T16:07:22.139Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T15:47:21.621Z"
+     "read_at": "2026-12-21T16:07:22.139Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-21T15:47:21.621Z",
+   "read_at": "2026-12-21T16:07:22.139Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T15:47:21.621Z"
+     "read_at": "2026-12-21T16:07:22.139Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T15:47:21.621Z"
+     "read_at": "2026-12-21T16:07:22.139Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T15:47:21.621Z"
+     "read_at": "2026-12-21T16:07:22.139Z"
     }
    ],
-   "read_at": "2026-12-21T15:47:21.621Z",
+   "read_at": "2026-12-21T16:07:22.139Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T15:47:21.621Z"
+     "read_at": "2026-12-21T16:07:22.139Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-21T15:47:21.621Z",
+   "read_at": "2026-12-21T16:07:22.139Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T15:47:21.621Z"
+     "read_at": "2026-12-21T16:07:22.139Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-21T15:47:21.621Z",
+   "read_at": "2026-12-21T16:07:22.139Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T15:47:21.621Z"
+     "read_at": "2026-12-21T16:07:22.139Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 51,
+     "value": 77,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T15:47:21.621Z",
+     "read_at": "2026-12-21T16:07:22.139Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Serbia Blast: European Investigators Arrive",
+     "url": "https://www.youtube.com/shorts/nYHIgJI1xbw",
+     "date": "2026-12-21T15:45:36+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
     {
      "title": "Iran Says Four Tankers Hit Mines in Hormuz",
      "url": "https://www.youtube.com/shorts/SGCb9NLF_II",
@@ -1254,7 +1266,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 19
+       "value": 48
       }
      ]
     },
@@ -1317,21 +1329,9 @@
        "value": 2
       }
      ]
-    },
-    {
-     "title": "Huawei Aims to Double AI Chips in 2027",
-     "url": "https://www.youtube.com/shorts/6mx59zyb2zc",
-     "date": "2026-12-18T09:30:14+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 4
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-21T15:47:21.621Z",
+   "read_at": "2026-12-21T16:07:22.139Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
