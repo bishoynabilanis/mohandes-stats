@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-21T09:27:17.652Z",
+ "updated_at": "2026-12-21T09:47:20.731Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T09:27:17.652Z"
+     "read_at": "2026-12-21T09:47:20.731Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 3616,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T09:27:17.652Z",
+     "read_at": "2026-12-21T09:47:20.731Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-21T09:27:17.652Z",
+   "read_at": "2026-12-21T09:47:20.731Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T09:27:17.652Z"
+     "read_at": "2026-12-21T09:47:20.731Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-21T09:27:17.652Z",
+   "read_at": "2026-12-21T09:47:20.731Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T09:27:17.652Z"
+     "read_at": "2026-12-21T09:47:20.731Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T09:27:17.652Z"
+     "read_at": "2026-12-21T09:47:20.731Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T09:27:17.652Z"
+     "read_at": "2026-12-21T09:47:20.731Z"
     }
    ],
-   "read_at": "2026-12-21T09:27:17.652Z",
+   "read_at": "2026-12-21T09:47:20.731Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T09:27:17.652Z"
+     "read_at": "2026-12-21T09:47:20.731Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-21T09:27:17.652Z",
+   "read_at": "2026-12-21T09:47:20.731Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T09:27:17.652Z"
+     "read_at": "2026-12-21T09:47:20.731Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-21T09:27:17.652Z",
+   "read_at": "2026-12-21T09:47:20.731Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T09:27:17.652Z"
+     "read_at": "2026-12-21T09:47:20.731Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 30,
+     "value": 26,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-21T09:27:17.652Z",
+     "read_at": "2026-12-21T09:47:20.731Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Megaspeed Faces Singapore Inspector Probe",
+     "url": "https://www.youtube.com/shorts/BX3Ej5O4BWk",
+     "date": "2026-12-21T09:30:04+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Two Killed in Car Blast West of Tehran",
      "url": "https://www.youtube.com/shorts/MaMlUsdcPDA",
@@ -1317,21 +1329,9 @@
        "value": 1
       }
      ]
-    },
-    {
-     "title": "Auto Parts Workers: Hyundai Plans Training",
-     "url": "https://www.youtube.com/shorts/211kg8knXbM",
-     "date": "2026-12-11T13:02:01+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 4
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-21T09:27:17.652Z",
+   "read_at": "2026-12-21T09:47:20.731Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
