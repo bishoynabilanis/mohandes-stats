@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-22T06:27:22.588Z",
+ "updated_at": "2026-12-22T06:47:37.552Z",
  "platforms": [
   {
    "id": "youtube",
@@ -326,7 +326,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T06:27:22.588Z"
+     "read_at": "2026-12-22T06:47:37.552Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-22T06:27:22.588Z",
+   "read_at": "2026-12-22T06:47:37.552Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T06:27:22.588Z"
+     "read_at": "2026-12-22T06:47:37.552Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T06:27:22.588Z"
+     "read_at": "2026-12-22T06:47:37.552Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T06:27:22.588Z"
+     "read_at": "2026-12-22T06:47:37.552Z"
     }
    ],
-   "read_at": "2026-12-22T06:27:22.588Z",
+   "read_at": "2026-12-22T06:47:37.552Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T06:27:22.588Z"
+     "read_at": "2026-12-22T06:47:37.552Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-22T06:27:22.588Z",
+   "read_at": "2026-12-22T06:47:37.552Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T06:27:22.588Z"
+     "read_at": "2026-12-22T06:47:37.552Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-22T06:27:22.588Z",
+   "read_at": "2026-12-22T06:47:37.552Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T05:47:22.527Z"
+     "read_at": "2026-12-22T06:47:37.552Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 104,
+     "value": 103,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T05:47:22.527Z",
+     "read_at": "2026-12-22T06:47:37.552Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Iran Says It Hit Patriot Battery in Kuwait",
+     "url": "https://www.youtube.com/shorts/vwTE1V_s1zg",
+     "date": "2026-12-22T06:13:46+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Serbia Blast: European Investigators Arrive",
      "url": "https://www.youtube.com/shorts/nYHIgJI1xbw",
@@ -1266,7 +1278,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 74
+       "value": 75
       }
      ]
     },
@@ -1317,21 +1329,9 @@
        "value": 0
       }
      ]
-    },
-    {
-     "title": "Japan's State-Backed AI Ships First Models",
-     "url": "https://www.youtube.com/shorts/efNfdsJe_Y4",
-     "date": "2026-12-18T12:49:38+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 2
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-22T05:47:22.527Z",
+   "read_at": "2026-12-22T06:47:37.552Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
