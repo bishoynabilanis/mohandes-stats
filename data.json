@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-22T14:27:19.373Z",
+ "updated_at": "2026-12-22T14:47:21.264Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T14:27:19.373Z"
+     "read_at": "2026-12-22T14:47:21.264Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 3636,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T14:27:19.373Z",
+     "read_at": "2026-12-22T14:47:21.264Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-22T14:27:19.373Z",
+   "read_at": "2026-12-22T14:47:21.264Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T14:27:19.373Z"
+     "read_at": "2026-12-22T14:47:21.264Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-22T14:27:19.373Z",
+   "read_at": "2026-12-22T14:47:21.264Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T14:27:19.373Z"
+     "read_at": "2026-12-22T14:47:21.264Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T14:27:19.373Z"
+     "read_at": "2026-12-22T14:47:21.264Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T14:27:19.373Z"
+     "read_at": "2026-12-22T14:47:21.264Z"
     }
    ],
-   "read_at": "2026-12-22T14:27:19.373Z",
+   "read_at": "2026-12-22T14:47:21.264Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T14:27:19.373Z"
+     "read_at": "2026-12-22T14:47:21.264Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-22T14:27:19.373Z",
+   "read_at": "2026-12-22T14:47:21.264Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T14:27:19.373Z"
+     "read_at": "2026-12-22T14:47:21.264Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-22T14:27:19.373Z",
+   "read_at": "2026-12-22T14:47:21.264Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T14:27:19.373Z"
+     "read_at": "2026-12-22T14:47:21.264Z"
     },
     {
      "key": "videos",
@@ -1145,11 +1145,23 @@
      "value": 116,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T14:27:19.373Z",
+     "read_at": "2026-12-22T14:47:21.264Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Zelensky Pledges Zaporizhzhia Air Defence",
+     "url": "https://www.youtube.com/shorts/U1Huzvim-Cc",
+     "date": "2026-12-22T14:27:53+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Australia: Cyber Gangs, Not State Actors",
      "url": "https://www.youtube.com/shorts/Enqg0gDNwOI",
@@ -1317,21 +1329,9 @@
        "value": 0
       }
      ]
-    },
-    {
-     "title": "Second Google Engineer Quits Over AI Safety",
-     "url": "https://www.youtube.com/shorts/y22r2o7avKU",
-     "date": "2026-12-19T13:00:23+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 0
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-22T14:27:19.373Z",
+   "read_at": "2026-12-22T14:47:21.264Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
