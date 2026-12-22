@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-22T12:47:18.574Z",
+ "updated_at": "2026-12-22T13:07:21.248Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T12:47:18.574Z"
+     "read_at": "2026-12-22T13:07:21.248Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 3635,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T12:47:18.574Z",
+     "read_at": "2026-12-22T13:07:21.248Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-22T12:47:18.574Z",
+   "read_at": "2026-12-22T13:07:21.248Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T12:47:18.574Z"
+     "read_at": "2026-12-22T13:07:21.248Z"
     }
    ],
-   "read_at": "2026-12-22T12:47:18.574Z",
+   "read_at": "2026-12-22T13:07:21.248Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T12:47:18.574Z"
+     "read_at": "2026-12-22T13:07:21.248Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T12:47:18.574Z"
+     "read_at": "2026-12-22T13:07:21.248Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T12:47:18.574Z"
+     "read_at": "2026-12-22T13:07:21.248Z"
     }
    ],
-   "read_at": "2026-12-22T12:47:18.574Z",
+   "read_at": "2026-12-22T13:07:21.248Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T12:47:18.574Z"
+     "read_at": "2026-12-22T13:07:21.248Z"
     }
    ],
-   "read_at": "2026-12-22T12:47:18.574Z",
+   "read_at": "2026-12-22T13:07:21.248Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T12:47:18.574Z"
+     "read_at": "2026-12-22T13:07:21.248Z"
     }
    ],
-   "read_at": "2026-12-22T12:47:18.574Z",
+   "read_at": "2026-12-22T13:07:21.248Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T12:47:18.574Z"
+     "read_at": "2026-12-22T13:07:21.248Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 112,
+     "value": 114,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T12:47:18.574Z",
+     "read_at": "2026-12-22T13:07:21.248Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Australia: Cyber Gangs, Not State Actors",
+     "url": "https://www.youtube.com/shorts/Enqg0gDNwOI",
+     "date": "2026-12-22T12:58:51+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Congress Sends AI Chip Curbs to Trump",
      "url": "https://www.youtube.com/shorts/n2bOZ4PWdrE",
@@ -404,7 +416,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 7
+       "value": 9
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 0
       }
      ]
-    },
-    {
-     "title": "Two Tankers on Fire in the Strait of Hormuz",
-     "url": "https://www.youtube.com/shorts/l4JiZ8_Rw_A",
-     "date": "2026-12-19T09:30:04+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 0
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-22T12:47:18.574Z",
+   "read_at": "2026-12-22T13:07:21.248Z",
    "state": "ok"
   }
  ]
