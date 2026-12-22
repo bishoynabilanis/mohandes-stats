@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-22T09:27:20.603Z",
+ "updated_at": "2026-12-22T09:47:20.294Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T09:27:20.603Z"
+     "read_at": "2026-12-22T09:47:20.294Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 3634,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T09:27:20.603Z",
+     "read_at": "2026-12-22T09:47:20.294Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-22T09:27:20.603Z",
+   "read_at": "2026-12-22T09:47:20.294Z",
    "state": "ok",
    "best_week": {
     "key": "subscribers",
@@ -326,7 +326,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T09:27:20.603Z"
+     "read_at": "2026-12-22T09:47:20.294Z"
     },
     {
      "key": "reach_7d",
@@ -442,7 +442,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-22T09:27:20.603Z",
+   "read_at": "2026-12-22T09:47:20.294Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -590,7 +590,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T09:27:20.603Z"
+     "read_at": "2026-12-22T09:47:20.294Z"
     },
     {
      "key": "videos",
@@ -598,7 +598,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T09:27:20.603Z"
+     "read_at": "2026-12-22T09:47:20.294Z"
     },
     {
      "key": "likes_total",
@@ -606,10 +606,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T09:27:20.603Z"
+     "read_at": "2026-12-22T09:47:20.294Z"
     }
    ],
-   "read_at": "2026-12-22T09:27:20.603Z",
+   "read_at": "2026-12-22T09:47:20.294Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T09:27:20.603Z"
+     "read_at": "2026-12-22T09:47:20.294Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-22T09:27:20.603Z",
+   "read_at": "2026-12-22T09:47:20.294Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T09:27:20.603Z"
+     "read_at": "2026-12-22T09:47:20.294Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-22T09:27:20.603Z",
+   "read_at": "2026-12-22T09:47:20.294Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T09:27:20.603Z"
+     "read_at": "2026-12-22T09:47:20.294Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 110,
+     "value": 111,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-22T09:27:20.603Z",
+     "read_at": "2026-12-22T09:47:20.294Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Congress Sends AI Chip Curbs to Trump",
+     "url": "https://www.youtube.com/shorts/n2bOZ4PWdrE",
+     "date": "2026-12-22T09:29:07+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Iran Says It Hit Patriot Battery in Kuwait",
      "url": "https://www.youtube.com/shorts/vwTE1V_s1zg",
@@ -1158,7 +1170,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 6
+       "value": 7
       }
      ]
     },
@@ -1317,21 +1329,9 @@
        "value": 0
       }
      ]
-    },
-    {
-     "title": "Anthropic Closes Above $2 Trillion",
-     "url": "https://www.youtube.com/shorts/FAV3N_pprRE",
-     "date": "2026-12-19T06:30:09+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 0
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-22T09:27:20.603Z",
+   "read_at": "2026-12-22T09:47:20.294Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
