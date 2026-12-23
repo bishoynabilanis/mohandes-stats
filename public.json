@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-23T12:47:20.701Z",
+ "updated_at": "2026-12-23T13:07:23.865Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T12:47:20.701Z"
+     "read_at": "2026-12-23T13:07:23.865Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 3641,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T12:47:20.701Z",
+     "read_at": "2026-12-23T13:07:23.865Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-23T12:47:20.701Z",
+   "read_at": "2026-12-23T13:07:23.865Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T12:47:20.701Z"
+     "read_at": "2026-12-23T13:07:23.865Z"
     }
    ],
-   "read_at": "2026-12-23T12:47:20.701Z",
+   "read_at": "2026-12-23T13:07:23.865Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T12:47:20.701Z"
+     "read_at": "2026-12-23T13:07:23.865Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T12:47:20.701Z"
+     "read_at": "2026-12-23T13:07:23.865Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T12:47:20.701Z"
+     "read_at": "2026-12-23T13:07:23.865Z"
     }
    ],
-   "read_at": "2026-12-23T12:47:20.701Z",
+   "read_at": "2026-12-23T13:07:23.865Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T12:47:20.701Z"
+     "read_at": "2026-12-23T13:07:23.865Z"
     }
    ],
-   "read_at": "2026-12-23T12:47:20.701Z",
+   "read_at": "2026-12-23T13:07:23.865Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T12:47:20.701Z"
+     "read_at": "2026-12-23T13:07:23.865Z"
     }
    ],
-   "read_at": "2026-12-23T12:47:20.701Z",
+   "read_at": "2026-12-23T13:07:23.865Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T12:47:20.701Z"
+     "read_at": "2026-12-23T13:07:23.865Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 45,
+     "value": 43,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T12:47:20.701Z",
+     "read_at": "2026-12-23T13:07:23.865Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Singapore May Miss Its 2025 Emissions Peak",
+     "url": "https://www.youtube.com/shorts/ivu9xh2Hd1U",
+     "date": "2026-12-23T12:52:20+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "NASA Plans Christmas Eve ISS Spacewalk",
      "url": "https://www.youtube.com/shorts/rVYjg1SnX4Y",
@@ -551,21 +563,9 @@
        "value": 3
       }
      ]
-    },
-    {
-     "title": "Bangladesh Clashes Kill at Least Seven",
-     "url": "https://www.youtube.com/shorts/Uu0x_Mak73o",
-     "date": "2026-12-20T06:50:01+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 2
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-23T12:47:20.701Z",
+   "read_at": "2026-12-23T13:07:23.865Z",
    "state": "ok"
   }
  ]
