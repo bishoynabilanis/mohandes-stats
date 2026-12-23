@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-23T07:47:21.740Z",
+ "updated_at": "2026-12-23T08:07:24.105Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T03:27:20.169Z"
+     "read_at": "2026-12-23T08:07:24.105Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3639,
+     "value": 3640,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T03:27:20.169Z",
+     "read_at": "2026-12-23T08:07:24.105Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -161,7 +161,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 163
+       "value": 164
       },
       {
        "label": "إعجابات",
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-23T03:27:20.169Z",
+   "read_at": "2026-12-23T08:07:24.105Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T07:47:21.740Z"
+     "read_at": "2026-12-23T08:07:24.105Z"
     }
    ],
-   "read_at": "2026-12-23T07:47:21.740Z",
+   "read_at": "2026-12-23T08:07:24.105Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T07:47:21.740Z"
+     "read_at": "2026-12-23T08:07:24.105Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T07:47:21.740Z"
+     "read_at": "2026-12-23T08:07:24.105Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T07:47:21.740Z"
+     "read_at": "2026-12-23T08:07:24.105Z"
     }
    ],
-   "read_at": "2026-12-23T07:47:21.740Z",
+   "read_at": "2026-12-23T08:07:24.105Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T07:47:21.740Z"
+     "read_at": "2026-12-23T08:07:24.105Z"
     }
    ],
-   "read_at": "2026-12-23T07:47:21.740Z",
+   "read_at": "2026-12-23T08:07:24.105Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T07:47:21.740Z"
+     "read_at": "2026-12-23T08:07:24.105Z"
     }
    ],
-   "read_at": "2026-12-23T07:47:21.740Z",
+   "read_at": "2026-12-23T08:07:24.105Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T04:47:18.245Z"
+     "read_at": "2026-12-23T08:07:24.105Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 120,
+     "value": 121,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-23T04:47:18.245Z",
+     "read_at": "2026-12-23T08:07:24.105Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "IMF Clears Nearly $1.6B for Ukraine",
+     "url": "https://www.youtube.com/shorts/KkWGvFx5Z5s",
+     "date": "2026-12-23T07:36:43+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Zelensky Pledges Zaporizhzhia Air Defence",
      "url": "https://www.youtube.com/shorts/U1Huzvim-Cc",
@@ -428,7 +440,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 14
+       "value": 15
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 76
       }
      ]
-    },
-    {
-     "title": "Micron Falls 6.2% Despite Record Revenue",
-     "url": "https://www.youtube.com/shorts/5sxSfOhdL5o",
-     "date": "2026-12-19T16:00:39+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 0
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-23T04:47:18.245Z",
+   "read_at": "2026-12-23T08:07:24.105Z",
    "state": "ok"
   }
  ]
