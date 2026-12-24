@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-24T15:47:20.572Z",
+ "updated_at": "2026-12-24T16:07:21.636Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T15:47:20.572Z"
+     "read_at": "2026-12-24T16:07:21.636Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 3655,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T15:47:20.572Z",
+     "read_at": "2026-12-24T16:07:21.636Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-24T15:47:20.572Z",
+   "read_at": "2026-12-24T16:07:21.636Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T15:47:20.572Z"
+     "read_at": "2026-12-24T16:07:21.636Z"
     }
    ],
-   "read_at": "2026-12-24T15:47:20.572Z",
+   "read_at": "2026-12-24T16:07:21.636Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T15:47:20.572Z"
+     "read_at": "2026-12-24T16:07:21.636Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T15:47:20.572Z"
+     "read_at": "2026-12-24T16:07:21.636Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T15:47:20.572Z"
+     "read_at": "2026-12-24T16:07:21.636Z"
     }
    ],
-   "read_at": "2026-12-24T15:47:20.572Z",
+   "read_at": "2026-12-24T16:07:21.636Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T15:47:20.572Z"
+     "read_at": "2026-12-24T16:07:21.636Z"
     }
    ],
-   "read_at": "2026-12-24T15:47:20.572Z",
+   "read_at": "2026-12-24T16:07:21.636Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T15:47:20.572Z"
+     "read_at": "2026-12-24T16:07:21.636Z"
     }
    ],
-   "read_at": "2026-12-24T15:47:20.572Z",
+   "read_at": "2026-12-24T16:07:21.636Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T15:47:20.572Z"
+     "read_at": "2026-12-24T16:07:21.636Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 32,
+     "value": 25,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T15:47:20.572Z",
+     "read_at": "2026-12-24T16:07:21.636Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "India Mine Blast: All Ten Accused Arrested",
+     "url": "https://www.youtube.com/shorts/4-J3X4P2vEw",
+     "date": "2026-12-24T16:00:08+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Saudi Arabia Downs Houthi Missile and Drones",
      "url": "https://www.youtube.com/shorts/ocXIB8o98vQ",
@@ -551,21 +563,9 @@
        "value": 0
       }
      ]
-    },
-    {
-     "title": "Megaspeed Faces Singapore Inspector Probe",
-     "url": "https://www.youtube.com/shorts/BX3Ej5O4BWk",
-     "date": "2026-12-21T09:30:04+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 7
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-24T15:47:20.572Z",
+   "read_at": "2026-12-24T16:07:21.636Z",
    "state": "ok"
   }
  ]
