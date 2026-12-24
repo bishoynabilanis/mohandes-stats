@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-24T07:55:25.000Z",
+ "updated_at": "2026-12-24T08:07:22.752Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T01:47:20.863Z"
+     "read_at": "2026-12-24T08:07:22.752Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3648,
+     "value": 3653,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T01:47:20.863Z",
+     "read_at": "2026-12-24T08:07:22.752Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -107,7 +107,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 46
+       "value": 51
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-24T01:47:20.863Z",
+   "read_at": "2026-12-24T08:07:22.752Z",
    "state": "ok",
    "stuck": {
     "key": "subscribers",
@@ -325,7 +325,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T07:55:25.000Z"
+     "read_at": "2026-12-24T08:07:22.752Z"
     },
     {
      "key": "reach_7d",
@@ -441,7 +441,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-24T07:55:25.000Z",
+   "read_at": "2026-12-24T08:07:22.752Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -589,7 +589,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T07:55:25.000Z"
+     "read_at": "2026-12-24T08:07:22.752Z"
     },
     {
      "key": "videos",
@@ -597,7 +597,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T07:55:25.000Z"
+     "read_at": "2026-12-24T08:07:22.752Z"
     },
     {
      "key": "likes_total",
@@ -605,10 +605,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T07:55:25.000Z"
+     "read_at": "2026-12-24T08:07:22.752Z"
     }
    ],
-   "read_at": "2026-12-24T07:55:25.000Z",
+   "read_at": "2026-12-24T08:07:22.752Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -625,7 +625,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T07:55:25.000Z"
+     "read_at": "2026-12-24T08:07:22.752Z"
     },
     {
      "key": "following",
@@ -757,7 +757,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-24T07:55:25.000Z",
+   "read_at": "2026-12-24T08:07:22.752Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -774,7 +774,7 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T07:55:25.000Z"
+     "read_at": "2026-12-24T08:07:22.752Z"
     },
     {
      "key": "views_today",
@@ -1041,7 +1041,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-24T07:55:25.000Z",
+   "read_at": "2026-12-24T08:07:22.752Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1103,7 +1103,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T05:27:19.246Z"
+     "read_at": "2026-12-24T08:07:22.752Z"
     },
     {
      "key": "videos",
@@ -1141,14 +1141,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 41,
+     "value": 42,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-24T05:27:19.246Z",
+     "read_at": "2026-12-24T08:07:22.752Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Ukraine and Russia Begin Christmas Ceasefire",
+     "url": "https://www.youtube.com/shorts/zJZiG7GP1Eo",
+     "date": "2026-12-24T06:30:11+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Japan Plans Record 151.7 Trillion Yen Budget",
      "url": "https://www.youtube.com/shorts/v6N-bJ9mqSQ",
@@ -1241,7 +1253,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 14
+       "value": 16
       }
      ]
     },
@@ -1316,21 +1328,9 @@
        "value": 4
       }
      ]
-    },
-    {
-     "title": "Anthropic Blocks Claude Pretraining Research",
-     "url": "https://www.youtube.com/shorts/y1rlLOfCKZc",
-     "date": "2026-12-20T08:30:14+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 1
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-24T05:27:19.246Z",
+   "read_at": "2026-12-24T08:07:22.752Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
