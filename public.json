@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-25T12:47:22.067Z",
+ "updated_at": "2026-12-25T13:07:23.031Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T12:47:22.067Z"
+     "read_at": "2026-12-25T13:07:23.031Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 3662,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T12:47:22.067Z",
+     "read_at": "2026-12-25T13:07:23.031Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-25T12:47:22.067Z",
+   "read_at": "2026-12-25T13:07:23.031Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T12:47:22.067Z"
+     "read_at": "2026-12-25T13:07:23.031Z"
     }
    ],
-   "read_at": "2026-12-25T12:47:22.067Z",
+   "read_at": "2026-12-25T13:07:23.031Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T12:47:22.067Z"
+     "read_at": "2026-12-25T13:07:23.031Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T12:47:22.067Z"
+     "read_at": "2026-12-25T13:07:23.031Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T12:47:22.067Z"
+     "read_at": "2026-12-25T13:07:23.031Z"
     }
    ],
-   "read_at": "2026-12-25T12:47:22.067Z",
+   "read_at": "2026-12-25T13:07:23.031Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T12:47:22.067Z"
+     "read_at": "2026-12-25T13:07:23.031Z"
     }
    ],
-   "read_at": "2026-12-25T12:47:22.067Z",
+   "read_at": "2026-12-25T13:07:23.031Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T12:47:22.067Z"
+     "read_at": "2026-12-25T13:07:23.031Z"
     }
    ],
-   "read_at": "2026-12-25T12:47:22.067Z",
+   "read_at": "2026-12-25T13:07:23.031Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T12:47:22.067Z"
+     "read_at": "2026-12-25T13:07:23.031Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 29,
+     "value": 24,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T12:47:22.067Z",
+     "read_at": "2026-12-25T13:07:23.031Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Trump Warns Iran on Christmas Eve",
+     "url": "https://www.youtube.com/shorts/l86BU55Bi18",
+     "date": "2026-12-25T13:00:25+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "Ukraine Truce Holds as Blame Traded",
      "url": "https://www.youtube.com/shorts/cnfvoGfgBNk",
@@ -440,7 +452,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 0
       }
      ]
     },
@@ -551,21 +563,9 @@
        "value": 16
       }
      ]
-    },
-    {
-     "title": "Serbia Blast: European Investigators Arrive",
-     "url": "https://www.youtube.com/shorts/nYHIgJI1xbw",
-     "date": "2026-12-21T15:45:36+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 4
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-25T12:47:22.067Z",
+   "read_at": "2026-12-25T13:07:23.031Z",
    "state": "ok"
   }
  ]
