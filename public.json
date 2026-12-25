@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-25T08:07:23.844Z",
+ "updated_at": "2026-12-25T08:27:17.244Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T08:07:23.844Z"
+     "read_at": "2026-12-25T08:27:17.244Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 3662,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T08:07:23.844Z",
+     "read_at": "2026-12-25T08:27:17.244Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-25T08:07:23.844Z",
+   "read_at": "2026-12-25T08:27:17.244Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T08:07:23.844Z"
+     "read_at": "2026-12-25T08:27:17.244Z"
     }
    ],
-   "read_at": "2026-12-25T08:07:23.844Z",
+   "read_at": "2026-12-25T08:27:17.244Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T08:07:23.844Z"
+     "read_at": "2026-12-25T08:27:17.244Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T08:07:23.844Z"
+     "read_at": "2026-12-25T08:27:17.244Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T08:07:23.844Z"
+     "read_at": "2026-12-25T08:27:17.244Z"
     }
    ],
-   "read_at": "2026-12-25T08:07:23.844Z",
+   "read_at": "2026-12-25T08:27:17.244Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T08:07:23.844Z"
+     "read_at": "2026-12-25T08:27:17.244Z"
     }
    ],
-   "read_at": "2026-12-25T08:07:23.844Z",
+   "read_at": "2026-12-25T08:27:17.244Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 38,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T08:07:23.844Z"
+     "read_at": "2026-12-25T08:27:17.244Z"
     }
    ],
-   "read_at": "2026-12-25T08:07:23.844Z",
+   "read_at": "2026-12-25T08:27:17.244Z",
    "state": "ok"
   },
   {
@@ -371,7 +371,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T08:07:23.844Z"
+     "read_at": "2026-12-25T08:27:17.244Z"
     },
     {
      "key": "views_last_15_videos",
@@ -379,11 +379,23 @@
      "value": 29,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-25T08:07:23.844Z",
+     "read_at": "2026-12-25T08:27:17.244Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "Peru Landslide: Mayor Says Toll Hits 70",
+     "url": "https://www.youtube.com/shorts/Bs6c4qEIxXI",
+     "date": "2026-12-25T08:21:28+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "India Mine Blast: All Ten Accused Arrested",
      "url": "https://www.youtube.com/shorts/4-J3X4P2vEw",
@@ -551,21 +563,9 @@
        "value": 1
       }
      ]
-    },
-    {
-     "title": "Kerch Bridge Trains Run Again, Russia Says",
-     "url": "https://www.youtube.com/shorts/UnxJDs7k6FI",
-     "date": "2026-12-21T11:30:02+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 0
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-25T08:07:23.844Z",
+   "read_at": "2026-12-25T08:27:17.244Z",
    "state": "ok"
   }
  ]
