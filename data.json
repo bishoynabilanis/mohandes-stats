@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-26T17:07:21.508Z",
+ "updated_at": "2026-12-26T17:27:21.341Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T17:07:21.508Z"
+     "read_at": "2026-12-26T17:27:21.341Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 2533,
+     "value": 2522,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T17:07:21.508Z",
+     "read_at": "2026-12-26T17:27:21.341Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -75,7 +75,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 1
       },
       {
        "label": "إعجابات",
@@ -91,7 +91,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 41
+       "value": 35
       },
       {
        "label": "إعجابات",
@@ -107,7 +107,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 43
+       "value": 37
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-26T17:07:21.508Z",
+   "read_at": "2026-12-26T17:27:21.341Z",
    "state": "ok",
    "stuck": {
     "key": "subscribers",
@@ -325,7 +325,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T17:07:21.508Z"
+     "read_at": "2026-12-26T17:27:21.341Z"
     },
     {
      "key": "reach_7d",
@@ -441,7 +441,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-26T17:07:21.508Z",
+   "read_at": "2026-12-26T17:27:21.341Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -589,7 +589,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T17:07:21.508Z"
+     "read_at": "2026-12-26T17:27:21.341Z"
     },
     {
      "key": "videos",
@@ -597,7 +597,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T17:07:21.508Z"
+     "read_at": "2026-12-26T17:27:21.341Z"
     },
     {
      "key": "likes_total",
@@ -605,10 +605,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T17:07:21.508Z"
+     "read_at": "2026-12-26T17:27:21.341Z"
     }
    ],
-   "read_at": "2026-12-26T17:07:21.508Z",
+   "read_at": "2026-12-26T17:27:21.341Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -625,7 +625,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T17:07:21.508Z"
+     "read_at": "2026-12-26T17:27:21.341Z"
     },
     {
      "key": "following",
@@ -757,7 +757,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-26T17:07:21.508Z",
+   "read_at": "2026-12-26T17:27:21.341Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -774,7 +774,7 @@
      "value": 39,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T17:07:21.508Z"
+     "read_at": "2026-12-26T17:27:21.341Z"
     },
     {
      "key": "views_today",
@@ -1041,7 +1041,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-26T17:07:21.508Z",
+   "read_at": "2026-12-26T17:27:21.341Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1103,7 +1103,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T17:07:21.508Z"
+     "read_at": "2026-12-26T17:27:21.341Z"
     },
     {
      "key": "videos",
@@ -1141,14 +1141,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 11,
+     "value": 12,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T17:07:21.508Z",
+     "read_at": "2026-12-26T17:27:21.341Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "The Daily Radar: 1 Dead, 14 Hurt in Kyiv",
+     "url": "https://www.youtube.com/shorts/MAIAHBJkgaU",
+     "date": "2026-12-26T17:14:40+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 2
+      }
+     ]
+    },
     {
      "title": "The Daily Radar: 24-Hour Miami Flight Curbs",
      "url": "https://www.youtube.com/shorts/Ejp3aMhTqzE",
@@ -1316,21 +1328,9 @@
        "value": 0
       }
      ]
-    },
-    {
-     "title": "IMF Clears Nearly $1.6B for Ukraine",
-     "url": "https://www.youtube.com/shorts/KkWGvFx5Z5s",
-     "date": "2026-12-23T07:36:43+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 1
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-26T17:07:21.508Z",
+   "read_at": "2026-12-26T17:27:21.341Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
