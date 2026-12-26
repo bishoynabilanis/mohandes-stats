@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-26T14:27:20.599Z",
+ "updated_at": "2026-12-26T14:47:19.017Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T14:27:20.599Z"
+     "read_at": "2026-12-26T14:47:19.017Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3343,
+     "value": 3378,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T14:27:20.599Z",
+     "read_at": "2026-12-26T14:47:19.017Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -75,7 +75,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 35
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-26T14:27:20.599Z",
+   "read_at": "2026-12-26T14:47:19.017Z",
    "state": "ok",
    "stuck": {
     "key": "subscribers",
@@ -325,7 +325,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T14:27:20.599Z"
+     "read_at": "2026-12-26T14:47:19.017Z"
     },
     {
      "key": "reach_7d",
@@ -441,7 +441,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-26T14:27:20.599Z",
+   "read_at": "2026-12-26T14:47:19.017Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -589,7 +589,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T14:27:20.599Z"
+     "read_at": "2026-12-26T14:47:19.017Z"
     },
     {
      "key": "videos",
@@ -597,7 +597,7 @@
      "value": 14,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T14:27:20.599Z"
+     "read_at": "2026-12-26T14:47:19.017Z"
     },
     {
      "key": "likes_total",
@@ -605,10 +605,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T14:27:20.599Z"
+     "read_at": "2026-12-26T14:47:19.017Z"
     }
    ],
-   "read_at": "2026-12-26T14:27:20.599Z",
+   "read_at": "2026-12-26T14:47:19.017Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -625,7 +625,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T14:27:20.599Z"
+     "read_at": "2026-12-26T14:47:19.017Z"
     },
     {
      "key": "following",
@@ -757,7 +757,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-26T14:27:20.599Z",
+   "read_at": "2026-12-26T14:47:19.017Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -774,7 +774,7 @@
      "value": 39,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T14:27:20.599Z"
+     "read_at": "2026-12-26T14:47:19.017Z"
     },
     {
      "key": "views_today",
@@ -1041,7 +1041,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-26T14:27:20.599Z",
+   "read_at": "2026-12-26T14:47:19.017Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1103,7 +1103,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T14:27:20.599Z"
+     "read_at": "2026-12-26T14:47:19.017Z"
     },
     {
      "key": "videos",
@@ -1144,11 +1144,23 @@
      "value": 13,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-26T14:27:20.599Z",
+     "read_at": "2026-12-26T14:47:19.017Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "The Daily Radar: Hasina Plans Return Dec 28",
+     "url": "https://www.youtube.com/shorts/OkTEucwl0BU",
+     "date": "2026-12-26T14:28:47+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "The Daily Radar: 2nd Finland Airspace Breach",
      "url": "https://www.youtube.com/shorts/8AaX75swg7A",
@@ -1316,21 +1328,9 @@
        "value": 2
       }
      ]
-    },
-    {
-     "title": "Australia: Cyber Gangs, Not State Actors",
-     "url": "https://www.youtube.com/shorts/Enqg0gDNwOI",
-     "date": "2026-12-22T12:58:51+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 0
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-26T14:27:20.599Z",
+   "read_at": "2026-12-26T14:47:19.017Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
