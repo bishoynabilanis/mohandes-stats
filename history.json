@@ -1235,6 +1235,10 @@
     "pinterest.followers": 1
    },
    "videos": {
+    "https://www.youtube.com/shorts/WQXcWszI6Lc": {
+     "t": "الإير فراير بتطلع دخان أبيض؟ الدهن أو بقاياه",
+     "v": 0
+    },
     "https://www.youtube.com/shorts/lIh2CIfYn9U": {
      "t": "غسالة الأطباق مش بتصرف المية؟ الفلتر أو خرطوم الصرف",
      "v": 24
@@ -1290,10 +1294,6 @@
     "https://www.youtube.com/shorts/MXeZIluB-Xw": {
      "t": "ماكينة القهوة بطيئة والقهوة خفيفة؟ راجع الجير وإعداد القوة",
      "v": 155
-    },
-    "https://www.youtube.com/shorts/UV_Z81bWdl4": {
-     "t": "جهاز الأرز بيحرّق الأرز من تحت؟ المشكلة في نوع الأرز والمية",
-     "v": 49
     }
    }
   }
