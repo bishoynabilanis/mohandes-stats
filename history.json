@@ -1235,13 +1235,17 @@
     "pinterest.followers": 1
    },
    "videos": {
+    "https://www.youtube.com/shorts/P3jmYvTTVdw": {
+     "t": "الميكروويف بيشتغل ومش بيسخّن؟ الديمو مود أو الباب",
+     "v": 0
+    },
     "https://www.youtube.com/shorts/WQXcWszI6Lc": {
      "t": "الإير فراير بتطلع دخان أبيض؟ الدهن أو بقاياه",
-     "v": 35
+     "v": 41
     },
     "https://www.youtube.com/shorts/lIh2CIfYn9U": {
      "t": "غسالة الأطباق مش بتصرف المية؟ الفلتر أو خرطوم الصرف",
-     "v": 37
+     "v": 43
     },
     "https://www.youtube.com/shorts/-ZZIGninQsk": {
      "t": "ممسحة البخار مش بتطلع بخار؟ الفيشة، الخزان، أو السخان الداخلي",
@@ -1290,10 +1294,6 @@
     "https://www.youtube.com/shorts/fx5YmIogrhM": {
      "t": "غسالة LG بتظهر IE ومش بتاخد مية؟ راجع محبس وخرطوم المية",
      "v": 201
-    },
-    "https://www.youtube.com/shorts/MXeZIluB-Xw": {
-     "t": "ماكينة القهوة بطيئة والقهوة خفيفة؟ راجع الجير وإعداد القوة",
-     "v": 155
     }
    }
   }
