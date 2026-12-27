@@ -1296,6 +1296,77 @@
      "v": 201
     }
    }
+  },
+  {
+   "date": "2026-12-27",
+   "counts": {
+    "youtube.subscribers": 48,
+    "facebook.followers": 34,
+    "tiktok.followers": 2,
+    "pinterest.followers": 1
+   },
+   "videos": {
+    "https://www.youtube.com/shorts/P3jmYvTTVdw": {
+     "t": "الميكروويف بيشتغل ومش بيسخّن؟ الديمو مود أو الباب",
+     "v": 127
+    },
+    "https://www.youtube.com/shorts/WQXcWszI6Lc": {
+     "t": "الإير فراير بتطلع دخان أبيض؟ الدهن أو بقاياه",
+     "v": 62
+    },
+    "https://www.youtube.com/shorts/lIh2CIfYn9U": {
+     "t": "غسالة الأطباق مش بتصرف المية؟ الفلتر أو خرطوم الصرف",
+     "v": 53
+    },
+    "https://www.youtube.com/shorts/-ZZIGninQsk": {
+     "t": "ممسحة البخار مش بتطلع بخار؟ الفيشة، الخزان، أو السخان الداخلي",
+     "v": 184
+    },
+    "https://www.youtube.com/shorts/MRgFWsCbKnw": {
+     "t": "ماكينة الخياطة بتقطع الخيط؟ الإبرة أو شد الخيط أو المكوك",
+     "v": 1047
+    },
+    "https://www.youtube.com/shorts/6sQOMQ-QEkA": {
+     "t": "فرشاة الأسنان مش بتشحن؟ الفيشة أو وضع الشاحن",
+     "v": 56
+    },
+    "https://www.youtube.com/shorts/FDwSb_c272E": {
+     "t": "الهاند بلندر بيفصل؟ الحماية أو مدة التشغيل",
+     "v": 64
+    },
+    "https://www.youtube.com/shorts/Gk4owJAdnCg": {
+     "t": "العجان بيقف مع العجينة التقيلة؟ الحمل الزايد أو الحماية",
+     "v": 197
+    },
+    "https://www.youtube.com/shorts/8p_VjyGKJJc": {
+     "t": "قدر الضغط بيقول إن الأكل اتحرق؟ قلة السائل أو الأكل اللازق",
+     "v": 82
+    },
+    "https://www.youtube.com/shorts/BOI6NSGf2XI": {
+     "t": "الطابعة بتعلّق الورق؟ التحميل أو نوع الورق",
+     "v": 134
+    },
+    "https://www.youtube.com/shorts/qCQUfoQhWBI": {
+     "t": "الغسالة بتسرّب من الفلتر؟ جلدة الفلتر أو رباطه",
+     "v": 341
+    },
+    "https://www.youtube.com/shorts/WG797AbN8o4": {
+     "t": "الواي فاي بيفصل كل شوية؟ المكان أو القناة",
+     "v": 166
+    },
+    "https://www.youtube.com/shorts/r7YFpc-IN-o": {
+     "t": "اليو بي إس بيصفّر وبيفصل؟ الحمل أو البطارية",
+     "v": 185
+    },
+    "https://www.youtube.com/shorts/3FWzHjyx1HE": {
+     "t": "المية بقت فاترة في الشتا؟ سخان الغسالة أو الترموستات",
+     "v": 863
+    },
+    "https://www.youtube.com/shorts/fx5YmIogrhM": {
+     "t": "غسالة LG بتظهر IE ومش بتاخد مية؟ راجع محبس وخرطوم المية",
+     "v": 201
+    }
+   }
   }
  ]
 }
