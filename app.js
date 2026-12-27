@@ -433,6 +433,57 @@
     return sec;
   }
 
+  /* نفس اليوم من الأسبوع اللي فات: the headline number against its reading on the same weekday last week.
+     All matching lives in StatsValidate.weekday; here we only phrase it. The two dates are always named, a
+     platform with no reading that day is named as missing (never 0), and the difference carries its own sign. */
+  function weekdayEl(d) {
+    var r = window.StatsValidate.weekday ? window.StatsValidate.weekday(state.hist && state.hist.days, d.platforms) : null;
+    if (!r) { return null; }
+    var sec = h('section', { class: 'wday', 'aria-labelledby': 'wdayh' });
+    sec.appendChild(h('h2', { id: 'wdayh', text: 'نفس اليوم من الأسبوع اللي فات' }));
+    if (r.waiting) {
+      sec.appendChild(h('p', { class: 'wdnote', text: 'مفيش قراءة لنفس اليوم (' + dayOf(r.target) + ') في أي منصة، فمفيش مقارنة. القراءة الناقصة مش صفر.' }));
+      return sec;
+    }
+    sec.appendChild(h('p', { class: 'wdnote', text: 'بنقارن قراءة ' + dayOf(r.today) + ' بقراءة ' + dayOf(r.target) + '، نفس اليوم من الأسبوع اللي فات بالظبط (٧ أيام).' }));
+    var ul = h('ul', { class: 'wdlist' });
+    r.rows.forEach(function (row) {
+      var li = h('li', { class: 'wdrow' });
+      li.appendChild(h('span', { class: 'wdname', text: row.name }));
+      li.appendChild(h('span', { class: 'wdnow', dir: 'ltr', text: fmt(row.today.v) }));
+      li.appendChild(h('span', { class: 'wdprev' }, [h('span', { text: 'كان ' }), h('span', { dir: 'ltr', text: fmt(row.last.v) })]));
+      li.appendChild(h('span', { class: 'badelta ' + (row.delta > 0 ? 'up' : (row.delta < 0 ? 'down' : 'flat')), dir: 'ltr', text: (row.delta > 0 ? '+' : '') + fmt(row.delta) }));
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    if (r.missing.length) {
+      sec.appendChild(h('p', { class: 'wdmiss', text: 'مفيش قراءة لنفس اليوم في: ' + r.missing.map(function (m) { return m.name; }).join('، ') + '. مش بنحسبها صفر.' }));
+    }
+    return sec;
+  }
+  /* فيديوهات مالهاش قراءة: which videos have no saved per-video reading at all. The count and the wording are
+     the whole point: a missing reading is a gap in our own records, not a fact about the video. */
+  function unreadEl(d) {
+    var yt = null;
+    d.platforms.forEach(function (x) { if (x.id === 'youtube') { yt = x; } });
+    var r = window.StatsValidate.unreadVideos ? window.StatsValidate.unreadVideos(state.hist && state.hist.days, (yt && yt.items) || []) : null;
+    if (!r) { return null; }
+    var sec = h('section', { class: 'unread', 'aria-labelledby': 'unreadh' });
+    sec.appendChild(h('h2', { id: 'unreadh', text: 'فيديوهات مالهاش قراءة' }));
+    sec.appendChild(h('p', { class: 'unote', text: fmt(r.unread.length) + ' من ' + fmt(r.total) + ' فيديو مالهاش قراءة محفوظة. ده نقص في سجلاتنا، مش حكم على الفيديو.' }));
+    if (!r.unread.length) { sec.appendChild(h('p', { class: 'uok', text: 'كل الفيديوهات ليها قراءة محفوظة.' })); return sec; }
+    var ul = h('ul', { class: 'ulist' });
+    r.unread.forEach(function (v) {
+      var li = h('li', { class: 'uitem' });
+      li.appendChild(h('span', { class: 'utitle', text: v.title || v.url, dir: 'auto' }));
+      li.appendChild(h('span', { class: 'udate', text: v.date ? 'نشر ' + dayOf(v.date) : 'من غير تاريخ نشر' }));
+      li.appendChild(h('span', { class: 'unone', text: 'مفيش قراءة' }));
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    return sec;
+  }
+
   /* ---------- home ---------- */
   function home() {
     var d = state.data, now = Date.now(), frag = document.createDocumentFragment();
@@ -509,6 +560,8 @@
     var lte = longtailEl(d); if (lte) { frag.appendChild(lte); }
     var hse = histoEl(); if (hse) { frag.appendChild(hse); }
     var tle = timelineEl(d); if (tle) { frag.appendChild(tle); }
+    var wde = weekdayEl(d); if (wde) { frag.appendChild(wde); }
+    var une = unreadEl(d); if (une) { frag.appendChild(une); }
     var about = h('section', { class: 'about' });
     about.appendChild(h('h2', { text: 'عن الأرقام' }));
     var li = h('ul');

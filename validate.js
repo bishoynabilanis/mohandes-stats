@@ -323,5 +323,67 @@
     return { waiting: false, points: pts, missing: missing, maxViews: maxViews, from: pts[0].date, to: pts[pts.length - 1].date };
   }
 
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline }; }
+  /* نفس اليوم من الأسبوع اللي فات: the headline number of each platform against its reading on the same weekday
+     seven days earlier. Only an exact 7-day pair counts: an 8- or 9-day gap is not "last week", and a weekday with
+     no reading is reported as missing, never as a zero. The comparison day is the newest day that carries a
+     headline reading at all, and a platform with no reading on that day is left out of the comparison. */
+  var WD_KEYS = { youtube: 'subscribers', facebook: 'followers', instagram: 'followers', tiktok: 'followers', pinterest: 'followers' };
+  function weekday(days, platforms) {
+    if (!Array.isArray(platforms)) { return null; }
+    var byDate = {}, dates = [];
+    (Array.isArray(days) ? days : []).forEach(function (d) {
+      if (!d || typeof d.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(d.date) || !d.counts || typeof d.counts !== 'object' || byDate[d.date]) { return; }
+      byDate[d.date] = d.counts; dates.push(d.date);
+    });
+    if (!dates.length) { return null; }
+    dates.sort();
+    var cands = platforms.filter(function (p) { return p && WD_KEYS[p.id]; });
+    if (!cands.length) { return null; }
+    function val(dt, key) {
+      var c = byDate[dt]; if (!c) { return null; }
+      var v = c[key];
+      return (typeof v === 'number' && isFinite(v)) ? v : null;
+    }
+    var day0 = null;
+    for (var i = dates.length - 1; i >= 0 && day0 === null; i--) {
+      for (var j = 0; j < cands.length; j++) {
+        if (val(dates[i], cands[j].id + '.' + WD_KEYS[cands[j].id]) !== null) { day0 = dates[i]; break; }
+      }
+    }
+    if (day0 === null) { return null; }
+    /* نفس اليوم بالظبط: التاريخ بيتزح سبع أيام، مش "أقرب قراءة" - فرق ٨ أو ٩ أيام مش أسبوع. */
+    var day1 = new Date(Date.parse(day0 + 'T00:00:00Z') - 7 * 86400000).toISOString().slice(0, 10);
+    var rows = [], missing = [];
+    cands.forEach(function (p) {
+      var k = WD_KEYS[p.id], key = p.id + '.' + k;
+      var name = (typeof p.name === 'string' && p.name) ? p.name : p.id;
+      var a = val(day0, key);
+      if (a === null) { return; }
+      var b = val(day1, key);
+      if (b === null) { missing.push({ id: p.id, name: name, key: k }); return; }
+      rows.push({ id: p.id, name: name, key: k, today: { date: day0, v: a }, last: { date: day1, v: b }, delta: a - b });
+    });
+    if (!rows.length) { return { waiting: true, today: day0, target: day1, missing: missing }; }
+    return { waiting: false, today: day0, target: day1, rows: rows, missing: missing };
+  }
+  /* فيديوهات مالهاش قراءة: which videos in the channel list have no saved per-video reading at all. A missing
+     reading is a gap in our own records, never a fact about the video, so the numbers stay neutral and the text
+     says «مفيش قراءة» only. */
+  function unreadVideos(days, items) {
+    if (!Array.isArray(items)) { return null; }
+    var vids = items.filter(function (it) { return it && typeof it.url === 'string' && it.url; });
+    if (!vids.length) { return null; }
+    var snaps = [];
+    (Array.isArray(days) ? days : []).forEach(function (d) {
+      if (d && typeof d.date === 'string' && !isNaN(Date.parse(d.date)) && d.videos && typeof d.videos === 'object') { snaps.push(d); }
+    });
+    var rows = [];
+    vids.forEach(function (it) {
+      var reads = 0;
+      snaps.forEach(function (d) { var r = d.videos[it.url]; if (r && typeof r.v === 'number' && isFinite(r.v)) { reads++; } });
+      if (reads === 0) { rows.push({ url: it.url, title: typeof it.title === 'string' ? it.title : '', date: isTime(it.date) ? it.date : null }); }
+    });
+    return { total: vids.length, unread: rows, measured: vids.length - rows.length, readings: snaps.length };
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos }; }
 })(typeof self !== 'undefined' ? self : this);

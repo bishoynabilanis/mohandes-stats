@@ -242,3 +242,23 @@ a.card:active { background: var(--card2); }
 .tltitle:hover { text-decoration: underline; }
 .tlmeta { margin: 0; font-size: 14px; color: var(--mut); line-height: 1.6; }
 .tlmiss { color: var(--wait); }
+
+/* نفس اليوم من الأسبوع اللي فات + فيديوهات مالهاش قراءة: كروت تحتاج توضيح الأرقام الناقصة، بنفس لغة .gap و.ltcard. */
+.wday { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 16px 12px; margin-bottom: 16px; }
+.wday h2 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--mut); }
+.wdnote { margin: 2px 0 12px; color: var(--mut); font-size: 14px; }
+.wdlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wdrow { display: grid; grid-template-columns: minmax(0,1fr) auto auto auto; align-items: center; gap: 4px 10px; background: var(--card2); border-radius: 12px; padding: 8px 12px; }
+.wdname { font-size: 14px; font-weight: 700; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+.wdnow { font-size: 1.05rem; font-weight: 900; }
+.wdprev { font-size: 14px; color: var(--mut); white-space: nowrap; }
+.wdmiss { margin: 10px 0 0; font-size: 14px; color: var(--wait); }
+.unread { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 16px 12px; margin-bottom: 16px; }
+.unread h2 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--mut); }
+.unote { margin: 2px 0 12px; color: var(--mut); font-size: 14px; }
+.uok { margin: 0; font-size: 14px; color: var(--ok); }
+.ulist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.uitem { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2px 10px; background: var(--card2); border-radius: 12px; padding: 8px 12px; }
+.utitle { font-size: 14px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.udate { font-size: 14px; color: var(--mut); grid-column: 1; }
+.unone { font-size: 14px; font-weight: 700; color: var(--wait); grid-row: 1 / span 2; grid-column: 2; }
