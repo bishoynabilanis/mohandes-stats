@@ -1306,9 +1306,13 @@
     "pinterest.followers": 1
    },
    "videos": {
+    "https://www.youtube.com/watch?v=oF1FDOofnkc": {
+     "t": "ماكينة الخياطة بتقطع الخيط؟ أربع أسباب وفحص آمن",
+     "v": 0
+    },
     "https://www.youtube.com/shorts/P3jmYvTTVdw": {
      "t": "الميكروويف بيشتغل ومش بيسخّن؟ الديمو مود أو الباب",
-     "v": 155
+     "v": 156
     },
     "https://www.youtube.com/shorts/WQXcWszI6Lc": {
      "t": "الإير فراير بتطلع دخان أبيض؟ الدهن أو بقاياه",
@@ -1316,7 +1320,7 @@
     },
     "https://www.youtube.com/shorts/lIh2CIfYn9U": {
      "t": "غسالة الأطباق مش بتصرف المية؟ الفلتر أو خرطوم الصرف",
-     "v": 60
+     "v": 61
     },
     "https://www.youtube.com/shorts/-ZZIGninQsk": {
      "t": "ممسحة البخار مش بتطلع بخار؟ الفيشة، الخزان، أو السخان الداخلي",
@@ -1361,10 +1365,6 @@
     "https://www.youtube.com/shorts/3FWzHjyx1HE": {
      "t": "المية بقت فاترة في الشتا؟ سخان الغسالة أو الترموستات",
      "v": 865
-    },
-    "https://www.youtube.com/shorts/fx5YmIogrhM": {
-     "t": "غسالة LG بتظهر IE ومش بتاخد مية؟ راجع محبس وخرطوم المية",
-     "v": 201
     }
    }
   }
