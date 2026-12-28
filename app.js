@@ -484,6 +484,80 @@
     return sec;
   }
 
+  /* الأسبوع ده في سطر: نفس أرقام الكروت في سطر واحد قابل للنسخ. كل رقم فيه واخد تاريخ قراءته،
+     والمدة بتتسمى بتاريخيها الحقيقيين — سطر اتنسخ وعاش بره الصفحة ماينفعش يبان رقم لحظي. */
+  function weekLineEl(d) {
+    var hist = state.hist; if (!histOk(hist)) { return null; }
+    var yt = null;
+    d.platforms.forEach(function (x) { if (x.id === 'youtube') { yt = x; } });
+    var r = window.StatsValidate.weekLine ? window.StatsValidate.weekLine(hist.days, (yt && yt.items) || []) : null;
+    if (!r) { return null; }
+    var sec = h('section', { class: 'wlcard', 'aria-labelledby': 'wlh' });
+    sec.appendChild(h('h2', { id: 'wlh', text: 'الأسبوع ده في سطر' }));
+    if (r.waiting) {
+      sec.appendChild(h('p', { class: 'wlnote', text: 'سطر واحد فيه المشتركين والمشاهدات وآخر فيديو، جاهز للنسخ.' }));
+      sec.appendChild(h('p', { class: 'wlwait', text: 'لسه بدري: محتاج قراءتين بينهم يوم على الأقل' + (r.days ? ' (اتسجّل ' + plural(r.days, 'يوم واحد', 'يومين', 'أيام', 'يوم') + ')' : '') + '.' }));
+      return sec;
+    }
+    var span = r.spanDays === 7 ? 'الأسبوع ده' : 'آخر ' + plural(r.spanDays, 'يوم', 'يومين', 'أيام', 'يوم');
+    var parts = [];
+    if (r.subs) {
+      parts.push(r.subs.delta === 0 ? ('المشتركين زي ما هم ' + fmt(r.subs.to.v)) : ('المشتركين ' + (r.subs.delta > 0 ? '+' : '−') + fmt(Math.abs(r.subs.delta)) + ' (' + fmt(r.subs.from.v) + ' ← ' + fmt(r.subs.to.v) + ')'));
+    }
+    if (r.views) {
+      parts.push(r.views.delta === 0 ? ('مشاهدات من غير زيادة على ' + fmt(r.views.videos) + ' فيديو') : ('مشاهدات +' + fmt(r.views.delta) + ' على ' + fmt(r.views.videos) + ' فيديو كانوا موجودين في الطرفين'));
+    }
+    if (r.newest) { parts.push('آخر فيديو: «' + r.newest.title + '» نزل ' + dayOf(r.newest.date)); }
+    var line = span + ' (من ' + dayOf(r.from) + ' لـ ' + dayOf(r.to) + '): ' + parts.join(' · ') + ' — الأرقام من قراءة ' + dayOf(r.to) + '.';
+    sec.appendChild(h('p', { class: 'wlnote', text: 'نفس أرقام الكروت في سطر واحد، بتواريخ قراءتها. ' + (r.spanDays === 7 ? '' : 'المدة أقل من أسبوع، فالسطر بيقول طولها الحقيقي.') }));
+    var p = h('p', { class: 'wlline', dir: 'auto', text: line });
+    sec.appendChild(p);
+    var btn = h('button', { class: 'wlcopy', type: 'button', text: 'انسخ السطر' });
+    var st = h('p', { class: 'wlstatus', role: 'status', 'aria-live': 'polite' });
+    btn.addEventListener('click', function () {
+      function done() { st.textContent = 'اتنسخ'; }
+      function fail() { st.textContent = 'مقدرناش ننسخ — حدّد السطر وانسخه بإيدك.'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(line).then(done, fail); return; }
+      try {
+        var ta = document.createElement('textarea'); ta.value = line; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+      } catch (e) { fail(); }
+    });
+    sec.appendChild(btn);
+    sec.appendChild(st);
+    return sec;
+  }
+
+  /* الفيديو اللي اختفى من القايمة: قايمة القناة العامة اتقارنت في آخر قراءتين. الشرط صارم — مش ظاهر
+     في القراءتين ورا بعض، وكان موجود قبلهم — والكلام «مش ظاهر»، مش إن الفيديو اتحذف. */
+  function vanishEl() {
+    var hist = state.hist; if (!histOk(hist)) { return null; }
+    var r = window.StatsValidate.vanish ? window.StatsValidate.vanish(hist.days) : null;
+    if (!r) { return null; }
+    var sec = h('section', { class: 'vncard', 'aria-labelledby': 'vnh' });
+    sec.appendChild(h('h2', { id: 'vnh', text: 'الفيديو اللي اختفى من القايمة' }));
+    if (r.waiting) {
+      sec.appendChild(h('p', { class: 'vnnote', text: 'بنقارن قايمة فيديوهات القناة بين آخر قراءتين. القايمة العامة آخر فيديوهات القناة بعدد ثابت، فالفيديو القديم بيخرج منها لما ينزل جديد — وده مش اختفاء.' }));
+      sec.appendChild(h('p', { class: 'vnwait', text: 'لسه بدري: محتاج قراءتين مختلفتين' + (r.days ? ' (اتسجّل ' + plural(r.days, 'يوم واحد', 'يومين', 'أيام', 'يوم') + ')' : '') + '.' }));
+      return sec;
+    }
+    var cmp = 'قارنّا قراءة ' + dayOf(r.compared[0]) + ' بقراءة ' + dayOf(r.compared[1]) + ' (القايمة فيها ' + fmt(r.cap) + ' فيديو).';
+    sec.appendChild(h('p', { class: 'vnnote', text: cmp + ' الفيديو يدخل هنا لو كان في القايمة قبل كده، ومش ظاهر في القراءتين، وعدد الفيديوهات في القايمة قل فعلاً. ده نقص في سجلاتنا، مش دليل إن الفيديو اتشال.' }));
+    if (!r.rows.length) { sec.appendChild(h('p', { class: 'vnok', text: 'مفيش فيديو اختفى من القايمة بين القراءتين دول.' })); return sec; }
+    if (r.shrink) { sec.appendChild(h('p', { class: 'vnmiss', text: 'عدد الفيديوهات في القايمة قل من ' + fmt(r.shrink.from) + ' لـ ' + fmt(r.shrink.to) + ' من قراءة ' + dayOf(r.shrink.since) + '.' })); }
+    var ul = h('ul', { class: 'vnlist' });
+    r.rows.forEach(function (v) {
+      var li = h('li', { class: 'vnitem' });
+      li.appendChild(h('a', { class: 'vntitle', href: v.url, rel: 'noopener', target: '_blank', dir: 'auto', text: v.title || v.url }));
+      li.appendChild(h('span', { class: 'vnseen', text: 'آخر ظهور: ' + dayOf(v.lastSeen) }));
+      li.appendChild(h('span', { class: 'vnmiss', text: 'مش ظاهر في: ' + dayOf(v.missed[0]) + ' و' + dayOf(v.missed[1]) }));
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    return sec;
+  }
+
   /* ---------- home ---------- */
   function home() {
     var d = state.data, now = Date.now(), frag = document.createDocumentFragment();
@@ -562,6 +636,8 @@
     var tle = timelineEl(d); if (tle) { frag.appendChild(tle); }
     var wde = weekdayEl(d); if (wde) { frag.appendChild(wde); }
     var une = unreadEl(d); if (une) { frag.appendChild(une); }
+    var wle = weekLineEl(d); if (wle) { frag.appendChild(wle); }
+    var vne = vanishEl(); if (vne) { frag.appendChild(vne); }
     var about = h('section', { class: 'about' });
     about.appendChild(h('h2', { text: 'عن الأرقام' }));
     var li = h('ul');

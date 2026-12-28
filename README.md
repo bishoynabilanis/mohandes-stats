@@ -30,6 +30,8 @@ By hand: `node tools/build.js` (after editing `owner.json`), and for a raw reach
 - `tests/histo-test.js`: the daily gain histogram — which gains land in which bucket, a day with no reading skipped (never a zero), a drop counted apart, and the 14-day minimum before it draws (bad modes `HISTO_BAD=1..6` must fail).
 - `tests/timeline-test.js`: the video timeline — each video's first-week gain, a video with too few in-week readings counted as missing data (never zero), the 3-video minimum, and publish order (bad modes `TL_BAD=1..6` must fail).
 - `tests/weekday-unread-test.js`: نفس اليوم من الأسبوع اللي فات (المقارنة بتبقى على ٧ أيام بالظبط، واليوم الناقص «مفيش قراءة» مش صفر) وفيديوهات مالهاش قراءة (العدد الكلي، واللي ليه قراءة مش في القايمة، ومفيش أي حساب ربح أو خسارة) (bad modes `WU_BAD=1..3` must fail).
+- `tests/vanish-test.js`: الفيديو اللي اختفى من القايمة — the strict rule (missing from the latest two readings and present in an earlier one), one reading only is not a disappearance, a repeated date is one reading, and the order by last seen (bad modes `VN_BAD=1..5` must fail).
+- `tests/weekline-test.js`: الأسبوع ده في سطر — the real seven-day window and its two dates, a shorter window named by its real length, one-sided videos and missing counts left out, and the newest video from publish dates (bad modes `WL_BAD=1..5` must fail).
 - `tests/cards-browser-test.js`: both cards in real headless Chrome at 390px — the real numbers, the bar order, the early state before enough days or videos, no sideways scroll and no text under 14px (bad modes `CARDS_BAD=1..3` must fail).
 
 ## Credits

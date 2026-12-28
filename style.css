@@ -262,3 +262,21 @@ a.card:active { background: var(--card2); }
 .utitle { font-size: 14px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
 .udate { font-size: 14px; color: var(--mut); grid-column: 1; }
 .unone { font-size: 14px; font-weight: 700; color: var(--wait); grid-row: 1 / span 2; grid-column: 2; }
+
+/* الأسبوع ده في سطر + الفيديو اللي اختفى من القايمة: نفس لغة .ltcard و.unread — كارت، سطر، وزر نسخ 44px. */
+.wlcard, .vncard { margin: 18px 16px 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.wlcard h2, .vncard h2 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
+.wlcard .wlnote, .vncard .vnnote { margin: 0 0 8px; font-size: 14px; color: var(--mut); }
+.wlcard .wlwait, .vncard .vnwait { margin: 4px 0 0; font-size: 14px; color: var(--wait); }
+.wlcard .wlline { margin: 4px 0 10px; font-size: 15px; color: var(--ink); line-height: 1.7; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.wlcard .wlcopy { min-height: 44px; min-width: 44px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 14px; font-weight: 700; cursor: pointer; }
+.wlcard .wlcopy:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.wlcard .wlstatus { margin: 8px 0 0; font-size: 14px; color: var(--mut); }
+.wlcard .wlstatus:empty { height: 0; margin: 0; }
+.vncard .vnlist { margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.vncard .vnitem { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.vncard .vntitle { flex: 1 1 100%; min-width: 0; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 0; }
+.vncard .vntitle:hover { text-decoration: underline; }
+.vncard .vnseen { font-size: 14px; color: var(--mut); }
+.vncard .vnmiss { font-size: 14px; color: var(--wait); }
+.vncard .vnok { margin: 4px 0 0; font-size: 14px; color: var(--mut); }
