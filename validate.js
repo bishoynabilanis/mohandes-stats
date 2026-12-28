@@ -385,5 +385,84 @@
     });
     return { total: vids.length, unread: rows, measured: vids.length - rows.length, readings: snaps.length };
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos }; }
+  /* الفيديو اللي اختفى من القايمة: a video that was in the public catalogue and is now gone. The public channel list
+     is a fixed window (the reader keeps the latest 15), so an upload pushes the oldest video out and that is NOT a
+     disappearance. The rule is therefore: absent from the latest two readings, present in an earlier one, AND the
+     catalogue itself shrank between the reading where it was last seen and the latest one (more videos left than
+     joined). Anything a new upload can explain stays out, and the wording never says a video was deleted. */
+  function vanish(days) {
+    var snaps = [];
+    (Array.isArray(days) ? days : []).forEach(function (d) {
+      if (d && typeof d.date === 'string' && !isNaN(Date.parse(d.date)) && d.videos && typeof d.videos === 'object') { snaps.push(d); }
+    });
+    snaps.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    var uniq = [];
+    snaps.forEach(function (d) { if (!uniq.length || uniq[uniq.length - 1].date !== d.date) { uniq.push(d); } });
+    if (uniq.length < 2) { return { waiting: true, days: uniq.length }; }
+    var latest = uniq[uniq.length - 1], prev = uniq[uniq.length - 2], earlier = uniq.slice(0, uniq.length - 2);
+    var latestKeys = Object.keys(latest.videos), latestCount = latestKeys.length, seen = {}, measured = 0;
+    earlier.forEach(function (d) {
+      Object.keys(d.videos).forEach(function (url) {
+        var r = d.videos[url];
+        if (!r || typeof r.v !== 'number' || !isFinite(r.v)) { return; }
+        measured++;
+        if (latest.videos[url] || prev.videos[url]) { return; }
+        if (!seen[url] || seen[url].date < d.date) { seen[url] = { date: d.date, t: typeof r.t === 'string' ? r.t : '', snap: d }; }
+      });
+    });
+    var rows = [], shrink = null;
+    Object.keys(seen).forEach(function (url) {
+      var was = seen[url].snap, wasKeys = Object.keys(was.videos), joined = 0, left = 0;
+      latestKeys.forEach(function (u) { if (!was.videos[u]) { joined++; } });
+      wasKeys.forEach(function (u) { if (!latest.videos[u]) { left++; } });
+      /* الفيديو الجديد اللي زقّ القديم مش اختفاء: لازم اللي خرج يبقى أكتر من اللي دخل. */
+      if (!(left > joined)) { return; }
+      if (latestCount >= wasKeys.length) { return; }
+      shrink = { from: wasKeys.length, to: latestCount, since: was.date };
+      rows.push({ url: url, title: seen[url].t, lastSeen: was.date, missed: [prev.date, latest.date] });
+    });
+    rows.sort(function (a, b) { return a.lastSeen < b.lastSeen ? 1 : (a.lastSeen > b.lastSeen ? -1 : 0); });
+    return { waiting: false, rows: rows, shrink: shrink, cap: latestCount, compared: [prev.date, latest.date], from: uniq[0].date, to: latest.date, readings: uniq.length, measured: measured };
+  }
+
+  /* الأسبوع ده في سطر: the same numbers the cards already show, put in one line the owner can paste somewhere.
+     Every number in it carries its reading date, and the window is named by its two real dates, so a pasted line
+     can never read like a live figure. A gap shorter than a week is called by its real length, not «أسبوع». */
+  function weekLine(days, items) {
+    var snaps = [];
+    (Array.isArray(days) ? days : []).forEach(function (d) {
+      if (d && typeof d.date === 'string' && !isNaN(Date.parse(d.date))) { snaps.push(d); }
+    });
+    snaps.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    var uniq = [];
+    snaps.forEach(function (d) { if (!uniq.length || uniq[uniq.length - 1].date !== d.date) { uniq.push(d); } });
+    if (uniq.length < 2) { return { waiting: true, days: uniq.length }; }
+    var latest = uniq[uniq.length - 1], lt = Date.parse(latest.date), weekAgo = lt - 7 * 86400000, base = null;
+    uniq.forEach(function (d) { var t = Date.parse(d.date); if (t <= weekAgo && (!base || t > Date.parse(base.date))) { base = d; } });
+    if (!base) { base = uniq[0]; }
+    var spanDays = Math.round((lt - Date.parse(base.date)) / 86400000);
+    if (spanDays < 1) { return { waiting: true, days: uniq.length }; }
+    var subs = null, a = base.counts && base.counts['youtube.subscribers'], b = latest.counts && latest.counts['youtube.subscribers'];
+    if (typeof a === 'number' && isFinite(a) && typeof b === 'number' && isFinite(b)) { subs = { from: { date: base.date, v: a }, to: { date: latest.date, v: b }, delta: b - a }; }
+    var views = null;
+    if (base.videos && typeof base.videos === 'object' && latest.videos && typeof latest.videos === 'object') {
+      var sum = 0, n = 0;
+      Object.keys(latest.videos).forEach(function (url) {
+        var cur = latest.videos[url], was = base.videos[url];
+        if (!cur || typeof cur.v !== 'number' || !isFinite(cur.v)) { return; }
+        if (!was || typeof was.v !== 'number' || !isFinite(was.v)) { return; }
+        sum += cur.v - was.v; n++;
+      });
+      if (n > 0) { views = { delta: sum, videos: n }; }
+    }
+    var newest = null;
+    (Array.isArray(items) ? items : []).forEach(function (it) {
+      if (!it || typeof it.url !== 'string' || !isTime(it.date)) { return; }
+      if (!newest || Date.parse(it.date) > Date.parse(newest.date)) { newest = { title: typeof it.title === 'string' ? it.title : '', date: it.date }; }
+    });
+    if (!subs && !views && !newest) { return { waiting: true, days: uniq.length }; }
+    return { waiting: false, subs: subs, views: views, newest: newest, spanDays: spanDays, from: base.date, to: latest.date };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos, vanish: vanish, weekLine: weekLine }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos, vanish: vanish, weekLine: weekLine }; }
 })(typeof self !== 'undefined' ? self : this);
