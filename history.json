@@ -1377,13 +1377,17 @@
     "pinterest.followers": 1
    },
    "videos": {
+    "https://www.youtube.com/shorts/1XntjeUvE0g": {
+     "t": "الغسالة مش بتصرف المية؟ الخرطوم أو فلتر الطرمبة",
+     "v": 32
+    },
     "https://www.youtube.com/watch?v=oF1FDOofnkc": {
      "t": "ماكينة الخياطة بتقطع الخيط؟ أربع أسباب وفحص آمن",
-     "v": 56
+     "v": 70
     },
     "https://www.youtube.com/shorts/P3jmYvTTVdw": {
      "t": "الميكروويف بيشتغل ومش بيسخّن؟ الديمو مود أو الباب",
-     "v": 175
+     "v": 176
     },
     "https://www.youtube.com/shorts/WQXcWszI6Lc": {
      "t": "الإير فراير بتطلع دخان أبيض؟ الدهن أو بقاياه",
@@ -1432,10 +1436,6 @@
     "https://www.youtube.com/shorts/r7YFpc-IN-o": {
      "t": "اليو بي إس بيصفّر وبيفصل؟ الحمل أو البطارية",
      "v": 185
-    },
-    "https://www.youtube.com/shorts/3FWzHjyx1HE": {
-     "t": "المية بقت فاترة في الشتا؟ سخان الغسالة أو الترموستات",
-     "v": 866
     }
    }
   }
