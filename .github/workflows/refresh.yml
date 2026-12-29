@@ -52,5 +52,25 @@ jobs:
               echo "pull failed, not a rebase conflict"
               exit 1
             fi
-            git push
+            # A merge can land on main between the pull and this push (run 52469987287: a pull
+            # request merged three seconds before the push), and a rejected push says nothing
+            # about the numbers. Re-sync and try again a few times before failing.
+            for attempt in 1 2 3; do
+              if git push; then
+                echo "pushed on attempt $attempt"
+                exit 0
+              fi
+              echo "push rejected on attempt $attempt, re-syncing"
+              if ! git pull --rebase; then
+                if git rebase --abort 2>/dev/null; then
+                  echo "another run refreshed first"
+                  exit 0
+                fi
+                echo "pull failed, not a rebase conflict"
+                exit 1
+              fi
+              sleep 3
+            done
+            echo "push still rejected after 3 attempts"
+            exit 1
           fi
