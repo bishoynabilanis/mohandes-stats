@@ -20,7 +20,19 @@ jobs:
         with:
           node-version: 20
       - name: Tests must pass before anything is built
-        run: node tests/contract-test.js && node tests/refresh-test.js && node tests/gap-test.js && node tests/vanish-test.js && node tests/weekline-test.js
+        # Every test file, except the three that drive a real Chrome. A test that nobody runs is not a
+        # guard: wow-test and vdetail-test shipped in #49 and this step never ran them.
+        run: |
+          for t in tests/*-test.js; do
+            case "$(basename "$t")" in
+              cards-browser-test.js|gap-browser-test.js|copy-platform-browser-test.js)
+                echo "skip (needs Chrome): $t"
+                continue
+                ;;
+            esac
+            echo "--- $t"
+            node "$t"
+          done
       - name: Read public pages (a failure keeps the old values)
         run: node tools/fetch-public.js || echo "public read failed, keeping the last good public.json"
       - name: Update the counts history (feeds the stuck-number nudge)

@@ -1,5 +1,5 @@
 /* Auto-refresh test: owner/public merge, guards, workflow path guard. Run: node tests/refresh-test.js
-   REFRESH_BAD=1..12 must FAIL (1 public beats fresh owner, 2 allowlist off, 3 jump check off, 4 stale owner never replaced, 5 public source check off, 6 workflow commits everything, 7 rounded numbers guessed, 8 public zero over a real count allowed, 9 feed video count allowlisted, 10 rounded facebook followers guessed, 11 windowed-sum drop guard back on, 14 the push is not retried after main moves). */
+   REFRESH_BAD=1..12 must FAIL (1 public beats fresh owner, 2 allowlist off, 3 jump check off, 4 stale owner never replaced, 5 public source check off, 6 workflow commits everything, 7 rounded numbers guessed, 8 public zero over a real count allowed, 9 feed video count allowlisted, 10 rounded facebook followers guessed, 11 windowed-sum drop guard back on, 14 the push is not retried after main moves, 15 the test step runs a fixed short list instead of every test). */
 'use strict';
 var fs = require('fs'), path = require('path');
 var root = path.join(__dirname, '..'), bad = process.env.REFRESH_BAD, fails = 0, n = 0;
@@ -86,9 +86,12 @@ var vv = FP.parseRss(rss); chk(vv.length === 1 && vv[0].views === 72 && vv[0].li
 var yml = fs.readFileSync(path.join(root, '.github/workflows/refresh.yml'), 'utf8');
 if (bad === '6') { yml = yml.replace('git add public.json data.json history.json', 'git add -A'); }
 if (bad === '14') { yml = yml.replace('for attempt in 1 2 3; do', 'for attempt in 1 1; do'); }
+if (bad === '15') { yml = yml.replace('for t in tests/*-test.js; do', 'for t in tests/contract-test.js tests/refresh-test.js; do'); }
 chk(/git add public\.json data\.json history\.json\n/.test(yml) && !/git add (-A|\.|--all)/.test(yml), 'workflow adds only public.json, data.json and history.json');
 chk(!/secrets\./.test(yml) && /permissions:\s*\n\s*contents: write/.test(yml), 'workflow uses no stored secret, only the built-in contents permission');
-chk(/node tests\/contract-test\.js && node tests\/refresh-test\.js/.test(yml), 'workflow runs the tests before building');
+chk(/for t in tests\/\*-test\.js; do/.test(yml), 'the test step runs every test file, not a hand-picked few');
+chk(/cards-browser-test\.js\|gap-browser-test\.js\|copy-platform-browser-test\.js/.test(yml), 'the three tests that need a real Chrome are named and skipped');
+chk(/node "\$t"/.test(yml), 'each test file is actually run');
 chk(/for attempt in 1 2 3; do/.test(yml) && /push rejected on attempt/.test(yml), 'workflow retries the push after re-syncing when main moved under it');
 chk(/node tools\/build\.js/.test(yml) && yml.indexOf('node tools/build.js') > yml.indexOf('fetch-public'), 'build runs after the public read');
 chk(/node tools\/history\.js/.test(yml) && yml.indexOf('node tools/history.js') > yml.indexOf('fetch-public') && yml.indexOf('node tools/history.js') < yml.indexOf('node tools/build.js'), 'history updates between the public read and the build');
