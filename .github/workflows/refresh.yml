@@ -18,15 +18,18 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Tests must pass before anything is built
-        # Every test file, except the three that drive a real Chrome. A test that nobody runs is not a
-        # guard: wow-test and vdetail-test shipped in #49 and this step never ran them.
+        # Every test file, except the three that have never been proven on a runner (cards-browser-test,
+        # gap-browser-test, copy-platform-browser-test): they drive Chrome through their own CDP harness, so
+        # they stay out until someone proves them here. The headless-Chrome tests that do run below are fine
+        # on a runner — they pass --no-sandbox. A test that nobody runs is not a guard: wow-test and
+        # vdetail-test shipped in #49 and the old five-file step never ran them.
         run: |
           for t in tests/*-test.js; do
             case "$(basename "$t")" in
               cards-browser-test.js|gap-browser-test.js|copy-platform-browser-test.js)
-                echo "skip (needs Chrome): $t"
+                echo "skip (never proven on a runner): $t"
                 continue
                 ;;
             esac
