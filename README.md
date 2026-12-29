@@ -22,7 +22,7 @@ By hand: `node tools/build.js` (after editing `owner.json`), and for a raw reach
 
 ## Tests
 - `tests/contract-test.js`: contract and adapter (bad modes `CONTRACT_BAD=1..3` must fail).
-- `tests/refresh-test.js`: merge rules, guards, reader parsing and the workflow path guard (bad modes `REFRESH_BAD=1..7` must fail).
+- `tests/refresh-test.js`: merge rules, guards, reader parsing and the workflow path guard (bad modes `REFRESH_BAD=1..15` must fail).
 - `tests/render-test.js`: real render in headless Chrome at 390px (bad modes `RENDER_BAD=1..4` must fail).
 - `tests/contrast-test.js`: text 4.5:1 and graphics 3:1 (bad modes `CONTRAST_BAD=1..2` must fail).
 - `tests/gap-test.js`: the two-platform gap card (which two, the real difference, the 7-reading change, and every case where it refuses a trend) (bad modes `GAP_BAD=1..6` must fail).
@@ -32,6 +32,8 @@ By hand: `node tools/build.js` (after editing `owner.json`), and for a raw reach
 - `tests/weekday-unread-test.js`: نفس اليوم من الأسبوع اللي فات (المقارنة بتبقى على ٧ أيام بالظبط، واليوم الناقص «مفيش قراءة» مش صفر) وفيديوهات مالهاش قراءة (العدد الكلي، واللي ليه قراءة مش في القايمة، ومفيش أي حساب ربح أو خسارة) (bad modes `WU_BAD=1..3` must fail).
 - `tests/vanish-test.js`: الفيديو اللي اختفى من القايمة — the strict rule (missing from the latest two readings and present in an earlier one), one reading only is not a disappearance, a repeated date is one reading, and the order by last seen (bad modes `VN_BAD=1..5` must fail).
 - `tests/weekline-test.js`: الأسبوع ده في سطر — the real seven-day window and its two dates, a shorter window named by its real length, one-sided videos and missing counts left out, and the newest video from publish dates (bad modes `WL_BAD=1..5` must fail).
+- `tests/wow-test.js`: المنصة دي أحسن من الأسبوع اللي فات — the real week (7 days, or 6 when that is the closest), the 14-point floor, an 8-9 day gap refused as a delta, a missing reading never read as zero, and a fall reported as a negative (bad modes `WOW_BAD=1..4` must fail).
+- `tests/vdetail-test.js`: صفحة الفيديو الواحدة — every stored reading of one video, the gain between consecutive ones, the share of the week's gains counting only videos read on both sides, one reading with no invented zero, and an unmeasured video waiting (bad modes `VD_BAD=1..4` must fail).
 - `tests/cards-browser-test.js`: both cards in real headless Chrome at 390px — the real numbers, the bar order, the early state before enough days or videos, no sideways scroll and no text under 14px (bad modes `CARDS_BAD=1..3` must fail).
 
 ## Credits
