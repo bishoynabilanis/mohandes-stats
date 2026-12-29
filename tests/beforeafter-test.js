@@ -4,6 +4,10 @@
 var http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
 var root = path.join(__dirname, '..'), bad = process.env.BA_BAD, fails = 0, n = 0;
 var CHROME = process.env.CHROME || 'google-chrome';
+/* This test talks to Chrome over the DevTools protocol with the global WebSocket, which Node only has from 22. The
+   refresh workflow pins node-version: 22 for exactly this reason; without the check the whole file fails with six
+   «WebSocket is not defined» lines that say nothing about the cause. */
+if (typeof WebSocket === 'undefined') { console.log('beforeafter-test needs the global WebSocket (Node 22+); this Node is ' + process.version + '. The refresh workflow pins node-version: 22.'); process.exit(1); }
 function chk(c, m) { n++; if (!c) { fails++; console.log('FAIL: ' + m); } }
 var PROBE = "<script>setTimeout(function(){parent.postMessage(document.documentElement.outerHTML,'*');},2500);</script>";
 function readApp(f) {
