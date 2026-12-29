@@ -40,13 +40,20 @@ var srv = http.createServer(function (q, res) {
   if (f === 'index.html') { body = String(body).replace('</body>', "<script>setTimeout(function(){parent.postMessage(document.documentElement.outerHTML,'*');},2500);</script></body>"); }
   res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); res.end(body);
 });
-function dump(url) {
+function dumpOnce(url) {
   var hi = url.indexOf('#'), w = url.slice(0, url.indexOf('/', 8) + 1) + '__w?h=' + encodeURIComponent(hi < 0 ? '' : url.slice(hi));
   return new Promise(function (ok) {
     cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=500,1800', '--virtual-time-budget=6000', '--user-data-dir=' + require('./tmpdirs').mk('/tmp/bd-'), '--dump-dom', w], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) {
       var m = /<textarea id="o">([\s\S]*?)<\/textarea>/.exec(out || ''); ok(m ? m[1].replace(/&nbsp;/g, '\u00a0').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') : '');
     });
   });
+}
+/* A headless Chrome that is slow to paint hands back an empty textarea, which reads as "the page has no
+   best-day line" and fails an assertion that is really about the line's text (run 52500897496: bestday-test
+   reported an empty got for a page that renders it). Retry the same page once; a page that is genuinely
+   empty still comes back empty, so the assertion stays as strict as it was. */
+function dump(url) {
+  return dumpOnce(url).then(function (s) { return s || dumpOnce(url); });
 }
 function text(dom) { return dom.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').replace(/\u00a0/g, ' '); }
 function bd(dom) { var m = /<p class="bestday[^"]*">[\s\S]*?<\/p>/.exec(dom); return m ? m[0] : ''; }

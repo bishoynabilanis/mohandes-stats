@@ -92,12 +92,16 @@ var srv = http.createServer(function (q, res) {
   res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); res.end(body);
 });
 var RAWNB = false;
-function dump(url) {
+function dumpOnce(url) {
   return new Promise(function (ok) {
     cp.execFile(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=500,1800', '--virtual-time-budget=6000', '--user-data-dir=' + require('./tmpdirs').mk('/tmp/ba-'), '--dump-dom', url], { maxBuffer: 20e6, timeout: 60000 }, function (e, out) {
       var m = /<textarea id="o">([\s\S]*?)<\/textarea>/.exec(out || ''); ok(m ? m[1].replace(/&amp;/g, '&').replace(/&nbsp;/g, RAWNB ? '\u00A0' : ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>') : ''); /* &amp; first: the textarea re-escapes the page's entities, so a real non-breaking space arrives as &amp;nbsp; */
     });
   });
+}
+/* Same empty-dump retry as bestday-test: a slow headless paint is not a missing section. */
+function dump(url) {
+  return dumpOnce(url).then(function (s) { return s || dumpOnce(url); });
 }
 function sec(dom) { var i = dom.indexOf('class="ba"'); if (i < 0) { return ''; } var j = dom.indexOf('</section>', i); return dom.slice(i, j); }
 function cardH(dom, id) { var i = dom.indexOf('href="#/p/' + id + '"'); if (i < 0) { return ''; } var j = dom.indexOf('</a>', i); return dom.slice(i, j); }
