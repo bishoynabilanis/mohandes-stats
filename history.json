@@ -1448,13 +1448,17 @@
     "pinterest.followers": 1
    },
    "videos": {
+    "https://www.youtube.com/shorts/cGLlSwcPMeg": {
+     "t": "الإبرة بتتكسر؟ التركيب أو مقاس الإبرة للقماش",
+     "v": 0
+    },
     "https://www.youtube.com/shorts/1XntjeUvE0g": {
      "t": "الغسالة مش بتصرف المية؟ الخرطوم أو فلتر الطرمبة",
-     "v": 740
+     "v": 743
     },
     "https://www.youtube.com/watch?v=oF1FDOofnkc": {
      "t": "ماكينة الخياطة بتقطع الخيط؟ أربع أسباب وفحص آمن",
-     "v": 84
+     "v": 85
     },
     "https://www.youtube.com/shorts/P3jmYvTTVdw": {
      "t": "الميكروويف بيشتغل ومش بيسخّن؟ الديمو مود أو الباب",
@@ -1503,10 +1507,6 @@
     "https://www.youtube.com/shorts/WG797AbN8o4": {
      "t": "الواي فاي بيفصل كل شوية؟ المكان أو القناة",
      "v": 167
-    },
-    "https://www.youtube.com/shorts/r7YFpc-IN-o": {
-     "t": "اليو بي إس بيصفّر وبيفصل؟ الحمل أو البطارية",
-     "v": 186
     }
    }
   }
