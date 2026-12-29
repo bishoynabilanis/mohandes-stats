@@ -558,6 +558,68 @@
     return sec;
   }
 
+  /* المنصة دي أحسن من الأسبوع اللي فات؟ الحساب كله في StatsValidate.weekOverWeek؛ هنا الرسم بس. أقل من ١٤ نقطة
+     تاريخ مبيظهرش حاجة خالص، والقراءة اللي فاتت لازم تكون أسبوع حقيقي (٦ أو ٧ أيام) وإلا بنقول مش كفاية قراءات
+     بدل ما نسمي فرق ٨-٩ أيام "الأسبوع اللي فات". */
+  function wowEl(p) {
+    var k = FOLLOW[p.id];
+    if (!k || !state.hist || !state.hist.days) { return null; }
+    var r = window.StatsValidate.weekOverWeek(state.hist.days, p.id + '.' + k);
+    if (!r || r.waiting) { return null; }
+    var el = h('p', { class: 'wow' });
+    if (r.missingWeek) { el.appendChild(h('span', { class: 'wowdate', text: 'مش كفاية قراءات لمقارنة الأسبوع' })); return el; }
+    var txt = r.delta > 0 ? ('أحسن من الأسبوع اللي فات بـ +' + fmt(r.delta)) : (r.delta < 0 ? ('أقل من الأسبوع اللي فات بـ ' + fmt(Math.abs(r.delta))) : 'زي الأسبوع اللي فات');
+    el.appendChild(h('span', { class: 'wowtxt ' + (r.delta > 0 ? 'up' : (r.delta < 0 ? 'down' : 'flat')), text: txt }));
+    el.appendChild(h('span', { class: 'wowdate', text: ' (' + dayOf(r.prev.date) + ' ← ' + dayOf(r.last.date) + ')' }));
+    return el;
+  }
+
+  /* صفحة الفيديو الواحدة: كل فيديو في آخر قراءة بيتفتح على قراءاته المحفوظة، وفرق كل قراءة عن اللي قبلها، ونصيبه من
+     زيادة الأسبوع. الحساب في StatsValidate.videoDetail؛ هنا الرسم بس. القراءة المحفوظة مش لحظية وبنقولها. */
+  function videoViews(v) {
+    var ms = (v && v.metrics) || [];
+    for (var i = 0; i < ms.length; i++) { if (ms[i] && ms[i].label === 'مشاهدات' && typeof ms[i].value === 'number') { return ms[i].value; } }
+    return null;
+  }
+  function videosEl(d) {
+    if (!state.hist || !state.hist.days) { return null; }
+    var yt = null;
+    d.platforms.forEach(function (x) { if (x.id === 'youtube') { yt = x; } });
+    var items = (yt && yt.items) || [];
+    if (!items.length) { return null; }
+    var sec = h('section', { class: 'vids', 'aria-labelledby': 'vidsh' });
+    sec.appendChild(h('h2', { id: 'vidsh', text: 'فيديوهات القناة' }));
+    sec.appendChild(h('p', { class: 'vnote', text: 'دوس على أي فيديو تشوف كل قراءة محفوظة له وفرقها، ونصيبه من زيادة الأسبوع. دي قراءات محفوظة، مش أرقام لحظية.' }));
+    items.forEach(function (v) {
+      var url = v.url || v.u;
+      if (!url) { return; }
+      var r = window.StatsValidate.videoDetail(state.hist.days, url);
+      var det = h('details', { class: 'vrow' });
+      var vv = videoViews(v);
+      det.appendChild(h('summary', null, [h('span', { class: 'vt', text: v.title || v.t || url }), h('span', { class: 'vn', dir: 'ltr', text: vv === null ? '' : fmt(vv) })]));
+      if (!r || r.waiting) {
+        det.appendChild(h('p', { class: 'vempty', text: 'مفيش قراءات محفوظة للفيديو ده لسه.' }));
+      } else {
+        var ul = h('ul', { class: 'vreads' });
+        r.readings.forEach(function (rd, i) {
+          var g = null;
+          for (var j = 0; j < r.gains.length; j++) { if (r.gains[j].to === rd.date) { g = r.gains[j].delta; } }
+          var row = h('li', null, [h('span', { text: dayOf(rd.date) + ': ' + fmt(rd.v) })]);
+          if (i > 0 && g !== null) { row.appendChild(h('span', { class: 'vg ' + (g > 0 ? 'up' : (g < 0 ? 'down' : 'flat')), dir: 'ltr', text: (g > 0 ? '+' : '') + fmt(g) })); }
+          ul.appendChild(row);
+        });
+        det.appendChild(ul);
+        if (r.share) {
+          det.appendChild(h('p', { class: 'vshare', text: 'نصيبه من زيادة الأسبوع: ' + fmt(r.share.mine) + ' من ' + fmt(r.share.total) + ' على ' + fmt(r.share.comparable) + ' فيديو اتقروا في الطرفين.' }));
+        } else {
+          det.appendChild(h('p', { class: 'vempty', text: 'مفيش قراءة قبل أسبوع، فمفيش نصيب محسوب.' }));
+        }
+      }
+      sec.appendChild(det);
+    });
+    return sec;
+  }
+
   /* ---------- home ---------- */
   function home() {
     var d = state.data, now = Date.now(), frag = document.createDocumentFragment();
@@ -624,6 +686,7 @@
       if (p.state !== 'waiting' && offH.length) { a.appendChild(h('p', { class: 'cwait', text: 'مش متاح لسه: ' + offH.map(function (m) { return m.label; }).join('، ') })); }
       var gl = goalEl(p); if (gl) { a.appendChild(gl); }
       if (p.read_at) { a.appendChild(h('p', { class: 'when', text: 'اتقرا ' + ago(p.read_at, now) })); }
+      var woe = wowEl(p); if (woe) { a.appendChild(woe); }
       if (p.stuck) { a.appendChild(h('p', { class: 'stuck', html: ICON.wait }, [h('span', { text: 'الرقم ده واقف من ' + plural(p.stuck.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }
       if (p.best_week) { var bw = p.best_week, uw = UNIT_WORDS[bw.key] || UNIT_WORDS.followers; a.appendChild(h('p', { class: 'bestweek', html: ICON.ok }, [h('span', { text: 'أحسن قناة ' + (bw.days >= 7 ? 'الأسبوع ده' : 'الفترة دي') + ': كسبت +' + (bw.delta === 1 ? '1 ' + uw[0] : plural(bw.delta, uw[0], uw[1], uw[2], uw[3])) + ' في ' + plural(bw.days, 'يوم', 'يومين', 'أيام', 'يوم') })])); }
       a.appendChild(h('div', { class: 'go', html: '<span>التفاصيل</span>' + ICON.go }));
@@ -638,6 +701,7 @@
     var une = unreadEl(d); if (une) { frag.appendChild(une); }
     var wle = weekLineEl(d); if (wle) { frag.appendChild(wle); }
     var vne = vanishEl(); if (vne) { frag.appendChild(vne); }
+    var vde = videosEl(d); if (vde) { frag.appendChild(vde); }
     var about = h('section', { class: 'about' });
     about.appendChild(h('h2', { text: 'عن الأرقام' }));
     var li = h('ul');
