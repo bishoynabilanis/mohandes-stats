@@ -280,3 +280,27 @@ a.card:active { background: var(--card2); }
 .vncard .vnseen { font-size: 14px; color: var(--mut); }
 .vncard .vnmiss { font-size: 14px; color: var(--wait); }
 .vncard .vnok { margin: 4px 0 0; font-size: 14px; color: var(--mut); }
+
+/* المنصة دي أحسن من الأسبوع اللي فات؟ سطر صغير جوه كارت المنصة: النص والقراءتين اللي المقارنة بينهم. */
+.wow { margin: 6px 0 0; font-size: 14px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.wowtxt.up { color: var(--ok); font-weight: 700; }
+.wowtxt.down { color: var(--old); font-weight: 700; }
+.wowtxt.flat { color: var(--mut); font-weight: 700; }
+.wowdate { color: var(--mut); font-size: 14px; }
+
+/* صفحة الفيديو الواحدة: كل فيديو <details> بيتفتح على قراءاته وفرقها ونصيبه من زيادة الأسبوع. */
+.vids { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 16px 10px; margin-bottom: 16px; }
+.vids h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.vnote { margin: 0 0 10px; color: var(--mut); font-size: 14px; }
+.vrow { border-top: 1px solid var(--line); padding: 8px 0; }
+.vrow summary { cursor: pointer; display: flex; gap: 10px; justify-content: space-between; align-items: baseline; list-style: none; min-height: 44px; }
+.vrow summary::-webkit-details-marker { display: none; }
+.vrow summary .vt { flex: 1; font-size: 14px; }
+.vrow summary .vn { color: var(--mut); font-size: 14px; }
+.vreads { list-style: none; margin: 6px 0 4px; padding: 0; }
+.vreads li { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--mut); padding: 3px 0; }
+.vg.up { color: var(--ok); font-weight: 700; }
+.vg.down { color: var(--old); font-weight: 700; }
+.vg.flat { color: var(--mut); }
+.vshare { margin: 4px 0 6px; font-size: 14px; color: var(--ink); }
+.vempty { margin: 4px 0 6px; font-size: 14px; color: var(--mut); }

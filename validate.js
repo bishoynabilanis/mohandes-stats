@@ -464,5 +464,67 @@
     return { waiting: false, subs: subs, views: views, newest: newest, spanDays: spanDays, from: base.date, to: latest.date };
   }
 
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos, vanish: vanish, weekLine: weekLine }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos, vanish: vanish, weekLine: weekLine }; }
+  /* المنصة دي أحسن من الأسبوع اللي فات؟: the newest reading of one platform metric next to the reading a real week
+     earlier. Fewer than 14 history points waits. The earlier side must be 6 or 7 days back: an 8-9 day gap is not
+     "last week" and returns missingWeek instead of a delta. A missing reading is never read as zero. */
+  function weekOverWeek(days, key) {
+    var pts = [];
+    (days || []).forEach(function (d) {
+      if (!d || typeof d.date !== 'string') { return; }
+      var v = d.counts ? d.counts[key] : undefined;
+      if (typeof v === 'number' && isFinite(v)) { pts.push({ date: d.date, v: v }); }
+    });
+    if (pts.length < 14) { return { waiting: true, points: pts.length }; }
+    var last = pts[pts.length - 1], lt = Date.parse(last.date + 'T12:00:00+04:00');
+    var pick = null, pickAge = 0, six = null;
+    for (var i = pts.length - 2; i >= 0; i--) {
+      var age = Math.round((lt - Date.parse(pts[i].date + 'T12:00:00+04:00')) / 86400000);
+      if (age === 7) { pick = pts[i]; pickAge = 7; break; }
+      if (age === 6 && !six) { six = pts[i]; }
+    }
+    if (!pick && six) { pick = six; pickAge = 6; }
+    if (!pick) { return { waiting: false, missingWeek: true, last: last, points: pts.length }; }
+    return { waiting: false, missingWeek: false, last: last, prev: pick, days: pickAge, delta: last.v - pick.v };
+  }
+
+  /* صفحة الفيديو الواحدة: every stored reading of one video, the gain between consecutive readings, and its share
+     of the channel's last-7-days view gains. A video with no saved reading waits; one reading shows itself with no
+     gain rather than a zero gain. The share only counts videos read on both sides of the week, and a zero total has
+     no share at all. */
+  function videoDetail(days, url) {
+    var rows = [], title = '';
+    (days || []).forEach(function (d) {
+      if (!d || typeof d.date !== 'string' || !d.videos) { return; }
+      var v = d.videos[url];
+      if (!v || typeof v.v !== 'number' || !isFinite(v.v)) { return; }
+      if (v.t) { title = v.t; }
+      rows.push({ date: d.date, v: v.v });
+    });
+    if (!rows.length) { return { waiting: true, title: '', readings: [], gains: [], share: null }; }
+    var gains = [];
+    for (var i = 1; i < rows.length; i++) { gains.push({ from: rows[i - 1].date, to: rows[i].date, delta: rows[i].v - rows[i - 1].v }); }
+    var last = rows[rows.length - 1], lt = Date.parse(last.date + 'T12:00:00+04:00');
+    var snaps = (days || []).filter(function (d) { return d && typeof d.date === 'string' && d.videos; });
+    var latest = snaps.length ? snaps[snaps.length - 1] : null;
+    var mine = null, total = 0, comparable = 0;
+    if (latest && latest.date === last.date) {
+      var startT = lt - 7 * 86400000, base = null;
+      for (var j = snaps.length - 1; j >= 0; j--) {
+        if (Date.parse(snaps[j].date + 'T12:00:00+04:00') <= startT) { base = snaps[j]; break; }
+      }
+      if (base) {
+        Object.keys(latest.videos).forEach(function (u) {
+          var nw = latest.videos[u], was = base.videos[u];
+          if (!nw || !was || typeof nw.v !== 'number' || typeof was.v !== 'number') { return; }
+          var g = nw.v - was.v;
+          if (g <= 0) { return; }
+          total += g; comparable += 1;
+          if (u === url) { mine = g; }
+        });
+      }
+    }
+    return { waiting: false, title: title, readings: rows, gains: gains, share: (total > 0 && mine !== null) ? { mine: mine, total: total, comparable: comparable } : null };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos, vanish: vanish, weekLine: weekLine, weekOverWeek: weekOverWeek, videoDetail: videoDetail }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos, vanish: vanish, weekLine: weekLine, weekOverWeek: weekOverWeek, videoDetail: videoDetail }; }
 })(typeof self !== 'undefined' ? self : this);
