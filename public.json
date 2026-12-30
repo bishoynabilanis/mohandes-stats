@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-30T09:28:29.308Z",
+ "updated_at": "2026-12-30T09:48:31.808Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:28:29.308Z"
+     "read_at": "2026-12-30T09:48:31.808Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3160,
+     "value": 3162,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:28:29.308Z",
+     "read_at": "2026-12-30T09:48:31.808Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -97,7 +97,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 76
+       "value": 78
       },
       {
        "label": "إعجابات",
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-30T09:28:29.308Z",
+   "read_at": "2026-12-30T09:48:31.808Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:28:29.308Z"
+     "read_at": "2026-12-30T09:48:31.808Z"
     }
    ],
-   "read_at": "2026-12-30T09:28:29.308Z",
+   "read_at": "2026-12-30T09:48:31.808Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:28:29.308Z"
+     "read_at": "2026-12-30T09:48:31.808Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 15,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:28:29.308Z"
+     "read_at": "2026-12-30T09:48:31.808Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:28:29.308Z"
+     "read_at": "2026-12-30T09:48:31.808Z"
     }
    ],
-   "read_at": "2026-12-30T09:28:29.308Z",
+   "read_at": "2026-12-30T09:48:31.808Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:28:29.308Z"
+     "read_at": "2026-12-30T09:48:31.808Z"
     }
    ],
-   "read_at": "2026-12-30T09:28:29.308Z",
+   "read_at": "2026-12-30T09:48:31.808Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 40,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:28:29.308Z"
+     "read_at": "2026-12-30T09:48:31.808Z"
     }
    ],
-   "read_at": "2026-12-30T09:28:29.308Z",
+   "read_at": "2026-12-30T09:48:31.808Z",
    "state": "ok"
   },
   {
@@ -371,7 +371,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:28:29.308Z"
+     "read_at": "2026-12-30T09:48:31.808Z"
     },
     {
      "key": "views_last_15_videos",
@@ -379,11 +379,23 @@
      "value": 27,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:28:29.308Z",
+     "read_at": "2026-12-30T09:48:31.808Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "The Daily Radar: Kyiv Hit Before New Truce",
+     "url": "https://www.youtube.com/shorts/mZwWJxc6vmA",
+     "date": "2026-12-30T09:35:55+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "The Daily Radar: 4 Houthi Attacks on Saudi",
      "url": "https://www.youtube.com/shorts/5fs7J8UedAg",
@@ -551,21 +563,9 @@
        "value": 6
       }
      ]
-    },
-    {
-     "title": "Japan Plans Record 151.7 Trillion Yen Budget",
-     "url": "https://www.youtube.com/shorts/v6N-bJ9mqSQ",
-     "date": "2026-12-23T15:40:33+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 0
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-30T09:28:29.308Z",
+   "read_at": "2026-12-30T09:48:31.808Z",
    "state": "ok"
   }
  ]
