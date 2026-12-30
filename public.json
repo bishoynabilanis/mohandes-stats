@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-30T09:48:31.808Z",
+ "updated_at": "2026-12-30T10:08:33.632Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:48:31.808Z"
+     "read_at": "2026-12-30T10:08:33.632Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3162,
+     "value": 3164,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:48:31.808Z",
+     "read_at": "2026-12-30T10:08:33.632Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -65,7 +65,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 101
+       "value": 103
       },
       {
        "label": "إعجابات",
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2026-12-30T09:48:31.808Z",
+   "read_at": "2026-12-30T10:08:33.632Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:48:31.808Z"
+     "read_at": "2026-12-30T10:08:33.632Z"
     }
    ],
-   "read_at": "2026-12-30T09:48:31.808Z",
+   "read_at": "2026-12-30T10:08:33.632Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:48:31.808Z"
+     "read_at": "2026-12-30T10:08:33.632Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 15,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:48:31.808Z"
+     "read_at": "2026-12-30T10:08:33.632Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 18,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:48:31.808Z"
+     "read_at": "2026-12-30T10:08:33.632Z"
     }
    ],
-   "read_at": "2026-12-30T09:48:31.808Z",
+   "read_at": "2026-12-30T10:08:33.632Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:48:31.808Z"
+     "read_at": "2026-12-30T10:08:33.632Z"
     }
    ],
-   "read_at": "2026-12-30T09:48:31.808Z",
+   "read_at": "2026-12-30T10:08:33.632Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 40,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:48:31.808Z"
+     "read_at": "2026-12-30T10:08:33.632Z"
     }
    ],
-   "read_at": "2026-12-30T09:48:31.808Z",
+   "read_at": "2026-12-30T10:08:33.632Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:48:31.808Z"
+     "read_at": "2026-12-30T10:08:33.632Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 27,
+     "value": 21,
      "state": "ok",
      "source": "public",
-     "read_at": "2026-12-30T09:48:31.808Z",
+     "read_at": "2026-12-30T10:08:33.632Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "The Daily Radar: 2 Tankers Ablaze in Hormuz",
+     "url": "https://www.youtube.com/shorts/2GPDSYVFD10",
+     "date": "2026-12-30T10:07:04+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "The Daily Radar: Kyiv Hit Before New Truce",
      "url": "https://www.youtube.com/shorts/mZwWJxc6vmA",
@@ -551,21 +563,9 @@
        "value": 1
       }
      ]
-    },
-    {
-     "title": "Ukraine and Russia Begin Christmas Ceasefire",
-     "url": "https://www.youtube.com/shorts/zJZiG7GP1Eo",
-     "date": "2026-12-24T06:30:11+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 6
-      }
-     ]
     }
    ],
-   "read_at": "2026-12-30T09:48:31.808Z",
+   "read_at": "2026-12-30T10:08:33.632Z",
    "state": "ok"
   }
  ]
