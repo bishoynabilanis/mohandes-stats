@@ -1590,16 +1590,20 @@
     "pinterest.followers": 1
    },
    "videos": {
+    "https://www.youtube.com/shorts/QuWsKKVQhwM": {
+     "t": "الشفاط شغال بس مش بيسحب؟",
+     "v": 4
+    },
     "https://www.youtube.com/shorts/cGLlSwcPMeg": {
      "t": "الإبرة بتتكسر؟ التركيب أو مقاس الإبرة للقماش",
-     "v": 159
+     "v": 161
     },
     "https://www.youtube.com/shorts/1XntjeUvE0g": {
      "t": "الغسالة مش بتصرف المية؟ الخرطوم أو فلتر الطرمبة",
      "v": 816
     },
     "https://www.youtube.com/watch?v=oF1FDOofnkc": {
-     "t": "ماكينة الخياطة بتقطع الخيط؟ أربع أسباب وفحص آمن",
+     "t": "الخيط بيتقطع وانت بتخيط؟ الفحص ده قبل ما تروح للفني",
      "v": 112
     },
     "https://www.youtube.com/shorts/P3jmYvTTVdw": {
@@ -1645,10 +1649,6 @@
     "https://www.youtube.com/shorts/qCQUfoQhWBI": {
      "t": "الغسالة بتسرّب من الفلتر؟ جلدة الفلتر أو رباطه",
      "v": 343
-    },
-    "https://www.youtube.com/shorts/WG797AbN8o4": {
-     "t": "الواي فاي بيفصل كل شوية؟ المكان أو القناة",
-     "v": 168
     }
    }
   }
