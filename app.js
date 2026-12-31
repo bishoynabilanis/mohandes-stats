@@ -19,7 +19,7 @@
     bulb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.6.5-1 1.1-1 2.1h-5c0-1-.4-1.6-1-2.1A6 6 0 0 1 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
     cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
-  var state = { data: null, hist: null, from: 'none', error: '', loading: false };
+  var state = { data: null, hist: null, histState: 'loading', from: 'none', error: '', loading: false };
   var $main = document.getElementById('main'), $strip = document.getElementById('strip'), $title = document.getElementById('title'), $back = document.getElementById('back'), $refresh = document.getElementById('refresh');
 
   function h(tag, attrs, kids) {
@@ -558,6 +558,69 @@
     return sec;
   }
 
+  /* العنوان اتغيّر؟ كل قراءة محفوظة بتخزّن عنوان الفيديو زي ما المنصة كتبته يومها، فالتغيير بين قراءتين متتاليتين
+     ملاحظة من سجلاتنا: بنقول «اتغيّر»، ومش بنقول إنه سبب أي حاجة في الأرقام. العنوان الناقص أو الفاضي مش تغيير. */
+  function titleChangeEl() {
+    var hist = state.hist; if (!histOk(hist)) { return null; }
+    var r = window.StatsValidate.titleChanges ? window.StatsValidate.titleChanges(hist.days) : null;
+    if (!r) { return null; }
+    var sec = h('section', { class: 'tccard', 'aria-labelledby': 'tch' });
+    sec.appendChild(h('h2', { id: 'tch', text: 'العنوان اتغيّر؟' }));
+    if (r.waiting) {
+      sec.appendChild(h('p', { class: 'tcnote', text: 'بنقارن عنوان كل فيديو زي ما اتقرا في كل قراءة محفوظة، عشان أي قفزة في الأرقام يبقى ليها سبب ظاهر من غير ما تفتكر تعلّمه بنفسك.' }));
+      sec.appendChild(h('p', { class: 'tcwait', text: 'لسه بدري: محتاج قراءتين مختلفتين' + (r.days ? ' (اتسجّل ' + plural(r.days, 'يوم واحد', 'يومين', 'أيام', 'يوم') + ')' : '') + '.' }));
+      return sec;
+    }
+    sec.appendChild(h('p', { class: 'tcnote', text: 'المقارنة على القراءات المحفوظة من ' + dayOf(r.from) + ' لـ ' + dayOf(r.to) + '، والعنوان هنا ملاحظة من سجلاتنا — مش دليل إنه سبب حاجة في المشاهدات.' }));
+    if (!r.rows.length) {
+      var clean = r.comparable ? ('مفيش عنوان اتغيّر بين القراءتين (' + plural(r.comparable, 'فيديو واحد عنده', 'فيديوهين عندهم', 'فيديوهات عندهم', 'فيديو عندهم') + ' قراءتين بعنوان).') : 'مفيش فيديو عنده قراءتين بعنوان لسه، فمفيش مقارنة.';
+      sec.appendChild(h('p', { class: 'tcok', text: clean }));
+      return sec;
+    }
+    var ul = h('ul', { class: 'tclist' });
+    r.rows.slice(0, 10).forEach(function (v) {
+      var li = h('li', { class: 'tcitem' });
+      li.appendChild(h('a', { class: 'tcurl', href: v.url, rel: 'noopener', target: '_blank', dir: 'auto', text: v.to.title }));
+      li.appendChild(h('span', { class: 'tcwhen', text: 'اتغيّر من قراءة ' + dayOf(v.from.date) + ' لقراءة ' + dayOf(v.to.date) }));
+      li.appendChild(h('span', { class: 'tcold', dir: 'auto', text: 'كان: «' + v.from.title + '»' }));
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    if (r.rows.length > 10) { sec.appendChild(h('p', { class: 'tcmore', text: 'و' + fmt(r.rows.length - 10) + ' تغيير تاني في السجل.' })); }
+    return sec;
+  }
+
+  /* الملف سليم؟ فحص قراءة فقط على القراءات المحفوظة: أي رقم غريب على كارت يبقى فيه إجابة سريعة هل المشكلة في
+     البيانات ولا في الرقم نفسه. بيسّمّي الصف الغلط ومبيعدّلش أي حاجة. */
+  var HEALTH_LABEL = { file: 'الملف', day: 'قراءة', date: 'تاريخ', dup: 'يوم متكرر', order: 'ترتيب', future: 'مستقبل', counts: 'أرقام المنصات', videos: 'قراءات الفيديوهات', video: 'قراءة فيديو' };
+  function healthEl() {
+    var hist = state.hist;
+    if (!hist && state.histState === 'loading') { return null; }
+    var sec = h('section', { class: 'hlcard', 'aria-labelledby': 'hlh' });
+    sec.appendChild(h('h2', { id: 'hlh', text: 'الملف سليم؟' }));
+    sec.appendChild(h('p', { class: 'hlnote', text: 'فحص لملف القراءات نفسه (history.json): التواريخ والترتيب وقراءات كل فيديو. القراءة بس — مفيش أي تعديل.' }));
+    if (state.histState === 'error' || (!hist && state.histState !== 'bad')) { sec.appendChild(h('p', { class: 'hlbad', text: 'مش قادرين نقرا ملف القراءات، فالكروت اللي بتعتمد عليه مش ظاهرة. الأرقام فوق شغالة عادي.' })); return sec; }
+    if (!hist || !histOk(hist)) { sec.appendChild(h('p', { class: 'hlbad', text: 'ملف القراءات مش مطابق للشكل المتوقع، فمقدرناش نفحصه.' })); return sec; }
+    var r = window.StatsValidate.historyHealth ? window.StatsValidate.historyHealth(hist.days) : null;
+    if (!r) { return null; }
+    if (r.ok) {
+      sec.appendChild(h('p', { class: 'hlok', text: 'الملف سليم: ' + plural(r.days, 'قراءة واحدة', 'قراءتين', 'قراءات', 'قراءة') + ' و' + (r.videos === 0 ? 'مفيش قراءات فيديو' : plural(r.videos, 'قراءة فيديو واحدة', 'قراءتين فيديو', 'قراءات فيديو', 'قراءة فيديو')) + '، مفيش تواريخ مكررة ولا ترتيب مقلوب.' }));
+      return sec;
+    }
+    sec.appendChild(h('p', { class: 'hlbad', text: plural(r.rows.length, 'مشكلة واحدة', 'مشكلتين', 'مشاكل', 'مشكلة') + ' في ' + plural(r.days, 'قراءة واحدة', 'قراءتين', 'قراءات', 'قراءة') + ' — التفاصيل تحت.' }));
+    var ul = h('ul', { class: 'hllist' });
+    r.rows.slice(0, 8).forEach(function (row) {
+      var li = h('li', { class: 'hlitem' });
+      li.appendChild(h('span', { class: 'hlkind', text: HEALTH_LABEL[row.kind] || row.kind }));
+      if (row.date) { li.appendChild(h('span', { class: 'hlwhen', text: dayOf(row.date) })); }
+      li.appendChild(h('span', { class: 'hldetail', dir: 'auto', text: row.detail }));
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    if (r.rows.length > 8) { sec.appendChild(h('p', { class: 'hlmore', text: 'و' + fmt(r.rows.length - 8) + ' مشكلة تانية في الملف.' })); }
+    return sec;
+  }
+
   /* المنصة دي أحسن من الأسبوع اللي فات؟ الحساب كله في StatsValidate.weekOverWeek؛ هنا الرسم بس. أقل من ١٤ نقطة
      تاريخ مبيظهرش حاجة خالص، والقراءة اللي فاتت لازم تكون أسبوع حقيقي (٦ أو ٧ أيام) وإلا بنقول مش كفاية قراءات
      بدل ما نسمي فرق ٨-٩ أيام "الأسبوع اللي فات". */
@@ -702,6 +765,8 @@
     var wle = weekLineEl(d); if (wle) { frag.appendChild(wle); }
     var vne = vanishEl(); if (vne) { frag.appendChild(vne); }
     var vde = videosEl(d); if (vde) { frag.appendChild(vde); }
+    var tce = titleChangeEl(); if (tce) { frag.appendChild(tce); }
+    var hle = healthEl(); if (hle) { frag.appendChild(hle); }
     var about = h('section', { class: 'about' });
     about.appendChild(h('h2', { text: 'عن الأرقام' }));
     var li = h('ul');
@@ -855,7 +920,7 @@
   }
   function saved() { try { return JSON.parse(localStorage.getItem(LAST_KEY)); } catch (e) { return null; } }
   function loadHist() {
-    fetch('history.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error('http'); } return r.json(); }).then(function (hj) { state.hist = histOk(hj) ? hj : null; }).catch(function () { state.hist = null; }).then(function () { if (state.data) { route(); } }); /* السباق: لو التاريخ وصل بعد أول رسمة (نت بطيء أو رسمة من المحفوظ) القسم يتساب من غير إعادة رسم */
+    fetch('history.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error('http'); } return r.json(); }).then(function (hj) { var okh = histOk(hj); state.hist = okh ? hj : null; state.histState = okh ? 'ok' : 'bad'; }).catch(function () { state.hist = null; state.histState = 'error'; }).then(function () { if (state.data) { route(); } }); /* السباق: لو التاريخ وصل بعد أول رسمة (نت بطيء أو رسمة من المحفوظ) القسم يتساب من غير إعادة رسم */
   }
   function load() {
     if (state.loading) { return; }
