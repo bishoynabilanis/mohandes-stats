@@ -281,6 +281,23 @@ a.card:active { background: var(--card2); }
 .vncard .vnmiss { font-size: 14px; color: var(--wait); }
 .vncard .vnok { margin: 4px 0 0; font-size: 14px; color: var(--mut); }
 
+/* العنوان اتغيّر؟ + الملف سليم؟: نفس شكل كروت السجل، وكل الألوان من المتغيرات الموجودة عشان التباين يفضل زي ما هو. */
+.tccard, .hlcard { margin: 18px 16px 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.tccard h2, .hlcard h2 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
+.tccard .tcnote, .hlcard .hlnote { margin: 0 0 8px; font-size: 14px; color: var(--mut); }
+.tccard .tcwait { margin: 4px 0 0; font-size: 14px; color: var(--wait); }
+.tccard .tcok { margin: 4px 0 0; font-size: 14px; color: var(--ok); }
+.hlcard .hlok { margin: 4px 0 0; font-size: 14px; color: var(--ok); }
+.hlcard .hlbad { margin: 4px 0 0; font-size: 14px; color: var(--old); }
+.tccard .tclist, .hlcard .hllist { margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.tccard .tcitem, .hlcard .hlitem { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.tccard .tcurl { flex: 1 1 100%; min-width: 0; min-height: 44px; display: flex; align-items: center; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; white-space: normal; overflow-wrap: anywhere; padding: 6px 0; }
+.tccard .tcurl:hover { text-decoration: underline; }
+.tccard .tcwhen, .hlcard .hlwhen, .hlcard .hlkind { font-size: 14px; color: var(--mut); }
+.tccard .tcold { flex: 1 1 100%; min-width: 0; font-size: 14px; color: var(--mut); white-space: normal; overflow-wrap: anywhere; }
+.hlcard .hldetail { flex: 1 1 100%; min-width: 0; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+.tccard .tcmore, .hlcard .hlmore { margin: 6px 0 0; font-size: 14px; color: var(--mut); }
+
 /* المنصة دي أحسن من الأسبوع اللي فات؟ سطر صغير جوه كارت المنصة: النص والقراءتين اللي المقارنة بينهم. */
 .wow { margin: 6px 0 0; font-size: 14px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
 .wowtxt.up { color: var(--ok); font-weight: 700; }
