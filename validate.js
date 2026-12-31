@@ -526,5 +526,71 @@
     return { waiting: false, title: title, readings: rows, gains: gains, share: (total > 0 && mine !== null) ? { mine: mine, total: total, comparable: comparable } : null };
   }
 
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos, vanish: vanish, weekLine: weekLine, weekOverWeek: weekOverWeek, videoDetail: videoDetail }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos, vanish: vanish, weekLine: weekLine, weekOverWeek: weekOverWeek, videoDetail: videoDetail }; }
+  /* العنوان اتغيّر؟ A video's title changing between two stored readings. The per-video snapshots keep the title as
+     the platform showed it that day, so a change is an observation about our own records: it never claims the change
+     caused anything. A missing or empty title on either side is not a change, and only that video's own consecutive
+     titled readings are compared. */
+  function titleChanges(days) {
+    var snaps = [];
+    (Array.isArray(days) ? days : []).forEach(function (d) {
+      if (d && typeof d.date === 'string' && !isNaN(Date.parse(d.date)) && d.videos && typeof d.videos === 'object') { snaps.push(d); }
+    });
+    snaps.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    var uniq = [];
+    snaps.forEach(function (d) { if (!uniq.length || uniq[uniq.length - 1].date !== d.date) { uniq.push(d); } });
+    if (uniq.length < 2) { return { waiting: true, days: uniq.length }; }
+    var last = {}, reads = {}, rows = [], comparable = 0;
+    uniq.forEach(function (d) {
+      Object.keys(d.videos).forEach(function (url) {
+        var r = d.videos[url];
+        if (!r || typeof r.v !== 'number' || !isFinite(r.v)) { return; }
+        var t = typeof r.t === 'string' ? r.t.trim() : '';
+        if (!t) { return; }
+        reads[url] = (reads[url] || 0) + 1;
+        if (reads[url] === 2) { comparable += 1; }
+        var was = last[url];
+        if (was && was.title !== t) { rows.push({ url: url, from: was, to: { date: d.date, title: t } }); }
+        last[url] = { date: d.date, title: t };
+      });
+    });
+    rows.sort(function (a, b) { return a.to.date < b.to.date ? 1 : (a.to.date > b.to.date ? -1 : 0); });
+    return { waiting: false, rows: rows, changed: rows.length, readings: uniq.length, videos: Object.keys(last).length, comparable: comparable, from: uniq[0].date, to: uniq[uniq.length - 1].date };
+  }
+
+  /* الملف سليم؟ A read-only pass over the stored readings, so an odd number on a card can be checked against the data
+     behind it. It names the row it is unhappy with, counts what it read, and never edits or invents anything. Any
+     date after today in Dubai is called out as a future date. */
+  function historyHealth(days) {
+    var rows = [], seen = {}, prevDate = null, count = 0, vids = 0, nowDubai;
+    nowDubai = new Date(Date.now() + 4 * 3600 * 1000).toISOString().slice(0, 10);
+    if (!Array.isArray(days)) { return { ok: false, rows: [{ kind: 'file', date: '', detail: 'القراءات مش قايمة' }], days: 0, videos: 0 }; }
+    days.forEach(function (d, i) {
+      count += 1;
+      if (!d || typeof d !== 'object') { rows.push({ kind: 'day', date: '', detail: 'قراءة رقم ' + (i + 1) + ' مش كائن' }); return; }
+      var date = typeof d.date === 'string' ? d.date : '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(Date.parse(date))) {
+        rows.push({ kind: 'date', date: date, detail: 'تاريخ مش مفهوم في قراءة رقم ' + (i + 1) });
+      } else {
+        if (seen[date]) { rows.push({ kind: 'dup', date: date, detail: 'نفس اليوم متكرر أكتر من مرة' }); }
+        seen[date] = 1;
+        if (prevDate && date < prevDate) { rows.push({ kind: 'order', date: date, detail: 'اليوم ده جاي قبل اللي قبله في الترتيب' }); }
+        if (date > nowDubai) { rows.push({ kind: 'future', date: date, detail: 'تاريخ في المستقبل' }); }
+        prevDate = date;
+      }
+      if (!d.counts || typeof d.counts !== 'object' || Array.isArray(d.counts)) { rows.push({ kind: 'counts', date: date, detail: 'مفيش أرقام منصات في القراءة دي' }); }
+      if (d.videos !== undefined) {
+        if (!d.videos || typeof d.videos !== 'object' || Array.isArray(d.videos)) { rows.push({ kind: 'videos', date: date, detail: 'قراءات الفيديوهات مش كائن' }); }
+        else {
+          Object.keys(d.videos).forEach(function (u) {
+            var r = d.videos[u];
+            if (!r || typeof r.v !== 'number' || !isFinite(r.v) || r.v < 0) { rows.push({ kind: 'video', date: date, detail: 'قراءة فيديو من غير رقم: ' + u }); }
+            else { vids += 1; }
+          });
+        }
+      }
+    });
+    return { ok: rows.length === 0, rows: rows, days: count, videos: vids };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos, vanish: vanish, weekLine: weekLine, weekOverWeek: weekOverWeek, videoDetail: videoDetail, titleChanges: titleChanges, historyHealth: historyHealth }; } else { root.StatsValidate = { validate: validate, IDS: IDS, nextGoal: nextGoal, lastVideo: lastVideo, streak: streak, milestones: milestones, etaGoal: etaGoal, longtail: longtail, gap: gap, gainBuckets: gainBuckets, videoTimeline: videoTimeline, weekday: weekday, unreadVideos: unreadVideos, vanish: vanish, weekLine: weekLine, weekOverWeek: weekOverWeek, videoDetail: videoDetail, titleChanges: titleChanges, historyHealth: historyHealth }; }
 })(typeof self !== 'undefined' ? self : this);
