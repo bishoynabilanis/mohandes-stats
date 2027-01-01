@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2027-01-01T15:48:19.736Z",
+ "updated_at": "2027-01-01T16:08:47.176Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T15:48:19.736Z"
+     "read_at": "2027-01-01T16:08:47.176Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3142,
+     "value": 3151,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T15:48:19.736Z",
+     "read_at": "2027-01-01T16:08:47.176Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -75,7 +75,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 37
+       "value": 43
       },
       {
        "label": "إعجابات",
@@ -139,7 +139,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 124
+       "value": 127
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-01T15:48:19.736Z",
+   "read_at": "2027-01-01T16:08:47.176Z",
    "state": "ok",
    "stuck": {
     "key": "subscribers",
@@ -325,7 +325,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T15:48:19.736Z"
+     "read_at": "2027-01-01T16:08:47.176Z"
     },
     {
      "key": "reach_7d",
@@ -441,7 +441,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-01T15:48:19.736Z",
+   "read_at": "2027-01-01T16:08:47.176Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -589,7 +589,7 @@
      "value": 3,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T15:48:19.736Z"
+     "read_at": "2027-01-01T16:08:47.176Z"
     },
     {
      "key": "videos",
@@ -597,7 +597,7 @@
      "value": 16,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T15:48:19.736Z"
+     "read_at": "2027-01-01T16:08:47.176Z"
     },
     {
      "key": "likes_total",
@@ -605,10 +605,10 @@
      "value": 21,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T15:48:19.736Z"
+     "read_at": "2027-01-01T16:08:47.176Z"
     }
    ],
-   "read_at": "2027-01-01T15:48:19.736Z",
+   "read_at": "2027-01-01T16:08:47.176Z",
    "state": "ok",
    "best_week": {
     "key": "followers",
@@ -626,7 +626,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T15:48:19.736Z"
+     "read_at": "2027-01-01T16:08:47.176Z"
     },
     {
      "key": "following",
@@ -758,7 +758,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-01T15:48:19.736Z",
+   "read_at": "2027-01-01T16:08:47.176Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -775,7 +775,7 @@
      "value": 41,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T15:48:19.736Z"
+     "read_at": "2027-01-01T16:08:47.176Z"
     },
     {
      "key": "views_today",
@@ -1042,7 +1042,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-01T15:48:19.736Z",
+   "read_at": "2027-01-01T16:08:47.176Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1104,7 +1104,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T15:48:19.736Z"
+     "read_at": "2027-01-01T16:08:47.176Z"
     },
     {
      "key": "videos",
@@ -1142,14 +1142,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 30,
+     "value": 25,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T15:48:19.736Z",
+     "read_at": "2027-01-01T16:08:47.176Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "The Daily Radar: Oil's 48.5% Year",
+     "url": "https://www.youtube.com/shorts/Oml6wHwPmnI",
+     "date": "2027-01-01T16:00:10+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "The Daily Radar: The Shadow Fleet, Explained",
      "url": "https://www.youtube.com/shorts/u_CGY9TEMCU",
@@ -1218,7 +1230,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 1
+       "value": 0
       }
      ]
     },
@@ -1242,7 +1254,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 3
+       "value": 1
       }
      ]
     },
@@ -1317,21 +1329,9 @@
        "value": 1
       }
      ]
-    },
-    {
-     "title": "The Daily Radar: Hasina Plans Return Dec 28",
-     "url": "https://www.youtube.com/shorts/OkTEucwl0BU",
-     "date": "2026-12-26T14:28:47+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 2
-      }
-     ]
     }
    ],
-   "read_at": "2027-01-01T15:48:19.736Z",
+   "read_at": "2027-01-01T16:08:47.176Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
