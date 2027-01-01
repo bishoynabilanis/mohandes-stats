@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2027-01-01T09:48:21.459Z",
+ "updated_at": "2027-01-01T10:08:16.317Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T09:48:21.459Z"
+     "read_at": "2027-01-01T10:08:16.317Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3116,
+     "value": 3113,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T09:48:21.459Z",
+     "read_at": "2027-01-01T10:08:16.317Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -75,7 +75,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 16
+       "value": 13
       },
       {
        "label": "إعجابات",
@@ -308,7 +308,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-01T09:48:21.459Z",
+   "read_at": "2027-01-01T10:08:16.317Z",
    "state": "ok",
    "stuck": {
     "key": "subscribers",
@@ -325,7 +325,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T09:48:21.459Z"
+     "read_at": "2027-01-01T10:08:16.317Z"
     },
     {
      "key": "reach_7d",
@@ -441,7 +441,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-01T09:48:21.459Z",
+   "read_at": "2027-01-01T10:08:16.317Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -589,7 +589,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T09:48:21.459Z"
+     "read_at": "2027-01-01T10:08:16.317Z"
     },
     {
      "key": "videos",
@@ -597,7 +597,7 @@
      "value": 16,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T09:48:21.459Z"
+     "read_at": "2027-01-01T10:08:16.317Z"
     },
     {
      "key": "likes_total",
@@ -605,10 +605,10 @@
      "value": 20,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T09:48:21.459Z"
+     "read_at": "2027-01-01T10:08:16.317Z"
     }
    ],
-   "read_at": "2027-01-01T09:48:21.459Z",
+   "read_at": "2027-01-01T10:08:16.317Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -625,7 +625,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T09:48:21.459Z"
+     "read_at": "2027-01-01T10:08:16.317Z"
     },
     {
      "key": "following",
@@ -757,7 +757,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-01T09:48:21.459Z",
+   "read_at": "2027-01-01T10:08:16.317Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -774,7 +774,7 @@
      "value": 40,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T09:48:21.459Z"
+     "read_at": "2027-01-01T10:08:16.317Z"
     },
     {
      "key": "views_today",
@@ -1041,7 +1041,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-01T09:48:21.459Z",
+   "read_at": "2027-01-01T10:08:16.317Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1103,7 +1103,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T09:48:21.459Z"
+     "read_at": "2027-01-01T10:08:16.317Z"
     },
     {
      "key": "videos",
@@ -1141,14 +1141,26 @@
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 29,
+     "value": 30,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T09:48:21.459Z",
+     "read_at": "2027-01-01T10:08:16.317Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "The Daily Radar: EU Budget 2027: The Numbers",
+     "url": "https://www.youtube.com/shorts/gLiZSgEz5N8",
+     "date": "2027-01-01T10:00:30+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "The Daily Radar: 2 AI Act Deadlines in 2027",
      "url": "https://www.youtube.com/shorts/OvaCKZW2eMQ",
@@ -1157,7 +1169,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 0
+       "value": 1
       }
      ]
     },
@@ -1316,21 +1328,9 @@
        "value": 1
       }
      ]
-    },
-    {
-     "title": "Trump Warns Iran on Christmas Eve",
-     "url": "https://www.youtube.com/shorts/l86BU55Bi18",
-     "date": "2026-12-25T13:00:25+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 0
-      }
-     ]
     }
    ],
-   "read_at": "2027-01-01T09:48:21.459Z",
+   "read_at": "2027-01-01T10:08:16.317Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
