@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2027-01-01T07:48:36.552Z",
+ "updated_at": "2027-01-01T08:08:26.877Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T03:48:43.502Z"
+     "read_at": "2027-01-01T08:08:26.877Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3168,
+     "value": 3101,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T03:48:43.502Z",
+     "read_at": "2027-01-01T08:08:26.877Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     },
     {
@@ -68,6 +68,22 @@
    ],
    "items": [
     {
+     "title": "الأرز بيتحرق من تحت في حلة الأرز؟ السبب في القاعدة",
+     "url": "https://www.youtube.com/shorts/pydYO02MC3w",
+     "date": "2027-01-01T05:00:33+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 2
+      },
+      {
+       "label": "إعجابات",
+       "value": 0
+      }
+     ]
+    },
+    {
      "title": "الشفاط شغال بس مش بيسحب؟",
      "url": "https://www.youtube.com/shorts/QuWsKKVQhwM",
      "date": "2026-12-31T04:59:13+00:00",
@@ -75,7 +91,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 49
+       "value": 63
       },
       {
        "label": "إعجابات",
@@ -123,7 +139,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 121
+       "value": 122
       },
       {
        "label": "إعجابات",
@@ -139,7 +155,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 190
+       "value": 191
       },
       {
        "label": "إعجابات",
@@ -290,25 +306,9 @@
        "value": 1
       }
      ]
-    },
-    {
-     "title": "الغسالة بتسرّب من الفلتر؟ جلدة الفلتر أو رباطه",
-     "url": "https://www.youtube.com/shorts/qCQUfoQhWBI",
-     "date": "2026-12-10T17:46:18+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 343
-      },
-      {
-       "label": "إعجابات",
-       "value": 4
-      }
-     ]
     }
    ],
-   "read_at": "2027-01-01T03:48:43.502Z",
+   "read_at": "2027-01-01T08:08:26.877Z",
    "state": "ok",
    "stuck": {
     "key": "subscribers",
@@ -325,7 +325,7 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T07:48:36.552Z"
+     "read_at": "2027-01-01T08:08:26.877Z"
     },
     {
      "key": "reach_7d",
@@ -441,7 +441,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-01T07:48:36.552Z",
+   "read_at": "2027-01-01T08:08:26.877Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -589,7 +589,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T07:48:36.552Z"
+     "read_at": "2027-01-01T08:08:26.877Z"
     },
     {
      "key": "videos",
@@ -597,7 +597,7 @@
      "value": 16,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T07:48:36.552Z"
+     "read_at": "2027-01-01T08:08:26.877Z"
     },
     {
      "key": "likes_total",
@@ -605,10 +605,10 @@
      "value": 20,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T07:48:36.552Z"
+     "read_at": "2027-01-01T08:08:26.877Z"
     }
    ],
-   "read_at": "2027-01-01T07:48:36.552Z",
+   "read_at": "2027-01-01T08:08:26.877Z",
    "state": "ok",
    "stuck": {
     "key": "followers",
@@ -625,7 +625,7 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T07:48:36.552Z"
+     "read_at": "2027-01-01T08:08:26.877Z"
     },
     {
      "key": "following",
@@ -757,7 +757,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-01T07:48:36.552Z",
+   "read_at": "2027-01-01T08:08:26.877Z",
    "state": "partial",
    "stuck": {
     "key": "followers",
@@ -774,7 +774,7 @@
      "value": 40,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T07:48:36.552Z"
+     "read_at": "2027-01-01T08:08:26.877Z"
     },
     {
      "key": "views_today",
@@ -1041,7 +1041,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-01T07:48:36.552Z",
+   "read_at": "2027-01-01T08:08:26.877Z",
    "series": [
     {
      "date": "2026-11-24",
@@ -1103,7 +1103,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T03:08:37.169Z"
+     "read_at": "2027-01-01T08:08:26.877Z"
     },
     {
      "key": "videos",
@@ -1144,11 +1144,23 @@
      "value": 29,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T03:08:37.169Z",
+     "read_at": "2027-01-01T08:08:26.877Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "The Daily Radar: The Hormuz Bypass Pipelines",
+     "url": "https://www.youtube.com/shorts/p144X8e1r2k",
+     "date": "2027-01-01T07:00:20+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "The Daily Radar: Suez vs the Cape: 15 Days",
      "url": "https://www.youtube.com/shorts/QWRcQTuwErE",
@@ -1316,21 +1328,9 @@
        "value": 1
       }
      ]
-    },
-    {
-     "title": "Peru Landslide: Mayor Says Toll Hits 70",
-     "url": "https://www.youtube.com/shorts/Bs6c4qEIxXI",
-     "date": "2026-12-25T08:21:28+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 0
-      }
-     ]
     }
    ],
-   "read_at": "2027-01-01T03:08:37.169Z",
+   "read_at": "2027-01-01T08:08:26.877Z",
    "notes": [
     "لوحة ستوديو (٢٨ يوم) ومجموع مشاهدات الفيديوهات مش متطابقين. الاتنين معروضين زي ما هما، والسبب لسه مش معروف."
    ],
