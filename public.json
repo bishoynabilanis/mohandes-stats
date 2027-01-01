@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2027-01-01T08:48:35.589Z",
+ "updated_at": "2027-01-01T09:08:27.486Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,7 +12,7 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T08:48:35.589Z"
+     "read_at": "2027-01-01T09:08:27.486Z"
     },
     {
      "key": "views_last_13_videos",
@@ -20,7 +20,7 @@
      "value": 3113,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T08:48:35.589Z",
+     "read_at": "2027-01-01T09:08:27.486Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-01T08:48:35.589Z",
+   "read_at": "2027-01-01T09:08:27.486Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T08:48:35.589Z"
+     "read_at": "2027-01-01T09:08:27.486Z"
     }
    ],
-   "read_at": "2027-01-01T08:48:35.589Z",
+   "read_at": "2027-01-01T09:08:27.486Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 2,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T08:48:35.589Z"
+     "read_at": "2027-01-01T09:08:27.486Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 16,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T08:48:35.589Z"
+     "read_at": "2027-01-01T09:08:27.486Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 20,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T08:48:35.589Z"
+     "read_at": "2027-01-01T09:08:27.486Z"
     }
    ],
-   "read_at": "2027-01-01T08:48:35.589Z",
+   "read_at": "2027-01-01T09:08:27.486Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T08:48:35.589Z"
+     "read_at": "2027-01-01T09:08:27.486Z"
     }
    ],
-   "read_at": "2027-01-01T08:48:35.589Z",
+   "read_at": "2027-01-01T09:08:27.486Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 40,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T08:48:35.589Z"
+     "read_at": "2027-01-01T09:08:27.486Z"
     }
    ],
-   "read_at": "2027-01-01T08:48:35.589Z",
+   "read_at": "2027-01-01T09:08:27.486Z",
    "state": "ok"
   },
   {
@@ -371,7 +371,7 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T08:48:35.589Z"
+     "read_at": "2027-01-01T09:08:27.486Z"
     },
     {
      "key": "views_last_15_videos",
@@ -379,11 +379,23 @@
      "value": 30,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-01T08:48:35.589Z",
+     "read_at": "2027-01-01T09:08:27.486Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "The Daily Radar: 2 AI Act Deadlines in 2027",
+     "url": "https://www.youtube.com/shorts/OvaCKZW2eMQ",
+     "date": "2027-01-01T09:00:27+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 1
+      }
+     ]
+    },
     {
      "title": "The Daily Radar: The Hormuz Bypass Pipelines",
      "url": "https://www.youtube.com/shorts/p144X8e1r2k",
@@ -551,21 +563,9 @@
        "value": 0
       }
      ]
-    },
-    {
-     "title": "Ukraine Truce Holds as Blame Traded",
-     "url": "https://www.youtube.com/shorts/cnfvoGfgBNk",
-     "date": "2026-12-25T09:30:26+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 1
-      }
-     ]
     }
    ],
-   "read_at": "2027-01-01T08:48:35.589Z",
+   "read_at": "2027-01-01T09:08:27.486Z",
    "state": "ok"
   }
  ]
