@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2027-01-02T09:48:31.140Z",
+ "updated_at": "2027-01-02T10:08:25.888Z",
  "platforms": [
   {
    "id": "youtube",
@@ -12,15 +12,15 @@
      "value": 48,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-02T09:48:31.140Z"
+     "read_at": "2027-01-02T10:08:25.888Z"
     },
     {
      "key": "views_last_13_videos",
      "label": "مشاهدات الفيديوهات الأخيرة",
-     "value": 3044,
+     "value": 3043,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-02T09:48:31.140Z",
+     "read_at": "2027-01-02T10:08:25.888Z",
      "note": "من مصدرين: قائمة القناة العامة، وتحليلات يوتيوب للفيديوهات الأحدث. ممكن يتأخر عن الرقم الحقيقي."
     }
    ],
@@ -49,7 +49,7 @@
      "metrics": [
       {
        "label": "مشاهدات",
-       "value": 116
+       "value": 115
       },
       {
        "label": "إعجابات",
@@ -266,7 +266,7 @@
      ]
     }
    ],
-   "read_at": "2027-01-02T09:48:31.140Z",
+   "read_at": "2027-01-02T10:08:25.888Z",
    "state": "ok"
   },
   {
@@ -279,10 +279,10 @@
      "value": 34,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-02T09:48:31.140Z"
+     "read_at": "2027-01-02T10:08:25.888Z"
     }
    ],
-   "read_at": "2027-01-02T09:48:31.140Z",
+   "read_at": "2027-01-02T10:08:25.888Z",
    "state": "ok"
   },
   {
@@ -301,7 +301,7 @@
      "value": 4,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-02T09:48:31.140Z"
+     "read_at": "2027-01-02T10:08:25.888Z"
     },
     {
      "key": "videos",
@@ -309,7 +309,7 @@
      "value": 16,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-02T09:48:31.140Z"
+     "read_at": "2027-01-02T10:08:25.888Z"
     },
     {
      "key": "likes_total",
@@ -317,10 +317,10 @@
      "value": 25,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-02T09:48:31.140Z"
+     "read_at": "2027-01-02T10:08:25.888Z"
     }
    ],
-   "read_at": "2027-01-02T09:48:31.140Z",
+   "read_at": "2027-01-02T10:08:25.888Z",
    "state": "ok"
   },
   {
@@ -333,10 +333,10 @@
      "value": 1,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-02T09:48:31.140Z"
+     "read_at": "2027-01-02T10:08:25.888Z"
     }
    ],
-   "read_at": "2027-01-02T09:48:31.140Z",
+   "read_at": "2027-01-02T10:08:25.888Z",
    "state": "ok"
   },
   {
@@ -349,10 +349,10 @@
      "value": 41,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-02T09:48:31.140Z"
+     "read_at": "2027-01-02T10:08:25.888Z"
     }
    ],
-   "read_at": "2027-01-02T09:48:31.140Z",
+   "read_at": "2027-01-02T10:08:25.888Z",
    "state": "ok"
   },
   {
@@ -371,19 +371,31 @@
      "value": 7,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-02T09:48:31.140Z"
+     "read_at": "2027-01-02T10:08:25.888Z"
     },
     {
      "key": "views_last_15_videos",
      "label": "مشاهدات آخر ١٥ فيديو",
-     "value": 25,
+     "value": 22,
      "state": "ok",
      "source": "public",
-     "read_at": "2027-01-02T09:48:31.140Z",
+     "read_at": "2027-01-02T10:08:25.888Z",
      "note": "قناة منفصلة عن قناة المهندس، ومش بتتجمع معاها. القائمة العامة بتعرض آخر ١٥ فيديو بس."
     }
    ],
    "items": [
+    {
+     "title": "The Daily Radar: Iran Strikes, Oil Shut",
+     "url": "https://www.youtube.com/shorts/SAmivuoYOa4",
+     "date": "2027-01-02T10:00:38+00:00",
+     "kind": "فيديو",
+     "metrics": [
+      {
+       "label": "مشاهدات",
+       "value": 0
+      }
+     ]
+    },
     {
      "title": "The Daily Radar: How the Oil Price Cap Works",
      "url": "https://www.youtube.com/shorts/MoJnIx17iUg",
@@ -551,21 +563,9 @@
        "value": 10
       }
      ]
-    },
-    {
-     "title": "The Daily Radar: 1 Dead, 14 Hurt in Kyiv",
-     "url": "https://www.youtube.com/shorts/MAIAHBJkgaU",
-     "date": "2026-12-26T17:14:40+00:00",
-     "kind": "فيديو",
-     "metrics": [
-      {
-       "label": "مشاهدات",
-       "value": 3
-      }
-     ]
     }
    ],
-   "read_at": "2027-01-02T09:48:31.140Z",
+   "read_at": "2027-01-02T10:08:25.888Z",
    "state": "ok"
   }
  ]
