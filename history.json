@@ -1722,6 +1722,77 @@
      "v": 136
     }
    }
+  },
+  {
+   "date": "2027-01-02",
+   "counts": {
+    "youtube.subscribers": 48,
+    "facebook.followers": 34,
+    "tiktok.followers": 4,
+    "pinterest.followers": 1
+   },
+   "videos": {
+    "https://www.youtube.com/shorts/pydYO02MC3w": {
+     "t": "الأرز بيتحرق من تحت في حلة الأرز؟ السبب في القاعدة",
+     "v": 75
+    },
+    "https://www.youtube.com/shorts/QuWsKKVQhwM": {
+     "t": "الشفاط شغال بس مش بيسحب؟",
+     "v": 69
+    },
+    "https://www.youtube.com/shorts/cGLlSwcPMeg": {
+     "t": "الإبرة بتتكسر؟ التركيب أو مقاس الإبرة للقماش",
+     "v": 174
+    },
+    "https://www.youtube.com/shorts/1XntjeUvE0g": {
+     "t": "الغسالة مش بتصرف المية؟ الخرطوم أو فلتر الطرمبة",
+     "v": 823
+    },
+    "https://www.youtube.com/watch?v=oF1FDOofnkc": {
+     "t": "الخيط بيتقطع وانت بتخيط؟ الفحص ده قبل ما تروح للفني",
+     "v": 129
+    },
+    "https://www.youtube.com/shorts/P3jmYvTTVdw": {
+     "t": "الميكروويف بيشتغل ومش بيسخّن؟ الديمو مود أو الباب",
+     "v": 195
+    },
+    "https://www.youtube.com/shorts/WQXcWszI6Lc": {
+     "t": "الإير فراير بتطلع دخان أبيض؟ الدهن أو بقاياه",
+     "v": 81
+    },
+    "https://www.youtube.com/shorts/lIh2CIfYn9U": {
+     "t": "غسالة الأطباق مش بتصرف المية؟ الفلتر أو خرطوم الصرف",
+     "v": 73
+    },
+    "https://www.youtube.com/shorts/-ZZIGninQsk": {
+     "t": "ممسحة البخار مش بتطلع بخار؟ الفيشة، الخزان، أو السخان الداخلي",
+     "v": 185
+    },
+    "https://www.youtube.com/shorts/MRgFWsCbKnw": {
+     "t": "ماكينة الخياطة بتقطع الخيط؟ الإبرة أو شد الخيط أو المكوك",
+     "v": 1053
+    },
+    "https://www.youtube.com/shorts/6sQOMQ-QEkA": {
+     "t": "فرشاة الأسنان مش بتشحن؟ الفيشة أو وضع الشاحن",
+     "v": 58
+    },
+    "https://www.youtube.com/shorts/FDwSb_c272E": {
+     "t": "الهاند بلندر بيفصل؟ الحماية أو مدة التشغيل",
+     "v": 71
+    },
+    "https://www.youtube.com/shorts/Gk4owJAdnCg": {
+     "t": "العجان بيقف مع العجينة التقيلة؟ الحمل الزايد أو الحماية",
+     "v": 210
+    },
+    "https://www.youtube.com/shorts/8p_VjyGKJJc": {
+     "t": "قدر الضغط بيقول إن الأكل اتحرق؟ قلة السائل أو الأكل اللازق",
+     "v": 86
+    },
+    "https://www.youtube.com/shorts/BOI6NSGf2XI": {
+     "t": "الطابعة بتعلّق الورق؟ التحميل أو نوع الورق",
+     "v": 136
+    }
+   }
   }
  ]
 }
